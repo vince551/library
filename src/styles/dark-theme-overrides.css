@@ -2088,3 +2088,22 @@ html[data-theme="dark"] #librarianSection .physical-actions-cell .book-admin-act
   border-color:#1E3D2F;
   background:#122E22;
 }
+
+
+/* Glass analytics refinement — forest dark theme */
+html[data-theme="dark"] #librarianSection .insight-summary-card,html[data-theme="dark"] #librarianSection .insight-panel,html[data-theme="dark"] #librarianSection .insight-wide-panel{position:relative;overflow:hidden;border-color:rgba(172,207,177,.17);background:linear-gradient(145deg,rgba(35,57,40,.76),rgba(16,36,28,.82));box-shadow:0 18px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(231,248,229,.075);-webkit-backdrop-filter:blur(18px) saturate(1.12);backdrop-filter:blur(18px) saturate(1.12)}
+html[data-theme="dark"] #librarianSection .insight-summary-card:before,html[data-theme="dark"] #librarianSection .insight-panel:before,html[data-theme="dark"] #librarianSection .insight-wide-panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(222,245,220,.22),transparent)}
+html[data-theme="dark"] #librarianSection .insight-wide-panel{border-radius:22px}
+html[data-theme="dark"] #librarianSection .insight-donut{filter:drop-shadow(0 8px 16px rgba(0,0,0,.32))}
+html[data-theme="dark"] #librarianSection .insight-donut>div{background:rgba(18,34,25,.96);box-shadow:inset 0 0 0 1px rgba(197,224,193,.14),0 5px 16px rgba(0,0,0,.22)}
+html[data-theme="dark"] #librarianSection .insight-legend-row:hover{background:rgba(169,205,165,.07)}
+html[data-theme="dark"] #librarianSection .insight-bar-track{background:rgba(180,207,181,.10);box-shadow:inset 0 1px 3px rgba(0,0,0,.22)}
+html[data-theme="dark"] #librarianSection .insight-bar-track span{box-shadow:0 2px 10px rgba(93,170,123,.20)}
+html[data-theme="dark"] #librarianSection .insight-trend-chart{border:1px solid rgba(169,205,165,.13);border-radius:17px;background:linear-gradient(180deg,rgba(112,157,116,.09),rgba(10,23,16,.16))}
+html[data-theme="dark"] #librarianSection .insight-trend-gridline{stroke:rgba(184,211,184,.13);stroke-dasharray:3 7}
+html[data-theme="dark"] #librarianSection .insight-trend-axis{fill:#a2b7a4}
+html[data-theme="dark"] #librarianSection .insight-trend-line{stroke:#83d6aa;filter:drop-shadow(0 3px 6px rgba(85,205,143,.26))}
+html[data-theme="dark"] #librarianSection .insight-trend-point{fill:#183426;stroke:#9be2b8;filter:drop-shadow(0 2px 5px rgba(85,205,143,.25))}
+html[data-theme="dark"] #librarianSection .insight-period-switch{border-color:rgba(169,205,165,.16);background:rgba(10,23,16,.42)}
+html[data-theme="dark"] #librarianSection .insight-period-switch button.is-active{color:#eaf6e9;background:linear-gradient(135deg,rgba(100,151,108,.42),rgba(63,117,91,.36));box-shadow:0 4px 12px rgba(0,0,0,.18),inset 0 1px 0 rgba(231,248,229,.10)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){html[data-theme="dark"] #librarianSection .insight-panel:hover{transform:translateY(-2px);border-color:rgba(178,218,180,.28);box-shadow:0 22px 48px rgba(0,0,0,.28),inset 0 1px 0 rgba(231,248,229,.09)}}
