@@ -1411,3 +1411,19 @@ html[data-theme="dark"] #librarianSection .insight-dashboard .insight-period-swi
 #librarianSection .insight-trend-point{stroke-width:2.7;cursor:default}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){#librarianSection .insight-trend-point:hover{r:6.5}}
 @media(prefers-reduced-motion:reduce){#librarianSection .insight-bar-row{transition:none!important}}
+
+
+/* AMG analytics finish — consistent emerald data marks and smoother chart presentation. */
+#librarianSection .insight-donut{background-color:#e8f2eb;border:2px solid rgba(255,255,255,.78)}
+#librarianSection .insight-donut>div{color:#174b35}
+#librarianSection .insight-donut>div strong{font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#librarianSection .insight-legend-row i{flex:0 0 9px;width:9px;height:9px;border-radius:50%}
+#librarianSection .insight-bar-track span{min-width:0;border-radius:999px}
+#librarianSection .insight-trend-area .insight-trend-line{stroke:#16865e}
+#librarianSection .insight-trend-area .insight-trend-point{stroke:#16865e}
+#librarianSection .insight-trend-point{transition:filter .18s ease,r .18s ease}
+#librarianSection .insight-trend-chart svg{overflow:visible}
+#librarianSection .insight-trend-gridline{stroke-width:1}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #librarianSection .insight-trend-point:hover{filter:drop-shadow(0 0 5px rgba(22,134,94,.42))}
+}
