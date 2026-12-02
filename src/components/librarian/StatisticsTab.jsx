@@ -118,7 +118,7 @@ function TrendChart({ title, entries, variant = "line", description }) {
               return <g key={step}><line x1={left} x2={width - right} y1={y} y2={y} className="insight-trend-gridline" /><text x={left - 9} y={y + 4} textAnchor="end" className="insight-trend-axis">{Math.round(max * (3 - step) / 3)}</text></g>;
             })}
             {variant === "area" && <path d={areaPath} fill={"url(#" + gradientId + ")"} />}
-            <path d={linePath} className="insight-trend-line" stroke={"url(#" + gradientId + "Line)"} />
+            <path d={linePath} className="insight-trend-line" style={{ stroke: "url(#" + gradientId + "Line)" }} />
             {points.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r="4" className="insight-trend-point"><title>{point.label}: {point.value}</title></circle>)}
             {labelIndexes.map(index => points[index] && <text key={index} x={points[index].x} y={height - 8} textAnchor={index === 0 ? "start" : index === points.length - 1 ? "end" : "middle"} className="insight-trend-axis">{points[index].label}</text>)}
           </svg>
