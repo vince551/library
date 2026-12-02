@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { useLibrary } from "../../store/LibraryProvider";
 
-const COLORS = ["#15966a", "#48b58a", "#3c9ca0", "#d5a64b", "#d47770", "#78958a"];
+const COLORS = ["#0f6b4d", "#16865e", "#28a879", "#48bb88", "#78cca2", "#a7dfc0"];
 
 function tally(items, keyOf) {
   const counts = {};
@@ -55,7 +55,7 @@ function BarChart({ entries }) {
         <div className="insight-bar-row" key={label} title={label + ": " + value}>
           <span className="insight-bar-label" title={label}>{label}</span>
           <div className="insight-bar-track" role="img" aria-label={label + ": " + value}>
-            <span style={{ width: (Math.max(0, Number(value) || 0) / max * 100) + "%", background: "linear-gradient(90deg, " + COLORS[index % COLORS.length] + ", #9be7be)" }} />
+            <span style={{ width: (Math.max(0, Number(value) || 0) / max * 100) + "%", background: "linear-gradient(90deg, " + COLORS[index % COLORS.length] + ", #b8e8cc)" }} />
           </div>
           <strong>{value}</strong>
         </div>
@@ -86,8 +86,13 @@ function TrendChart({ title, entries, variant = "line", description }) {
     ? points.reduce((path, point, index) => {
         if (index === 0) return "M " + point.x + " " + point.y;
         const previous = points[index - 1];
-        const midpoint = (previous.x + point.x) / 2;
-        return path + " C " + midpoint + " " + previous.y + ", " + midpoint + " " + point.y + ", " + point.x + " " + point.y;
+        const beforePrevious = points[index - 2] || previous;
+        const next = points[index + 1] || point;
+        const controlOneX = previous.x + (point.x - beforePrevious.x) / 6;
+        const controlOneY = previous.y + (point.y - beforePrevious.y) / 6;
+        const controlTwoX = point.x - (next.x - previous.x) / 6;
+        const controlTwoY = point.y - (next.y - previous.y) / 6;
+        return path + " C " + controlOneX + " " + controlOneY + ", " + controlTwoX + " " + controlTwoY + ", " + point.x + " " + point.y;
       }, "")
     : "";
   const areaPath = points.length
@@ -292,7 +297,7 @@ export function StatisticsTab({ active }) {
             {[7, 30, 90].map(value => <button key={value} type="button" className={period === value ? "is-active" : ""} aria-pressed={period === value} onClick={() => setPeriod(value)}>{value} days</button>)}
           </div>
         </div>
-        <TrendChart title="Borrowing activity trend" description="Daily issue volume · line chart" entries={borrowingDays} />
+        <TrendChart title="Borrowing activity trend" description="Daily issue volume · smooth area chart" variant="area" entries={borrowingDays} />
       </section>
       <div className="insight-chart-grid insight-secondary-grid">
         <section className="insight-panel">
