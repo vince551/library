@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { useLibrary } from "../../store/LibraryProvider";
 
-const COLORS = ["#087f5b", "#3b82a0", "#8b76b5", "#d29a45", "#c66f79", "#71858d"];
+const COLORS = ["#15966a", "#48b58a", "#3c9ca0", "#d5a64b", "#d47770", "#78958a"];
 
 function tally(items, keyOf) {
   const counts = {};
@@ -52,9 +52,11 @@ function BarChart({ entries }) {
   return (
     <div className="insight-bars">
       {entries.length === 0 ? <p className="insight-empty">No records available yet.</p> : entries.map(([label, value], index) => (
-        <div className="insight-bar-row" key={label}>
+        <div className="insight-bar-row" key={label} title={label + ": " + value}>
           <span className="insight-bar-label" title={label}>{label}</span>
-          <div className="insight-bar-track"><span style={{ width: (Math.max(0, Number(value) || 0) / max * 100) + "%", background: COLORS[index % COLORS.length] }} /></div>
+          <div className="insight-bar-track" role="img" aria-label={label + ": " + value}>
+            <span style={{ width: (Math.max(0, Number(value) || 0) / max * 100) + "%", background: "linear-gradient(90deg, " + COLORS[index % COLORS.length] + ", #9be7be)" }} />
+          </div>
           <strong>{value}</strong>
         </div>
       ))}
@@ -80,7 +82,14 @@ function TrendChart({ title, entries, variant = "line", description }) {
     value,
     label: entries[index]?.[0] || ""
   }));
-  const linePath = points.map((point, index) => (index ? "L" : "M") + point.x + " " + point.y).join(" ");
+  const linePath = points.length
+    ? points.reduce((path, point, index) => {
+        if (index === 0) return "M " + point.x + " " + point.y;
+        const previous = points[index - 1];
+        const midpoint = (previous.x + point.x) / 2;
+        return path + " C " + midpoint + " " + previous.y + ", " + midpoint + " " + point.y + ", " + point.x + " " + point.y;
+      }, "")
+    : "";
   const areaPath = points.length
     ? linePath + " L " + points[points.length - 1].x + " " + (top + plotHeight) + " L " + points[0].x + " " + (top + plotHeight) + " Z"
     : "";
@@ -96,8 +105,12 @@ function TrendChart({ title, entries, variant = "line", description }) {
           <svg viewBox={"0 0 " + width + " " + height} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor={variant === "area" ? "#38bdf8" : "#10b981"} stopOpacity=".34" />
-                <stop offset="100%" stopColor={variant === "area" ? "#38bdf8" : "#10b981"} stopOpacity=".015" />
+                <stop offset="0%" stopColor="#39b980" stopOpacity=".32" />
+                <stop offset="100%" stopColor="#39b980" stopOpacity=".015" />
+              </linearGradient>
+              <linearGradient id={gradientId + "Line"} x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0%" stopColor="#15966a" />
+                <stop offset="100%" stopColor="#8bd9ad" />
               </linearGradient>
             </defs>
             {[0, 1, 2, 3].map(step => {
@@ -105,7 +118,7 @@ function TrendChart({ title, entries, variant = "line", description }) {
               return <g key={step}><line x1={left} x2={width - right} y1={y} y2={y} className="insight-trend-gridline" /><text x={left - 9} y={y + 4} textAnchor="end" className="insight-trend-axis">{Math.round(max * (3 - step) / 3)}</text></g>;
             })}
             {variant === "area" && <path d={areaPath} fill={"url(#" + gradientId + ")"} />}
-            <path d={linePath} className="insight-trend-line" />
+            <path d={linePath} className="insight-trend-line" stroke={"url(#" + gradientId + "Line)"} />
             {points.map((point, index) => <circle key={index} cx={point.x} cy={point.y} r="4" className="insight-trend-point"><title>{point.label}: {point.value}</title></circle>)}
             {labelIndexes.map(index => points[index] && <text key={index} x={points[index].x} y={height - 8} textAnchor={index === 0 ? "start" : index === points.length - 1 ? "end" : "middle"} className="insight-trend-axis">{points[index].label}</text>)}
           </svg>
