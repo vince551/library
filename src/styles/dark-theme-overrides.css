@@ -2122,3 +2122,13 @@ html[data-theme="dark"] #librarianSection .insight-trend-line{stroke-linecap:rou
 html[data-theme="dark"] #librarianSection .insight-trend-point{stroke-width:2.7;cursor:default}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){html[data-theme="dark"] #librarianSection .insight-trend-point:hover{r:6.5}}
 @media(prefers-reduced-motion:reduce){html[data-theme="dark"] #librarianSection .insight-bar-row{transition:none!important}}
+
+
+/* AMG analytics finish — forest glass chart contrast and emerald data marks. */
+html[data-theme="dark"] #librarianSection .insight-donut{background-color:#10291e;border-color:rgba(180,220,190,.2)}
+html[data-theme="dark"] #librarianSection .insight-donut>div{color:#e5f8ec;background:rgba(12,34,24,.97)}
+html[data-theme="dark"] #librarianSection .insight-legend-row i{box-shadow:0 0 0 3px rgba(121,190,145,.10)}
+html[data-theme="dark"] #librarianSection .insight-trend-area .insight-trend-line{stroke:#8bd9ad}
+html[data-theme="dark"] #librarianSection .insight-trend-area .insight-trend-point{stroke:#8bd9ad}
+html[data-theme="dark"] #librarianSection .insight-trend-gridline{stroke:rgba(184,211,184,.15)}
+html[data-theme="dark"] #librarianSection .insight-bar-track{background:rgba(180,207,181,.12)}
