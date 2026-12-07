@@ -78,7 +78,7 @@ export function Desk({active}) {
   return <section id="librarianSection" className={"section"+(active?" active":"")}>
     <div className="amg-admin-shell">
       <aside className={"amg-admin-sidebar"+(mobileMenu?" is-open":"")}>
-        <div className="amg-admin-brand"><img src="/images/logo.png" alt="AMG Library Kibra logo" className="amg-admin-brand-logo" onError={event=>{event.currentTarget.style.display="none";}}/><span><strong>AMG Library <span>Kibra</span></strong><small>LIBRARIAN WORKSPACE</small></span></div></div>
+        <div className="amg-admin-brand"><img src="/images/logo.png" alt="AMG Library Kibra logo" className="amg-admin-brand-logo" onError={event=>{event.currentTarget.style.display="none";}}/><span><strong>AMG Library <span>Kibra</span></strong><small>LIBRARIAN WORKSPACE</small></span></div>
         <nav className="amg-admin-nav" aria-label="Librarian navigation">
           {GROUPS.map(group=><div className="amg-admin-nav-group" key={group.id}>
             <p className="amg-admin-nav-caption">{group.label}</p>
