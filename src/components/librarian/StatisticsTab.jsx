@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { useLibrary } from "../../store/LibraryProvider";
 
-const COLORS = ["#0f6b4d", "#16865e", "#28a879", "#48bb88", "#78cca2", "#a7dfc0"];
+const COLORS = ["#2563eb", "#0ea5e9", "#38bdf8", "#0f766e", "#22a06b", "#86c9a5"];
 
 function tally(items, keyOf) {
   const counts = {};
@@ -55,7 +55,7 @@ function BarChart({ entries }) {
         <div className="insight-bar-row" key={label} title={label + ": " + value}>
           <span className="insight-bar-label" title={label}>{label}</span>
           <div className="insight-bar-track" role="img" aria-label={label + ": " + value}>
-            <span style={{ width: (Math.max(0, Number(value) || 0) / max * 100) + "%", background: "linear-gradient(90deg, " + COLORS[index % COLORS.length] + ", #b8e8cc)" }} />
+            <span style={{ width: (Math.max(0, Number(value) || 0) / max * 100) + "%", background: "linear-gradient(90deg, " + COLORS[index % COLORS.length] + ", #a7d8f5)" }} />
           </div>
           <strong>{value}</strong>
         </div>
@@ -110,12 +110,12 @@ function TrendChart({ title, entries, variant = "line", description }) {
           <svg viewBox={"0 0 " + width + " " + height} preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id={gradientId} x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stopColor="#39b980" stopOpacity=".32" />
+                <stop offset="0%" stopColor="#38a7f5" stopOpacity=".32" />
                 <stop offset="100%" stopColor="#39b980" stopOpacity=".015" />
               </linearGradient>
               <linearGradient id={gradientId + "Line"} x1="0" x2="1" y1="0" y2="0">
-                <stop offset="0%" stopColor="#15966a" />
-                <stop offset="100%" stopColor="#8bd9ad" />
+                <stop offset="0%" stopColor="#2563eb" />
+                <stop offset="100%" stopColor="#22a06b" />
               </linearGradient>
             </defs>
             {[0, 1, 2, 3].map(step => {
@@ -137,7 +137,7 @@ function csvCell(value) {
   return '"' + String(value ?? "").replace(/"/g, '""') + '"';
 }
 
-export function StatisticsTab({ active }) {
+export function StatisticsTab({ active, compact = false }) {
   const { members, books, requests, loans, attendance, attendanceSummary, ebooks } = useLibrary();
   const [period, setPeriod] = useState(30);
   const statusOf = item => String(item.status || "").trim().toLowerCase();
@@ -274,13 +274,13 @@ export function StatisticsTab({ active }) {
           <button type="button" className="insight-export-button" onClick={exportReport}>Export report</button>
         </div>
       </header>
-      <div className="insight-summary-grid">
+      {!compact ? <div className="insight-summary-grid">
         {summary.map(([label, value, group]) => (
           <article className="insight-summary-card" key={label}>
             <span>{group}</span><strong>{value}</strong><small>{label}</small>
           </article>
         ))}
-      </div>
+      </div> : null}
       <div className="insight-chart-grid">
         <DonutChart title="Membership status" entries={memberMix} />
         <DonutChart title="Borrow request status" entries={requestMix} />
@@ -299,7 +299,7 @@ export function StatisticsTab({ active }) {
         </div>
         <TrendChart title="Borrowing activity trend" description="Daily issue volume · smooth area chart" variant="area" entries={borrowingDays} />
       </section>
-      <div className="insight-chart-grid insight-secondary-grid">
+      {!compact ? <div className="insight-chart-grid insight-secondary-grid">
         <section className="insight-panel">
           <div className="insight-panel-heading"><div><span className="insight-kicker">POPULARITY</span><h4>Most borrowed titles</h4></div></div>
           <BarChart entries={topBooks} />
@@ -319,13 +319,14 @@ export function StatisticsTab({ active }) {
           {overdueList.length ? <div className="insight-alert-list">{overdueList.map(loan => <div className="insight-alert-row" key={loan.id}><span><strong>{loan.book_title || "Book"}</strong><small>{loan.member_name || "Member"} · {loan.loan_number || "Loan record"}</small></span><b className="is-empty">{loan.due_at ? new Date(loan.due_at).toLocaleDateString("en-KE") : "Overdue"}</b></div>)}</div> : <p className="insight-empty">No overdue loans in the loaded records.</p>}
         </section>
       </div>
+      </div> : null}
       <TrendChart
         title="Daily library visits"
         description="Visitor check-ins · database attendance summary"
         variant="area"
         entries={(attendanceSummary?.days || []).map(day => [day.label, Number(day.visits) || 0])}
       />
-      <p className="insight-footnote">Figures and exports reflect the saved records currently loaded by the librarian workspace. The attendance occupancy and daily visit summaries are calculated by the database.</p>
+      {!compact ? <p className="insight-footnote">Figures and exports reflect the saved records currently loaded by the librarian workspace. The attendance occupancy and daily visit summaries are calculated by the database.</p> : null}
     </div>
   );
 }
