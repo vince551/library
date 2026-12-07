@@ -9,17 +9,19 @@ import { EbooksTab, NewsAdminTab } from "./ContentTabs";
 import { StatisticsTab } from "./StatisticsTab";
 
 const MODULES = [
-  { id:"borrowRequestsTab",title:"Circulation desk",description:"Review requests and manage book returns.",icon:"↗",tone:"blue",countKey:"requests" },
-  { id:"pendingLearnersTab",title:"Member approvals",description:"Review new membership applications.",icon:"✓",tone:"green",countKey:"pendingMembers" },
-  { id:"allLearnersTab",title:"Members",description:"Manage member profiles and account status.",icon:"◎",tone:"green",countKey:"members" },
-  { id:"cardsAdminTab",title:"Library cards",description:"View and download individual member cards.",icon:"▣",tone:"violet",countKey:"members" },
-  { id:"booksAdminTab",title:"Book inventory",description:"Register print books and manage copies.",icon:"▤",tone:"amber",countKey:"books" },
-  { id:"attendanceTab",title:"Attendance",description:"Check learners in and monitor occupancy.",icon:"⌁",tone:"rose",countKey:"inside" },
-  { id:"ebooksTab",title:"Digital library",description:"Publish and manage PDF reading resources.",icon:"▧",tone:"violet",countKey:"ebooks" },
-  { id:"newsAdminTab",title:"News & events",description:"Keep the library community informed.",icon:"✳",tone:"slate",countKey:null },
-  { id:"statisticsTab",title:"Reports & analytics",description:"Review library activity and performance.",icon:"▥",tone:"blue",countKey:null }
+  { id:"overview",title:"Overview",icon:"▦",group:"workspace" },
+  { id:"borrowRequestsTab",title:"Circulation desk",icon:"↗",group:"workspace",countKey:"requests" },
+  { id:"pendingLearnersTab",title:"Member approvals",icon:"✓",group:"workspace",countKey:"pendingMembers" },
+  { id:"allLearnersTab",title:"Members",icon:"◎",group:"workspace",countKey:"members" },
+  { id:"cardsAdminTab",title:"Library cards",icon:"▣",group:"workspace",countKey:"members" },
+  { id:"booksAdminTab",title:"Book inventory",icon:"▤",group:"collection",countKey:"books" },
+  { id:"ebooksTab",title:"Digital library",icon:"▧",group:"collection",countKey:"ebooks" },
+  { id:"attendanceTab",title:"Attendance",icon:"⌁",group:"operations",countKey:"inside" },
+  { id:"newsAdminTab",title:"News & events",icon:"✳",group:"operations" },
+  { id:"statisticsTab",title:"Reports & analytics",icon:"▥",group:"operations" }
 ];
 const MODULE_TITLES=Object.fromEntries(MODULES.map(item=>[item.id,item.title]));
+const GROUPS=[{id:"workspace",label:"LIBRARY"},{id:"collection",label:"COLLECTION"},{id:"operations",label:"MANAGEMENT"}];
 const formatToday=()=>new Intl.DateTimeFormat("en-KE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 
 function CardsTab({members,onViewCard}) {
@@ -40,17 +42,27 @@ function CardsTab({members,onViewCard}) {
 export function Desk({active}) {
   const {profile,user}=useAuth();
   const {members,books,ebooks,requests,attendanceSummary,refreshAdmin}=useLibrary();
-  const [tab,setTab]=useState(null);
+  const [tab,setTab]=useState("overview");
   const [cardMember,setCardMember]=useState(null);
+  const [mobileMenu,setMobileMenu]=useState(false);
   useEffect(()=>{if(active) void refreshAdmin();},[active,refreshAdmin]);
+  useEffect(()=>{setMobileMenu(false);},[tab]);
   const pendingRequests=requests.filter(r=>String(r.status||"").toLowerCase()==="pending").length;
   const pendingMembers=members.filter(m=>String(m.status||"").toLowerCase()==="pending").length;
   const inside=Number(attendanceSummary.currentlyInside)||0;
   const availableCopies=books.reduce((sum,book)=>sum+Number(book.available||0),0);
   const staffName=profile?.fullName||user?.email||"Librarian";
+  const initials=staffName.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"L";
   const counts={requests:pendingRequests,pendingMembers,members:members.length,books:books.length,inside,ebooks:ebooks.length};
   const renderPage=()=>{
     switch(tab){
+      case "overview":return <div className="workspace-home">
+        <header className="workspace-hero"><div className="workspace-hero-copy"><span className="workspace-eyebrow">AMG LIBRARY · STAFF WORKSPACE</span><h2>Good work starts with a well-run library.</h2><p>Welcome back, {staffName}. Here's what's happening in your library today.</p></div><div className="workspace-hero-meta"><span>YOUR WORKSPACE</span><strong>{formatToday()}</strong></div></header>
+        <div className="workspace-metrics" aria-label="Library overview">
+          <div className="workspace-metric"><strong>{members.length}</strong><span>Registered members</span></div><div className="workspace-metric"><strong>{books.length}</strong><span>Physical book titles</span></div><div className="workspace-metric"><strong>{pendingRequests}</strong><span>Requests to review</span></div><div className="workspace-metric"><strong>{availableCopies}</strong><span>Available copies</span></div>
+        </div>
+        <StatisticsTab active/>
+      </div>;
       case "borrowRequestsTab":return <BorrowRequestsTab active/>;
       case "pendingLearnersTab":return <PendingLearnersTab active/>;
       case "allLearnersTab":return <AllLearnersTab active onViewCard={setCardMember}/>;
@@ -64,20 +76,33 @@ export function Desk({active}) {
     }
   };
   return <section id="librarianSection" className={"section"+(active?" active":"")}>
-    {tab===null?<div className="workspace-home">
-      <header className="workspace-hero"><div className="workspace-hero-copy"><span className="workspace-eyebrow">AMG LIBRARY · STAFF WORKSPACE</span><h2>Good work starts with a well-run library.</h2><p>Welcome back, {staffName}. Your workspace brings the essential library operations together in one calm, focused place.</p></div><div className="workspace-hero-meta"><span>YOUR WORKSPACE</span><strong>{formatToday()}</strong></div></header>
-      <div className="workspace-metrics" aria-label="Library overview">
-        <div className="workspace-metric"><strong>{members.length}</strong><span>Registered members</span></div><div className="workspace-metric"><strong>{books.length}</strong><span>Physical book titles</span></div><div className="workspace-metric"><strong>{pendingRequests}</strong><span>Requests to review</span></div><div className="workspace-metric"><strong>{availableCopies}</strong><span>Available copies</span></div>
-      </div>
-      <StatisticsTab active/>
-      <div className="workspace-section-heading"><div><span className="eyebrow">WORKSPACE</span><h3>What would you like to manage?</h3></div><p>Choose a workspace to get started.</p></div>
-      <div className="workspace-module-grid" aria-label="Librarian workspaces">{MODULES.map(item=><button key={item.id} className={"workspace-module workspace-module--"+item.tone} type="button" onClick={()=>setTab(item.id)} aria-label={"Open "+item.title}>
-        <span className="workspace-module-top"><span className="workspace-module-icon" aria-hidden="true">{item.icon}</span>{item.countKey?<span className="workspace-module-count">{counts[item.countKey]}</span>:null}</span><strong>{item.title}</strong><small>{item.description}</small><span className="workspace-module-arrow" aria-hidden="true">→</span>
-      </button>)}</div>
-    </div>:<div className="workspace-panel">
-      <div className="workspace-panel-heading"><button className="workspace-back" type="button" onClick={()=>setTab(null)}><span aria-hidden="true">←</span> Overview</button><div><h2>{MODULE_TITLES[tab]||"Workspace"}</h2><p>AMG Library staff workspace</p></div></div>
-      {renderPage()}
-    </div>}
+    <div className="amg-admin-shell">
+      <aside className={"amg-admin-sidebar"+(mobileMenu?" is-open":"")}>
+        <div className="amg-admin-brand"><span className="amg-admin-brand-mark">A</span><span><strong>AMG Library<span>.</span></strong><small>LIBRARIAN WORKSPACE</small></span></div>
+        <div className="amg-admin-library-chip"><span className="amg-admin-library-icon">▤</span><span><strong>Library workspace</strong><small>Staff administration</small></span><span className="amg-admin-online-dot"/></div>
+        <nav className="amg-admin-nav" aria-label="Librarian navigation">
+          {GROUPS.map(group=><div className="amg-admin-nav-group" key={group.id}>
+            <p className="amg-admin-nav-caption">{group.label}</p>
+            {MODULES.filter(item=>item.group===group.id).map(item=><button key={item.id} type="button" className={"amg-admin-nav-item"+(tab===item.id?" active":"")} aria-current={tab===item.id?"page":undefined} onClick={()=>setTab(item.id)}>
+              <span className="amg-admin-nav-icon" aria-hidden="true">{item.icon}</span><span className="amg-admin-nav-label">{item.title}</span>{item.countKey?<span className="amg-admin-nav-count">{counts[item.countKey]}</span>:null}
+            </button>)}
+          </div>)}
+        </nav>
+        <div className="amg-admin-sidebar-bottom"><div className="amg-admin-sidebar-note"><span>✦</span><div><strong>Keep your library moving.</strong><small>Manage your daily library operations from one place.</small></div></div>
+          <div className="amg-admin-account"><span className="amg-admin-avatar">{initials}</span><span className="amg-admin-account-copy"><strong>{staffName}</strong><small>Librarian</small></span></div>
+        </div>
+      </aside>
+      {mobileMenu?<button className="amg-admin-scrim" type="button" aria-label="Close navigation" onClick={()=>setMobileMenu(false)}/>:null}
+      <main className="amg-admin-main">
+        <header className="amg-admin-topbar"><button type="button" className="amg-admin-mobile-toggle" aria-label="Open navigation" aria-expanded={mobileMenu} onClick={()=>setMobileMenu(true)}>☰</button>
+          <div className="amg-admin-breadcrumb"><span>Workspace</span><b>/</b><strong>{MODULE_TITLES[tab]}</strong></div>
+          <div className="amg-admin-topbar-meta"><span className="amg-admin-status-dot"/><span>Library workspace</span></div>
+        </header>
+        <div className="amg-admin-page"><div className="amg-admin-page-heading"><div><span className="amg-admin-page-kicker">AMG LIBRARY / ADMINISTRATION</span><h1>{MODULE_TITLES[tab]}</h1><p>{tab==="overview"?"Your library at a glance.": "Manage "+MODULE_TITLES[tab].toLowerCase()+" for your library."}</p></div></div>
+          <div className="amg-admin-page-content">{renderPage()}</div>
+        </div>
+      </main>
+    </div>
     <CardModal member={cardMember} onClose={()=>setCardMember(null)}/>
   </section>;
 }
