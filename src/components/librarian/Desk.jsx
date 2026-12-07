@@ -40,13 +40,13 @@ function CardsTab({members,onViewCard}) {
 }
 
 export function Desk({active}) {
-  const {profile,user}=useAuth();
+  const {profile,user,logout,updateProfile,updatePhoto}=useAuth();
   const {members,books,ebooks,requests,attendanceSummary,refreshAdmin}=useLibrary();
   const [tab,setTab]=useState("overview");
   const [cardMember,setCardMember]=useState(null);
-  const [mobileMenu,setMobileMenu]=useState(false);
+  const [mobileMenu,setMobileMenu]=useState(false);\n  const [profileOpen,setProfileOpen]=useState(false);\n  const [profileSaving,setProfileSaving]=useState(false);\n  const [profileForm,setProfileForm]=useState({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});
   useEffect(()=>{if(active) void refreshAdmin();},[active,refreshAdmin]);
-  useEffect(()=>{setMobileMenu(false);},[tab]);
+  useEffect(()=>{setMobileMenu(false);},[tab]);\n  useEffect(()=>{setProfileForm({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});},[profile]);
   const pendingRequests=requests.filter(r=>String(r.status||"").toLowerCase()==="pending").length;
   const pendingMembers=members.filter(m=>String(m.status||"").toLowerCase()==="pending").length;
   const inside=Number(attendanceSummary.currentlyInside)||0;
@@ -101,6 +101,6 @@ export function Desk({active}) {
         </div>
       </main>
     </div>
-    <CardModal member={cardMember} onClose={()=>setCardMember(null)}/>
+    <CardModal member={cardMember} onClose={()=>setCardMember(null)}/>\n    {profileOpen?<div className="amg-profile-overlay" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setProfileOpen(false);}}><section className="amg-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="amg-profile-title"><header className="amg-profile-dialog-head"><div><span className="amg-admin-page-kicker">ACCOUNT SETTINGS</span><h2 id="amg-profile-title">My profile</h2><p>Update your librarian account details.</p></div><button type="button" className="amg-profile-close" aria-label="Close profile" onClick={()=>setProfileOpen(false)}>×</button></header><form onSubmit={async event=>{event.preventDefault();setProfileSaving(true);const ok=await updateProfile(profileForm);setProfileSaving(false);if(ok)setProfileOpen(false);}}><div className="amg-profile-photo-row"><div className="amg-profile-photo">{profile?.photoURL?<img src={profile.photoURL} alt="Profile" />:initials}</div><label className="amg-profile-photo-action">Change photo<input type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={event=>{const file=event.target.files?.[0];event.target.value="";if(file)void updatePhoto(file);}}/></label><small>JPEG, PNG or WebP · up to 5 MB</small></div><div className="amg-profile-fields"><label>Full name<input required minLength="2" maxLength="150" value={profileForm.fullName} onChange={event=>setProfileForm(current=>({...current,fullName:event.target.value}))}/></label><label>Email address<input type="email" value={profileForm.email} onChange={event=>setProfileForm(current=>({...current,email:event.target.value}))} placeholder="name@example.com"/></label><label>Phone number<input type="tel" maxLength="30" value={profileForm.phone} onChange={event=>setProfileForm(current=>({...current,phone:event.target.value}))} placeholder="+254..."/></label><label>Address<input maxLength="240" value={profileForm.address} onChange={event=>setProfileForm(current=>({...current,address:event.target.value}))} placeholder="Your address"/></label></div><footer className="amg-profile-actions"><button type="button" className="amg-profile-cancel" onClick={()=>setProfileOpen(false)}>Cancel</button><button type="submit" className="amg-profile-save" disabled={profileSaving}>{profileSaving?"Saving…":"Save changes"}</button></footer></form></section></div>:null}
   </section>;
 }
