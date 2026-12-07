@@ -346,3 +346,9 @@ html[data-theme="dark"] #librarianSection .amg-notification-dismiss:hover{backgr
  #librarianSection .amg-admin-top-avatar,#librarianSection .amg-admin-topbar-actions .amg-notification-bell{width:35px;height:35px;flex-basis:35px}
  #librarianSection .amg-notification-panel{position:fixed;top:62px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 78px)}
 }
+
+
+/* Consistent vector icon sizing */
+#librarianSection .amg-admin-logout svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-note-icon svg{display:block;width:19px;height:19px;fill:currentColor}
+.amg-theme-float-icon svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
