@@ -6,7 +6,7 @@ import {
   login,
   logout,
   getMe,
-  updateProfilePhoto,
+  updateProfilePhoto,\n  updateOwnProfile,
   requestPasswordReset,
   completePasswordReset
 } from "../controllers/auth.controller.js";
@@ -51,6 +51,6 @@ router.post("/password-reset/request", passwordResetLimiter, requestPasswordRese
 router.post("/password-reset/complete", passwordResetLimiter, completePasswordReset);
 router.post("/logout", logout);
 router.get("/me", authenticate, getMe);
-router.patch("/photo", authenticate, profilePhotoLimiter, updateProfilePhoto);
+router.patch("/photo", authenticate, profilePhotoLimiter, updateProfilePhoto);\nrouter.patch("/profile", authenticate, updateOwnProfile);
 
 export default router;
