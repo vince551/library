@@ -9,16 +9,16 @@ import { EbooksTab, NewsAdminTab } from "./ContentTabs";
 import { StatisticsTab } from "./StatisticsTab";
 
 const MODULES = [
-  { id:"overview",title:"Overview",icon:"▦",group:"workspace" },
-  { id:"borrowRequestsTab",title:"Circulation desk",icon:"↗",group:"workspace",countKey:"requests" },
-  { id:"pendingLearnersTab",title:"Member approvals",icon:"✓",group:"workspace",countKey:"pendingMembers" },
-  { id:"allLearnersTab",title:"Members",icon:"◎",group:"workspace",countKey:"members" },
-  { id:"cardsAdminTab",title:"Library cards",icon:"▣",group:"workspace",countKey:"members" },
-  { id:"booksAdminTab",title:"Book inventory",icon:"▤",group:"collection",countKey:"books" },
-  { id:"ebooksTab",title:"Digital library",icon:"▧",group:"collection",countKey:"ebooks" },
+  { id:"overview",title:"Dashboard",icon:"▦",group:"workspace" },
+  { id:"borrowRequestsTab",title:"Borrowing Desk",icon:"↗",group:"workspace",countKey:"requests" },
+  { id:"pendingLearnersTab",title:"Applications",icon:"✓",group:"workspace",countKey:"pendingMembers" },
+  { id:"allLearnersTab",title:"Member Directory",icon:"◎",group:"workspace",countKey:"members" },
+  { id:"cardsAdminTab",title:"Membership Cards",icon:"▣",group:"workspace",countKey:"members" },
+  { id:"booksAdminTab",title:"Book Collection",icon:"▤",group:"collection",countKey:"books" },
+  { id:"ebooksTab",title:"E-Library",icon:"▧",group:"collection",countKey:"ebooks" },
   { id:"attendanceTab",title:"Attendance",icon:"⌁",group:"operations",countKey:"inside" },
   { id:"newsAdminTab",title:"News & events",icon:"✳",group:"operations" },
-  { id:"statisticsTab",title:"Reports & analytics",icon:"▥",group:"operations" }
+  { id:"statisticsTab",title:"Insights & Reports",icon:"▥",group:"operations" }
 ];
 const MODULE_TITLES=Object.fromEntries(MODULES.map(item=>[item.id,item.title]));
 const GROUPS=[{id:"workspace",label:"LIBRARY"},{id:"collection",label:"COLLECTION"},{id:"operations",label:"MANAGEMENT"}];
@@ -99,7 +99,7 @@ export function Desk({active}) {
           <div className="amg-admin-topbar-meta"><span className="amg-admin-status-dot"/><span>Library workspace</span></div>
         </header>
         <div className="amg-admin-page"><div className="amg-admin-page-heading"><div><span className="amg-admin-page-kicker">AMG LIBRARY / ADMINISTRATION</span><h1>{MODULE_TITLES[tab]}</h1><p>{tab==="overview"?"Your library at a glance.": "Manage "+MODULE_TITLES[tab].toLowerCase()+" for your library."}</p></div></div>
-          <div className="amg-admin-page-content">{renderPage()}</div>
+          <div className="amg-admin-page-content"><div className="workspace-panel">{renderPage()}</div></div>
         </div>
       </main>
     </div>
