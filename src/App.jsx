@@ -114,8 +114,8 @@ function Shell() {
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
       <MemoNewsSection active={section === "newsSection"} posts={publicPosts} />
-      <MemoDesk active={section === "librarianSection" && librarian} />
     </main>
+    <MemoDesk active={section === "librarianSection" && librarian} />
     <footer className="site-footer">
       <span>© {new Date().getFullYear()} AMG Library</span>
       <span>Learn. Discover. Grow.</span>
