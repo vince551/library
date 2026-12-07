@@ -2126,3 +2126,20 @@ label { display: grid; gap: 7px; color: #354b43; font-size: 13px; font-weight: 7
 @media (prefers-reduced-motion: reduce) {
   .amg-card-pair .amg-id-card { transition: none !important; }
 }
+
+
+/* CR80 landscape print proportions: 85.6 × 54 mm (1.585:1). */
+.amg-card-pair .amg-id-card {
+  aspect-ratio: 85.6 / 54;
+  height: auto;
+  min-height: 0;
+}
+.amg-card-pair .amg-id-front-content { padding: clamp(15px,2.2vw,24px); gap: 12px 16px; }
+.amg-card-pair .amg-id-back { min-height: 0; }
+@media (max-width: 760px) {
+  .amg-card-pair .amg-id-card { aspect-ratio: 85.6 / 54; min-height: 0; }
+  .amg-card-pair .amg-id-back { min-height: 0; }
+}
+@media (max-width: 420px) {
+  .amg-card-pair .amg-id-card { aspect-ratio: 85.6 / 54; min-height: 0; }
+}
