@@ -6,7 +6,8 @@ import {
   login,
   logout,
   getMe,
-  updateProfilePhoto,\n  updateOwnProfile,
+  updateProfilePhoto,
+  updateOwnProfile,
   requestPasswordReset,
   completePasswordReset
 } from "../controllers/auth.controller.js";
