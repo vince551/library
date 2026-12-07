@@ -1926,3 +1926,203 @@ label { display: grid; gap: 7px; color: #354b43; font-size: 13px; font-weight: 7
 @media (prefers-reduced-motion: reduce) {
   .amg-id-card { transition: none !important; }
 }
+
+
+/* AMG membership card — bespoke emerald/ivory identity system */
+.amg-card-pair {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+.amg-card-pair .amg-id-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 27% minmax(0,1fr);
+  width: 100%;
+  min-width: 0;
+  min-height: 258px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(190,207,195,.85);
+  border-radius: 18px;
+  color: #17372b;
+  background: #fbfcf8;
+  box-shadow: 0 16px 38px rgba(15,55,37,.13), inset 0 1px 0 rgba(255,255,255,.9);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.amg-card-pair .amg-id-brand-panel {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 22px 17px;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 5% 5%,rgba(255,255,255,.18),transparent 35%),
+    linear-gradient(155deg,#073c2d 0%,#075b40 55%,#0c7552 100%);
+}
+.amg-card-pair .amg-id-brand-panel::before,
+.amg-card-pair .amg-id-brand-panel::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.amg-card-pair .amg-id-brand-panel::before { top: -118px; right: -88px; box-shadow: 0 0 0 17px rgba(255,255,255,.035),0 0 0 35px rgba(255,255,255,.025); }
+.amg-card-pair .amg-id-brand-panel::after { bottom: -145px; left: -95px; width: 230px; height: 230px; }
+.amg-card-pair .amg-id-logo-wrap {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 5px;
+  padding: 7px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.68);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,.16);
+}
+.amg-card-pair .amg-id-logo { display: block; width: 100%; height: 100%; object-fit: contain; }
+.amg-card-pair .amg-id-brand-name { color: #fff; font-size: clamp(14px,1.55vw,20px); font-weight: 900; letter-spacing: -.045em; line-height: 1.05; }
+.amg-card-pair .amg-id-tagline { color: #d5eadc; font-size: 7px; font-weight: 800; letter-spacing: .11em; }
+.amg-card-pair .amg-id-brand-meta { margin-top: 9px; color: rgba(255,255,255,.67); font-size: 6px; font-weight: 800; letter-spacing: .12em; line-height: 1.5; }
+.amg-card-pair .amg-id-stripes { position: absolute; right: 0; bottom: 0; left: 0; height: 4px; background: linear-gradient(90deg,#d7b66b 0 28%,#fff 28% 72%,#79bd94 72%); }
+.amg-card-pair .amg-id-front-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 92px;
+  grid-template-rows: auto minmax(0,1fr) auto auto;
+  align-items: center;
+  gap: 8px 13px;
+  min-width: 0;
+  padding: 18px 20px 13px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(15,125,82,.07),transparent 34%),
+    linear-gradient(145deg,#fff 0%,#f7faf6 100%);
+}
+.amg-card-pair .amg-id-front-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  padding-bottom: 9px;
+  border-bottom: 1px solid #e6eee7;
+}
+.amg-card-pair .amg-id-front-heading > div { display: grid; gap: 3px; min-width: 0; }
+.amg-card-pair .amg-id-kicker { color: #8a9a8f; font-size: 7px; font-weight: 850; letter-spacing: .16em; }
+.amg-card-pair .amg-id-front-heading strong { color: #164b36; font-size: 10px; font-weight: 900; letter-spacing: .075em; }
+.amg-card-pair .amg-id-status { flex: 0 0 auto; padding: 5px 9px; border: 1px solid #cde8d7; border-radius: 999px; color: #08734c; background: #eaf7ef; font-size: 7px; font-weight: 900; letter-spacing: .1em; }
+.amg-card-pair .amg-id-status--pending { border-color: #f0dfb9; color: #8a6421; background: #fbf4e5; }
+.amg-card-pair .amg-id-status--suspended,
+.amg-card-pair .amg-id-status--rejected,
+.amg-card-pair .amg-id-status--expired { border-color: #efceca; color: #a43d35; background: #fff0ed; }
+.amg-card-pair .amg-id-person { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.amg-card-pair .amg-id-photo { flex: 0 0 auto; width: 72px; height: 88px; padding: 3px; border: 1px solid #d5e4d9; border-radius: 11px; object-fit: cover; background: #edf3ee; box-shadow: 0 5px 13px rgba(21,66,43,.12); }
+.amg-card-pair .amg-id-details { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.amg-card-pair .amg-id-details h3 { max-width: 100%; margin: 0 0 7px; color: #163c2d; font-size: clamp(14px,1.5vw,19px); font-weight: 900; line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.amg-card-pair .amg-id-pills { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 7px; }
+.amg-card-pair .amg-id-pills span { padding: 3px 7px; border: 1px solid #d9e9dd; border-radius: 999px; color: #176344; background: #edf6ef; font-size: 7px; font-weight: 800; }
+.amg-card-pair .amg-id-details small { margin: 2px 0 2px; color: #8a9a90; font-size: 7px; font-weight: 900; letter-spacing: .12em; }
+.amg-card-pair .amg-id-details > strong { color: #075b40; font-size: 12px; font-weight: 950; letter-spacing: .09em; overflow-wrap: anywhere; }
+.amg-card-pair .amg-id-school { max-width: 100%; margin-top: 5px; color: #74877b; font-size: 8px; font-weight: 650; overflow-wrap: anywhere; }
+.amg-card-pair .amg-id-qr-block { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; padding: 7px; border: 1px solid #e1ebe3; border-radius: 12px; color: #6f8276; background: rgba(255,255,255,.88); font-size: 6px; font-weight: 900; letter-spacing: .1em; text-align: center; }
+.amg-card-pair .amg-id-qr-block .qr-holder,
+.amg-card-pair .amg-id-qr-block svg,
+.amg-card-pair .amg-id-qr-block canvas { display: block; width: 65px; height: 65px; margin: 0 auto; }
+.amg-card-pair .amg-id-qr-block small { color: #9aa79e; font-size: 5px; font-weight: 800; }
+.amg-card-pair .amg-id-code-pending { display: grid; place-items: center; width: 65px; height: 65px; color: #87958c; background: #f0f4f0; }
+.amg-card-pair .amg-id-front-barcode { grid-column: 1; grid-row: 3; max-width: 235px; min-width: 0; padding-top: 5px; border-top: 1px solid #e6eee8; }
+.amg-card-pair .amg-id-front-barcode svg,
+.amg-card-pair .amg-id-front-barcode canvas { display: block; max-width: 100%; height: 24px; }
+.amg-card-pair .amg-id-front-footer { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 10px; padding-top: 6px; border-top: 1px solid #e6eee8; color: #99a69d; font-size: 6px; font-weight: 700; letter-spacing: .04em; }
+.amg-card-pair .amg-id-back { display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; padding: 18px 22px 14px; background: radial-gradient(circle at 100% 0%,rgba(12,111,75,.08),transparent 34%),linear-gradient(145deg,#fff,#f6f9f5); }
+.amg-card-pair .amg-id-back-brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid #e2ebe3; color: #527060; font-size: 7px; font-weight: 900; letter-spacing: .1em; }
+.amg-card-pair .amg-id-back-brand-lockup { display: flex; align-items: center; gap: 9px; }
+.amg-card-pair .amg-id-back-brand-lockup img { width: 34px; height: 34px; padding: 3px; border: 1px solid #e2eae3; border-radius: 8px; object-fit: contain; background: #fff; }
+.amg-card-pair .amg-id-back-brand-lockup div { display: grid; gap: 2px; }
+.amg-card-pair .amg-id-back-brand-lockup strong { color: #174c36; font-size: 11px; letter-spacing: -.02em; }
+.amg-card-pair .amg-id-back-brand-lockup small { color: #87968b; font-size: 6px; letter-spacing: .11em; }
+.amg-card-pair .amg-id-back-content { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 0; padding: 12px 0; }
+.amg-card-pair .amg-id-rules { flex: 1 1 auto; min-width: 0; }
+.amg-card-pair .amg-id-rules h3 { margin: 0 0 7px; color: #176344; font-size: 8px; font-weight: 900; letter-spacing: .13em; }
+.amg-card-pair .amg-id-rules ol { display: grid; gap: 4px; margin: 0; padding-left: 15px; color: #64776b; font-size: 8px; line-height: 1.4; }
+.amg-card-pair .amg-id-back-reference { flex: 0 0 190px; display: grid; justify-items: center; min-width: 0; padding: 10px; border: 1px solid #e1eae2; border-radius: 11px; background: rgba(255,255,255,.85); }
+.amg-card-pair .amg-id-back-label { margin-bottom: 7px; color: #87968b; font-size: 6px; font-weight: 900; letter-spacing: .12em; }
+.amg-card-pair .amg-id-back-reference svg,
+.amg-card-pair .amg-id-back-reference canvas { display: block; max-width: 100%; }
+.amg-card-pair .amg-id-back-reference > strong { margin-top: 4px; color: #174c36; font-size: 8px; letter-spacing: .09em; }
+.amg-card-pair .amg-id-dates { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 14px; margin-top: 9px; }
+.amg-card-pair .amg-id-dates > div { display: grid; gap: 2px; }
+.amg-card-pair .amg-id-dates b { color: #8b9a90; font-size: 6px; letter-spacing: .1em; }
+.amg-card-pair .amg-id-dates strong { color: #365d48; font-size: 7px; }
+.amg-card-pair .amg-id-back-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 9px; border-top: 1px solid #e2ebe3; color: #829187; font-size: 7px; }
+.amg-card-pair .amg-id-back-footer > div { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px; }
+.amg-card-pair .amg-id-back-footer > div strong { color: #176344; letter-spacing: .1em; }
+.amg-card-pair .amg-id-back-footer b { color: #176344; font-size: 7px; letter-spacing: .12em; white-space: nowrap; }
+@media (max-width: 760px) {
+  .amg-card-pair .amg-id-card { grid-template-columns: 25% minmax(0,1fr); min-height: 225px; }
+  .amg-card-pair .amg-id-brand-panel { padding: 15px 10px; }
+  .amg-card-pair .amg-id-logo-wrap { width: 54px; height: 54px; border-radius: 12px; }
+  .amg-card-pair .amg-id-brand-name { font-size: 13px; }
+  .amg-card-pair .amg-id-brand-meta { font-size: 5px; }
+  .amg-card-pair .amg-id-front-content { grid-template-columns: minmax(0,1fr) 76px; gap: 7px; padding: 13px 11px 10px; }
+  .amg-card-pair .amg-id-photo { width: 55px; height: 68px; }
+  .amg-card-pair .amg-id-person { gap: 8px; }
+  .amg-card-pair .amg-id-details h3 { font-size: 12px; }
+  .amg-card-pair .amg-id-pills span { font-size: 6px; padding: 2px 5px; }
+  .amg-card-pair .amg-id-qr-block { padding: 5px; }
+  .amg-card-pair .amg-id-qr-block .qr-holder,
+  .amg-card-pair .amg-id-qr-block svg,
+  .amg-card-pair .amg-id-qr-block canvas { width: 55px; height: 55px; }
+  .amg-card-pair .amg-id-back { min-height: 205px; padding: 13px; }
+  .amg-card-pair .amg-id-back-reference { flex-basis: 145px; padding: 7px; }
+}
+@media (max-width: 420px) {
+  .amg-card-pair .amg-id-card { grid-template-columns: 23% minmax(0,1fr); min-height: 205px; border-radius: 13px; }
+  .amg-card-pair .amg-id-brand-panel { padding: 10px 6px; gap: 6px; }
+  .amg-card-pair .amg-id-logo-wrap { width: 40px; height: 40px; padding: 4px; }
+  .amg-card-pair .amg-id-brand-name { font-size: 10px; }
+  .amg-card-pair .amg-id-tagline { font-size: 5px; letter-spacing: .04em; }
+  .amg-card-pair .amg-id-brand-meta { display: none; }
+  .amg-card-pair .amg-id-front-content { grid-template-columns: minmax(0,1fr) 58px; gap: 5px; padding: 9px 7px 8px; }
+  .amg-card-pair .amg-id-kicker { font-size: 5px; }
+  .amg-card-pair .amg-id-front-heading strong { font-size: 7px; }
+  .amg-card-pair .amg-id-status { padding: 3px 5px; font-size: 5px; }
+  .amg-card-pair .amg-id-photo { width: 43px; height: 54px; padding: 2px; }
+  .amg-card-pair .amg-id-person { gap: 6px; }
+  .amg-card-pair .amg-id-details h3 { font-size: 9px; margin-bottom: 4px; }
+  .amg-card-pair .amg-id-details small { font-size: 5px; }
+  .amg-card-pair .amg-id-details > strong { font-size: 8px; }
+  .amg-card-pair .amg-id-school { font-size: 6px; }
+  .amg-card-pair .amg-id-pills { gap: 2px; margin-bottom: 4px; }
+  .amg-card-pair .amg-id-pills span { padding: 2px 4px; font-size: 5px; }
+  .amg-card-pair .amg-id-qr-block { padding: 3px; font-size: 5px; }
+  .amg-card-pair .amg-id-qr-block .qr-holder,
+  .amg-card-pair .amg-id-qr-block svg,
+  .amg-card-pair .amg-id-qr-block canvas { width: 44px; height: 44px; }
+  .amg-card-pair .amg-id-front-footer { font-size: 5px; }
+  .amg-card-pair .amg-id-back-content { align-items: flex-start; gap: 7px; }
+  .amg-card-pair .amg-id-rules ol { font-size: 6px; gap: 3px; }
+  .amg-card-pair .amg-id-back-reference { flex-basis: 100px; padding: 5px; }
+  .amg-card-pair .amg-id-back-reference > strong { font-size: 6px; }
+  .amg-card-pair .amg-id-back-footer { font-size: 5px; }
+  .amg-card-pair .amg-id-back-footer b { font-size: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .amg-card-pair .amg-id-card { transition: none !important; }
+}
