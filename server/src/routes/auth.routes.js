@@ -52,6 +52,7 @@ router.post("/password-reset/request", passwordResetLimiter, requestPasswordRese
 router.post("/password-reset/complete", passwordResetLimiter, completePasswordReset);
 router.post("/logout", logout);
 router.get("/me", authenticate, getMe);
-router.patch("/photo", authenticate, profilePhotoLimiter, updateProfilePhoto);\nrouter.patch("/profile", authenticate, updateOwnProfile);
+router.patch("/photo", authenticate, profilePhotoLimiter, updateProfilePhoto);
+router.patch("/profile", authenticate, updateOwnProfile);
 
 export default router;
