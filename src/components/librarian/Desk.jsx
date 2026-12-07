@@ -24,7 +24,13 @@ const MODULE_TITLES=Object.fromEntries(MODULES.map(item=>[item.id,item.title]));
 const GROUPS=[{id:"workspace",label:"LIBRARY"},{id:"collection",label:"COLLECTION"},{id:"operations",label:"MANAGEMENT"}];
 const formatToday=()=>new Intl.DateTimeFormat("en-KE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 
-function NavIcon({name}) {\n  const paths={grid:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,users:<><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,book:<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></>,card:<><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.7-1.5 3.3-1.5 4 0M13 10h5M13 14h5"/></>,check:<><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 11 2 2 5-5M8 17h8"/></>,swap:<><path d="m16 3 4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></>,calendar:<><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-13 5 2 2 4-4"/></>,news:<><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></>,chart:<><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-7"/></>,library:<><path d="M4 5.5 8 3l4 2.5L8 8 4 5.5ZM4 12l4-2.5 4 2.5L8 14.5 4 12ZM4 18.5 8 16l4 2.5L8 21l-4-2.5ZM14 5h6M14 12h6M14 19h6"/></>};\n  const key=name==="book-open"?"book":name==="id-card"?"card":name==="clipboard-check"?"check":name==="arrow-left-right"?"swap":name==="calendar-check"?"calendar":name==="newspaper"?"news":name;\n  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[key]||paths.grid}</g></svg>;\n}\n\nfunction CardsTab({members,onViewCard}) {
+function NavIcon({name}) {
+  const paths={grid:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,users:<><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,book:<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></>,card:<><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.7-1.5 3.3-1.5 4 0M13 10h5M13 14h5"/></>,check:<><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 11 2 2 5-5M8 17h8"/></>,swap:<><path d="m16 3 4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></>,calendar:<><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-13 5 2 2 4-4"/></>,news:<><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></>,chart:<><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-7"/></>,library:<><path d="M4 5.5 8 3l4 2.5L8 8 4 5.5ZM4 12l4-2.5 4 2.5L8 14.5 4 12ZM4 18.5 8 16l4 2.5L8 21l-4-2.5ZM14 5h6M14 12h6M14 19h6"/></>};
+  const key=name==="book-open"?"book":name==="id-card"?"card":name==="clipboard-check"?"check":name==="arrow-left-right"?"swap":name==="calendar-check"?"calendar":name==="newspaper"?"news":name;
+  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[key]||paths.grid}</g></svg>;
+}
+
+function CardsTab({members,onViewCard}) {
   const eligible=members.filter(member=>String(member.status||"").toLowerCase()==="active");
   return <div id="cardsAdminTab" className="tab-content active admin-cards-page">
     <div className="admin-page-intro"><div><span className="eyebrow">MEMBER SERVICES</span><h3>Library membership cards</h3><p className="muted">Preview or download a member's official AMG Library card.</p></div><span className="admin-result-count">{eligible.length} active cards</span></div>
@@ -46,9 +52,37 @@ export function Desk({active}) {
   const [cardMember,setCardMember]=useState(null);
   const [mobileMenu,setMobileMenu]=useState(false);
   const [profileOpen,setProfileOpen]=useState(false);
-  const [profileSaving,setProfileSaving]=useState(false);\n  const [notifications,setNotifications]=useState([]);\n  const [notificationsOpen,setNotificationsOpen]=useState(false);\n  const [notificationBaselineReady,setNotificationBaselineReady]=useState(false);\n  const observedNotifications=useRef(null);\n  const notificationKey=`amg-librarian-notifications:${user?.id||user?.email||"staff"}`;
+  const [profileSaving,setProfileSaving]=useState(false);
+  const [notifications,setNotifications]=useState([]);
+  const [notificationsOpen,setNotificationsOpen]=useState(false);
+  const [notificationBaselineReady,setNotificationBaselineReady]=useState(false);
+  const observedNotifications=useRef(null);
+  const notificationKey=`amg-librarian-notifications:${user?.id||user?.email||"staff"}`;
   const [profileForm,setProfileForm]=useState({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});
-  useEffect(()=>{\n    if(!active)return;\n    let mounted=true;\n    refreshAdmin().then(ok=>{if(mounted&&ok)setNotificationBaselineReady(true);});\n    const poll=window.setInterval(()=>{void refreshAdmin();},30000);\n    return()=>{mounted=false;window.clearInterval(poll);};\n  },[active,refreshAdmin]);\n  useEffect(()=>{\n    try{const saved=JSON.parse(window.localStorage.getItem(notificationKey)||"[]");setNotifications(Array.isArray(saved)?saved:[]);}catch{setNotifications([]);}\n    observedNotifications.current=null;\n    setNotificationBaselineReady(false);\n  },[notificationKey]);\n  useEffect(()=>{\n    if(!notificationBaselineReady)return;\n    const current={members:new Set(members.map(item=>String(item.id))),requests:new Set(requests.map(item=>String(item.id)))};\n    if(!observedNotifications.current){observedNotifications.current=current;return;}\n    const previous=observedNotifications.current;\n    const additions=[];\n    members.filter(item=>!previous.members.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`member-${item.id}`,type:"member",title:"New learner application",message:`${item.full_name||"A learner"} submitted a membership application.`,target:"pendingLearnersTab",createdAt:new Date().toISOString(),read:false}));\n    requests.filter(item=>!previous.requests.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`request-${item.id}`,type:"request",title:"New borrowing request",message:`${item.user_name||item.userName||"A learner"} requested ${item.book_title||item.bookTitle||"a book"}.`,target:"borrowRequestsTab",createdAt:new Date().toISOString(),read:false}));\n    observedNotifications.current=current;\n    if(additions.length)setNotifications(currentList=>[...additions,...currentList].slice(0,100));\n  },[members,requests,notificationBaselineReady]);\n  useEffect(()=>{try{window.localStorage.setItem(notificationKey,JSON.stringify(notifications));}catch{}},[notifications,notificationKey]);
+  useEffect(()=>{
+    if(!active)return;
+    let mounted=true;
+    refreshAdmin().then(ok=>{if(mounted&&ok)setNotificationBaselineReady(true);});
+    const poll=window.setInterval(()=>{void refreshAdmin();},30000);
+    return()=>{mounted=false;window.clearInterval(poll);};
+  },[active,refreshAdmin]);
+  useEffect(()=>{
+    try{const saved=JSON.parse(window.localStorage.getItem(notificationKey)||"[]");setNotifications(Array.isArray(saved)?saved:[]);}catch{setNotifications([]);}
+    observedNotifications.current=null;
+    setNotificationBaselineReady(false);
+  },[notificationKey]);
+  useEffect(()=>{
+    if(!notificationBaselineReady)return;
+    const current={members:new Set(members.map(item=>String(item.id))),requests:new Set(requests.map(item=>String(item.id)))};
+    if(!observedNotifications.current){observedNotifications.current=current;return;}
+    const previous=observedNotifications.current;
+    const additions=[];
+    members.filter(item=>!previous.members.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`member-${item.id}`,type:"member",title:"New learner application",message:`${item.full_name||"A learner"} submitted a membership application.`,target:"pendingLearnersTab",createdAt:new Date().toISOString(),read:false}));
+    requests.filter(item=>!previous.requests.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`request-${item.id}`,type:"request",title:"New borrowing request",message:`${item.user_name||item.userName||"A learner"} requested ${item.book_title||item.bookTitle||"a book"}.`,target:"borrowRequestsTab",createdAt:new Date().toISOString(),read:false}));
+    observedNotifications.current=current;
+    if(additions.length)setNotifications(currentList=>[...additions,...currentList].slice(0,100));
+  },[members,requests,notificationBaselineReady]);
+  useEffect(()=>{try{window.localStorage.setItem(notificationKey,JSON.stringify(notifications));}catch{}},[notifications,notificationKey]);
   useEffect(()=>{setMobileMenu(false);},[tab]);
   useEffect(()=>{setProfileForm({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});},[profile]);
   const pendingRequests=requests.filter(r=>String(r.status||"").toLowerCase()==="pending").length;
@@ -57,7 +91,10 @@ export function Desk({active}) {
   const availableCopies=books.reduce((sum,book)=>sum+Number(book.available||0),0);
   const staffName=profile?.fullName||user?.email||"Librarian";
   const initials=staffName.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"L";
-  const counts={requests:pendingRequests,pendingMembers,members:members.length,books:books.length,inside,ebooks:ebooks.length};\n  const unreadNotifications=notifications.filter(item=>!item.read).length;\n  const openNotification=item=>{setTab(item.target);setNotifications(list=>list.map(entry=>entry.id===item.id?{...entry,read:true}:entry));setNotificationsOpen(false);};\n  const markAllRead=()=>setNotifications(list=>list.map(item=>({...item,read:true})));
+  const counts={requests:pendingRequests,pendingMembers,members:members.length,books:books.length,inside,ebooks:ebooks.length};
+  const unreadNotifications=notifications.filter(item=>!item.read).length;
+  const openNotification=item=>{setTab(item.target);setNotifications(list=>list.map(entry=>entry.id===item.id?{...entry,read:true}:entry));setNotificationsOpen(false);};
+  const markAllRead=()=>setNotifications(list=>list.map(item=>({...item,read:true})));
   const renderPage=()=>{
     switch(tab){
       case "overview":return <div className="workspace-home">
