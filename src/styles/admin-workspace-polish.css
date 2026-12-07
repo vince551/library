@@ -228,3 +228,39 @@ html[data-theme="dark"] #librarianSection .amg-admin-page-content .data-table tb
   html[data-theme="dark"] #librarianSection .amg-admin-page-content .data-table tbody td{border-bottom-color:#1e3d2f}
   html[data-theme="dark"] #librarianSection .amg-admin-page-content .data-table tbody td[data-label]:before{color:#9ab3a6}
 }
+
+
+/* AMG Library Kibra workspace refinements */
+#librarianSection .amg-admin-shell{min-height:100vh}
+#librarianSection .amg-admin-sidebar{padding-top:22px}
+#librarianSection .amg-admin-brand{gap:10px;padding:0 6px 20px;margin-bottom:4px}
+#librarianSection .amg-admin-brand-logo{display:block;width:43px;height:43px;flex:0 0 43px;object-fit:contain;border-radius:10px;background:#fff}
+#librarianSection .amg-admin-brand strong{font-size:16px;white-space:nowrap}
+#librarianSection .amg-admin-brand strong span{color:#1678c8}
+#librarianSection .amg-admin-nav{gap:17px}
+#librarianSection .amg-admin-page{padding:22px clamp(20px,2.6vw,36px) 34px}
+#librarianSection .amg-admin-topbar{min-height:52px}
+#librarianSection .amg-admin-page-content .workspace-home{display:grid;gap:18px}
+#librarianSection .amg-admin-page-content .workspace-hero-compact{min-height:132px;padding:22px 26px;border-radius:15px}
+#librarianSection .amg-admin-page-content .workspace-hero-compact h2{font-size:clamp(23px,2.8vw,32px)}
+#librarianSection .amg-admin-page-content .workspace-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+#librarianSection .amg-admin-page-content .workspace-metric{min-width:0;padding:17px 18px;border-radius:13px}
+#librarianSection .amg-admin-page-content .workspace-metric strong{font-size:clamp(22px,2.4vw,29px)}
+#librarianSection .amg-admin-page-content .insight-header{margin:5px 0 14px}
+#librarianSection .amg-admin-page-content .insight-summary-grid{margin-bottom:18px}
+#librarianSection .amg-admin-page-content .insight-chart-grid{gap:14px}
+#librarianSection .amg-admin-page-content .insight-panel,
+#librarianSection .amg-admin-page-content .insight-wide-panel{border-radius:15px}
+#librarianSection .amg-admin-page-content .insight-donut{box-shadow:0 8px 20px rgba(37,99,235,.12)}
+#librarianSection .amg-admin-page-content .insight-trend-line{stroke-width:3}
+#librarianSection .amg-admin-page-content .insight-trend-point{fill:#fff;stroke:#2563eb;stroke-width:2.5}
+#librarianSection .amg-admin-page-content .insight-trend-gridline{stroke:rgba(37,99,235,.12)}
+#librarianSection .amg-admin-page-content .insight-bar-track{background:#eaf2fb}
+#librarianSection .amg-admin-page-content .insight-bar-track>span{border-radius:999px}
+html[data-theme=dark] #librarianSection .amg-admin-page-content .insight-bar-track{background:#142d42}
+@media(max-width:760px){
+ #librarianSection .amg-admin-page{padding:16px 13px 28px}
+ #librarianSection .amg-admin-page-content .workspace-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #librarianSection .amg-admin-page-content .workspace-metric{padding:13px}
+ #librarianSection .amg-admin-page-content .workspace-hero-compact{min-height:0;padding:19px 17px}
+}
