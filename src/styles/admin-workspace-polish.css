@@ -264,3 +264,36 @@ html[data-theme=dark] #librarianSection .amg-admin-page-content .insight-bar-tra
  #librarianSection .amg-admin-page-content .workspace-metric{padding:13px}
  #librarianSection .amg-admin-page-content .workspace-hero-compact{min-height:0;padding:19px 17px}
 }
+
+
+/* Librarian account controls and profile editor */
+#librarianSection .amg-admin-account{display:flex;align-items:center;gap:10px;min-width:0}
+#librarianSection .amg-admin-avatar-button{padding:0;border:0;cursor:pointer;overflow:hidden;display:grid;place-items:center;flex:0 0 40px}
+#librarianSection .amg-admin-avatar-button img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+#librarianSection .amg-admin-avatar-button:focus-visible,
+#librarianSection .amg-admin-logout:focus-visible{outline:3px solid rgba(37,99,235,.35);outline-offset:3px}
+#librarianSection .amg-admin-account-copy{flex:1;min-width:0}
+#librarianSection .amg-admin-account-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#librarianSection .amg-admin-logout{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1px solid rgba(37,99,235,.18);border-radius:9px;padding:8px 10px;background:rgba(37,99,235,.07);color:var(--text-primary,#18364b);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+#librarianSection .amg-admin-logout:hover{background:rgba(37,99,235,.13)}
+.amg-profile-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:20px;background:rgba(8,20,31,.55);backdrop-filter:blur(7px)}
+.amg-profile-dialog{width:min(100%,560px);max-height:min(90vh,760px);overflow:auto;border:1px solid rgba(37,99,235,.18);border-radius:20px;background:var(--surface,#fff);color:var(--text-primary,#18364b);box-shadow:0 28px 90px rgba(5,24,43,.28);padding:26px}
+.amg-profile-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:22px}
+.amg-profile-dialog-head h2{margin:5px 0;font-size:25px}
+.amg-profile-dialog-head p{margin:0;color:var(--text-secondary,#64748b)}
+.amg-profile-close{width:36px;height:36px;border:0;border-radius:10px;background:rgba(100,116,139,.12);font-size:25px;cursor:pointer;color:inherit}
+.amg-profile-photo-row{display:flex;align-items:center;gap:12px;margin-bottom:22px;padding:14px;border-radius:14px;background:rgba(37,99,235,.06)}
+.amg-profile-photo{width:54px;height:54px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#0f766e;color:#fff;font-weight:800}
+.amg-profile-photo img{width:100%;height:100%;object-fit:cover}
+.amg-profile-photo-action{color:#2563eb;font-weight:700;font-size:13px;cursor:pointer}
+.amg-profile-photo-row small{margin-left:auto;color:var(--text-secondary,#64748b);font-size:11px}
+.amg-profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.amg-profile-fields label{display:grid;gap:7px;font-size:13px;font-weight:700}
+.amg-profile-fields input{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(100,116,139,.25);border-radius:10px;background:var(--input-bg,#fff);color:inherit;font:inherit;font-weight:400}
+.amg-profile-fields input:focus{outline:2px solid rgba(37,99,235,.22);border-color:#2563eb}
+.amg-profile-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.amg-profile-cancel,.amg-profile-save{border-radius:10px;padding:11px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.amg-profile-cancel{border:1px solid rgba(100,116,139,.25);background:transparent;color:inherit}
+.amg-profile-save{border:1px solid #166534;background:#166534;color:#fff}
+.amg-profile-save:disabled{opacity:.6;cursor:wait}
+@media(max-width:560px){.amg-profile-dialog{padding:20px}.amg-profile-fields{grid-template-columns:1fr}.amg-profile-photo-row{flex-wrap:wrap}.amg-profile-photo-row small{width:100%;margin-left:66px}}
