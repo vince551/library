@@ -56,13 +56,13 @@ export function MemberProfile({ active }) {
             }
             .amg-card-pair .amg-id-card {
               display: grid !important;
-              grid-template-columns: 34% minmax(0, 1fr) !important;
+              grid-template-columns: 27% minmax(0, 1fr) !important;
               width: 860px !important;
               min-width: 860px !important;
               max-width: 860px !important;
-              height: 270px !important;
-              min-height: 270px !important;
-              max-height: 270px !important;
+              height: 543px !important;
+              min-height: 543px !important;
+              max-height: 543px !important;
               box-sizing: border-box !important;
               overflow: hidden !important;
               transform: none !important;
