@@ -108,18 +108,18 @@ function Shell() {
   }, []);
 
   return <>
-    <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} />
-    <main className="container">
+    {section !== "librarianSection" ? <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} /> : null}
+    {section !== "librarianSection" ? <main className="container">
       <MemoHero active={section === "heroSection"} onNavigate={showSection} onOpenAuth={openAuth} books={books} ebooks={ebooks} posts={publicPosts} />
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
       <MemoNewsSection active={section === "newsSection"} posts={publicPosts} />
-    </main>
+    </main> : null}
     <MemoDesk active={section === "librarianSection" && librarian} />
-    <footer className="site-footer">
+    {section !== "librarianSection" ? <footer className="site-footer">
       <span>© {new Date().getFullYear()} AMG Library</span>
       <span>Learn. Discover. Grow.</span>
-    </footer>
+    </footer> : null}
     <AuthModal initialResetToken={INITIAL_RESET_TOKEN} open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onModeChange={setAuthMode} />
     <FloatingThemeToggle />
   </>;
