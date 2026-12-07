@@ -57,11 +57,11 @@ export function Desk({active}) {
   const renderPage=()=>{
     switch(tab){
       case "overview":return <div className="workspace-home">
-        <header className="workspace-hero"><div className="workspace-hero-copy"><span className="workspace-eyebrow">AMG LIBRARY · STAFF WORKSPACE</span><h2>Good work starts with a well-run library.</h2><p>Welcome back, {staffName}. Here's what's happening in your library today.</p></div><div className="workspace-hero-meta"><span>YOUR WORKSPACE</span><strong>{formatToday()}</strong></div></header>
+        <header className="workspace-hero workspace-hero-compact"><div className="workspace-hero-copy"><span className="workspace-eyebrow">AMG LIBRARY KIBRA · STAFF WORKSPACE</span><h2>Good to see you, {staffName.split(" ")[0]}.</h2><p>Here is your library at a glance.</p></div><div className="workspace-hero-meta"><span>TODAY</span><strong>{formatToday()}</strong></div></header>
         <div className="workspace-metrics" aria-label="Library overview">
           <div className="workspace-metric"><strong>{members.length}</strong><span>Registered members</span></div><div className="workspace-metric"><strong>{books.length}</strong><span>Physical book titles</span></div><div className="workspace-metric"><strong>{pendingRequests}</strong><span>Requests to review</span></div><div className="workspace-metric"><strong>{availableCopies}</strong><span>Available copies</span></div>
         </div>
-        <StatisticsTab active/>
+        <StatisticsTab active compact/>
       </div>;
       case "borrowRequestsTab":return <BorrowRequestsTab active/>;
       case "pendingLearnersTab":return <PendingLearnersTab active/>;
@@ -78,8 +78,7 @@ export function Desk({active}) {
   return <section id="librarianSection" className={"section"+(active?" active":"")}>
     <div className="amg-admin-shell">
       <aside className={"amg-admin-sidebar"+(mobileMenu?" is-open":"")}>
-        <div className="amg-admin-brand"><span className="amg-admin-brand-mark">A</span><span><strong>AMG Library<span>.</span></strong><small>LIBRARIAN WORKSPACE</small></span></div>
-        <div className="amg-admin-library-chip"><span className="amg-admin-library-icon">▤</span><span><strong>Library workspace</strong><small>Staff administration</small></span><span className="amg-admin-online-dot"/></div>
+        <div className="amg-admin-brand"><img src="/images/logo.png" alt="AMG Library Kibra logo" className="amg-admin-brand-logo" onError={event=>{event.currentTarget.style.display="none";}}/><span><strong>AMG Library <span>Kibra</span></strong><small>LIBRARIAN WORKSPACE</small></span></div></div>
         <nav className="amg-admin-nav" aria-label="Librarian navigation">
           {GROUPS.map(group=><div className="amg-admin-nav-group" key={group.id}>
             <p className="amg-admin-nav-caption">{group.label}</p>
@@ -88,8 +87,7 @@ export function Desk({active}) {
             </button>)}
           </div>)}
         </nav>
-        <div className="amg-admin-sidebar-bottom"><div className="amg-admin-sidebar-note"><span>✦</span><div><strong>Keep your library moving.</strong><small>Manage your daily library operations from one place.</small></div></div>
-          <div className="amg-admin-account"><span className="amg-admin-avatar">{initials}</span><span className="amg-admin-account-copy"><strong>{staffName}</strong><small>Librarian</small></span></div>
+        <div className="amg-admin-sidebar-bottom"><div className="amg-admin-account"><span className="amg-admin-avatar">{initials}</span><span className="amg-admin-account-copy"><strong>{staffName}</strong><small>Librarian</small></span></div>
         </div>
       </aside>
       {mobileMenu?<button className="amg-admin-scrim" type="button" aria-label="Close navigation" onClick={()=>setMobileMenu(false)}/>:null}
@@ -98,7 +96,7 @@ export function Desk({active}) {
           <div className="amg-admin-breadcrumb"><span>Workspace</span><b>/</b><strong>{MODULE_TITLES[tab]}</strong></div>
           <div className="amg-admin-topbar-meta"><span className="amg-admin-status-dot"/><span>Library workspace</span></div>
         </header>
-        <div className="amg-admin-page"><div className="amg-admin-page-heading"><div><span className="amg-admin-page-kicker">AMG LIBRARY / ADMINISTRATION</span><h1>{MODULE_TITLES[tab]}</h1><p>{tab==="overview"?"Your library at a glance.": "Manage "+MODULE_TITLES[tab].toLowerCase()+" for your library."}</p></div></div>
+        <div className="amg-admin-page">{tab!=="overview"?<div className="amg-admin-page-heading"><div><span className="amg-admin-page-kicker">AMG LIBRARY KIBRA / ADMINISTRATION</span><h1>{MODULE_TITLES[tab]}</h1><p>{"Manage "+MODULE_TITLES[tab].toLowerCase()+" for your library."}</p></div></div>:null}
           <div className="amg-admin-page-content">{renderPage()}</div>
         </div>
       </main>
