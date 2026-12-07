@@ -4,12 +4,12 @@ import "../amg-glassmorphism.css";
 import "./styles/catalogue.css";
 import "./styles/premium-responsive.css";
 import "./styles/librarian-workspace.css";
-import "./styles/admin-workspace-polish.css";
 import "./styles/theme-system.css";
 import "./styles/auth-experience.css";
 import "./styles/catalogue-card-responsive.css";
 import "./styles/dark-theme-overrides.css";
 import "./styles/notifications.css";
+import "./styles/admin-workspace-polish.css";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(<App />);
