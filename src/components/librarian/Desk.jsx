@@ -57,7 +57,8 @@ export function Desk({active}) {
   const [notificationsOpen,setNotificationsOpen]=useState(false);
   const [notificationBaselineReady,setNotificationBaselineReady]=useState(false);
   const observedNotifications=useRef(null);
-  const notificationKey=`amg-librarian-notifications:${user?.id||user?.email||"staff"}`;\n  const seenNotificationKey=`${notificationKey}:seen`;
+  const notificationKey=`amg-librarian-notifications:${user?.id||user?.email||"staff"}`;
+  const seenNotificationKey=`${notificationKey}:seen`;
   const [profileForm,setProfileForm]=useState({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});
   useEffect(()=>{
     if(!active)return;
@@ -67,8 +68,7 @@ export function Desk({active}) {
     return()=>{mounted=false;window.clearInterval(poll);};
   },[active,refreshAdmin]);
   useEffect(()=>{
-    try{const saved=JSON.parse(window.localStorage.getItem(notificationKey)||"[]");setNotifications(Array.isArray(saved)?saved:[]);}catch{setNotifications([]);}
-    observedNotifications.current=null;
+    try{const saved=JSON.parse(window.localStorage.getItem(notificationKey)||"[]");setNotifications(Array.isArray(saved)?saved:[]);const seen=JSON.parse(window.localStorage.getItem(seenNotificationKey)||"null");observedNotifications.current=seen?{members:new Set(seen.members||[]),requests:new Set(seen.requests||[])}:null;}catch{setNotifications([]);observedNotifications.current=null;}
     setNotificationBaselineReady(false);
   },[notificationKey]);
   useEffect(()=>{
@@ -80,6 +80,7 @@ export function Desk({active}) {
     members.filter(item=>!previous.members.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`member-${item.id}`,type:"member",title:"New learner application",message:`${item.full_name||"A learner"} submitted a membership application.`,target:"pendingLearnersTab",createdAt:new Date().toISOString(),read:false}));
     requests.filter(item=>!previous.requests.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`request-${item.id}`,type:"request",title:"New borrowing request",message:`${item.user_name||item.userName||"A learner"} requested ${item.book_title||item.bookTitle||"a book"}.`,target:"borrowRequestsTab",createdAt:new Date().toISOString(),read:false}));
     observedNotifications.current=current;
+    try{window.localStorage.setItem(seenNotificationKey,JSON.stringify({members:[...current.members],requests:[...current.requests]}));}catch{}
     if(additions.length)setNotifications(currentList=>[...additions,...currentList].slice(0,100));
   },[members,requests,notificationBaselineReady,seenNotificationKey]);
   useEffect(()=>{try{window.localStorage.setItem(notificationKey,JSON.stringify(notifications));}catch{}},[notifications,notificationKey]);
