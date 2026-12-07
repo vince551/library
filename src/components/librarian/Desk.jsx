@@ -99,7 +99,7 @@ export function Desk({active}) {
           <div className="amg-admin-topbar-meta"><span className="amg-admin-status-dot"/><span>Library workspace</span></div>
         </header>
         <div className="amg-admin-page"><div className="amg-admin-page-heading"><div><span className="amg-admin-page-kicker">AMG LIBRARY / ADMINISTRATION</span><h1>{MODULE_TITLES[tab]}</h1><p>{tab==="overview"?"Your library at a glance.": "Manage "+MODULE_TITLES[tab].toLowerCase()+" for your library."}</p></div></div>
-          <div className="amg-admin-page-content"><div className="workspace-panel">{renderPage()}</div></div>
+          <div className="amg-admin-page-content">{renderPage()}</div>
         </div>
       </main>
     </div>
