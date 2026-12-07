@@ -1,4 +1,5 @@
 import { forwardRef } from "react";
+import "../styles/member-card-branding.css";
 import { Barcode, QrCode } from "./Barcode";
 import { avatarUrl, formatCardDate } from "../lib/format";
 
@@ -105,7 +106,7 @@ export const MemberCard = forwardRef(function MemberCard({ profile, className = 
         </div>
 
         <footer className="amg-id-back-footer">
-          <div><strong>NEED HELP?</strong><span>edwinmuga99@gmail.com</span><span>+254 726 908936</span></div>
+          <div><strong>NEED HELP?</strong><span>Contact your AMG Library librarian</span></div>
           <b>LEARN · DISCOVER · GROW</b>
         </footer>
       </article>
