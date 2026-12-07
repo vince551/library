@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { pool } from "../config/database.js";
-import { createNotification } from "../services/notification.service.js";
+import { createNotification, notifyActiveLibrarians } from "../services/notification.service.js";
 
 const createSchema = z.object({ bookId: z.string().uuid() });
 const decisionSchema = z.object({ decision: z.enum(["approved", "declined"]) });
@@ -40,6 +40,16 @@ export async function createBorrowRequest(req, res, next) {
       [req.user.id, parsed.data.bookId]
     );
     await client.query("COMMIT");
+    try {
+      await notifyActiveLibrarians(pool, {
+        type: "borrow_request",
+        title: "New borrowing request",
+        message: `${req.user.full_name} requested “${bookResult.rows[0].title}”.`,
+        link: "borrowRequestsTab", entityType: "borrow_request", entityId: inserted.rows[0].id
+      });
+    } catch (notificationError) {
+      console.error("Could not create librarian borrowing notification:", notificationError.message);
+    }
     return res.status(201).json({ success:true, message:"Your borrowing request has been submitted.", request:{ ...inserted.rows[0], book_title:bookResult.rows[0].title } });
   } catch (error) {
     await client.query("ROLLBACK").catch(() => {});
