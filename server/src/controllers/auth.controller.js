@@ -4,6 +4,7 @@ import { randomUUID, randomBytes, createHash } from "node:crypto";
 import { z } from "zod";
 import { pool } from "../config/database.js";
 import { nextAmgNumber } from "../domain/amg-numbering.js";
+import { notifyActiveLibrarians } from "../services/notification.service.js";
 
 
 const MAX_PROFILE_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -220,6 +221,16 @@ export async function register(req, res, next) {
     }
 
     await client.query("COMMIT");
+    try {
+      await notifyActiveLibrarians(pool, {
+        type: "learner_registration",
+        title: "New learner application",
+        message: `${user.full_name} submitted a membership application for review.`,
+        link: "pendingLearnersTab", entityType: "user", entityId: user.id
+      });
+    } catch (notificationError) {
+      console.error("Could not create librarian registration notification:", notificationError.message);
+    }
 
     return res.status(201).json({
       success: true,
