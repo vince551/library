@@ -60,3 +60,17 @@ export async function clearMyNotifications(req, res, next) {
     return res.json({ success: true, deleted: result.rowCount, message: "Notifications cleared." });
   } catch (error) { return next(error); }
 }
+
+
+export async function deleteMyNotification(req, res, next) {
+  const parsed = z.string().uuid().safeParse(req.params.id);
+  if (!parsed.success) return res.status(400).json({ success: false, message: "Invalid notification ID." });
+  try {
+    const result = await pool.query(
+      "DELETE FROM member_notifications WHERE id = $1 AND user_id = $2 RETURNING id",
+      [parsed.data, req.user.id]
+    );
+    if (!result.rowCount) return res.status(404).json({ success: false, message: "Notification not found." });
+    return res.json({ success: true, message: "Notification cleared." });
+  } catch (error) { return next(error); }
+}
