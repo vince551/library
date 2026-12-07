@@ -221,6 +221,20 @@ export function AuthProvider({ children }) {
     }
   }, [showToast]);
 
+  const updateProfile = useCallback(async (changes) => {
+    try {
+      const data = await apiRequest("/auth/profile", { method: "PATCH", body: changes });
+      const currentUser = data.user || data;
+      setUser(currentUser);
+      setProfile(toProfile(currentUser));
+      showToast(data.message || "Profile updated successfully.");
+      return true;
+    } catch (error) {
+      showToast(error.message || "Could not update your profile.", "error");
+      return false;
+    }
+  }, [showToast]);
+
   const refreshProfile = useCallback(async () => {
     if (!token) return null;
 
@@ -239,10 +253,10 @@ export function AuthProvider({ children }) {
 
   const value = useMemo(() => ({
     user, profile, token, librarian, ready, login, register, logout,
-    resetPassword, completePasswordReset, updatePhoto, refreshProfile, setProfile
+    resetPassword, completePasswordReset, updatePhoto, updateProfile, refreshProfile, setProfile
   }), [
     user, profile, token, librarian, ready, login, register, logout,
-    resetPassword, completePasswordReset, updatePhoto, refreshProfile
+    resetPassword, completePasswordReset, updatePhoto, updateProfile, refreshProfile
   ]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
