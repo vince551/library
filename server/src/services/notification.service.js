@@ -26,3 +26,19 @@ export async function notifyActiveMembers(db, {
   );
   return result.rowCount;
 }
+
+
+export async function notifyActiveLibrarians(db, {
+  type, title, message, link = null, entityType = null, entityId = null
+}) {
+  const result = await db.query(
+    `INSERT INTO member_notifications
+      (user_id, type, title, message, link, entity_type, entity_id)
+     SELECT id, $1, $2, $3, $4, $5, $6
+     FROM users
+     WHERE role IN ('librarian', 'admin') AND status = 'active'
+     RETURNING id`,
+    [type, title, message, link, entityType, entityId]
+  );
+  return result.rowCount;
+}
