@@ -42,82 +42,17 @@ export function MemberProfile({ active }) {
           clonedDocument.documentElement.setAttribute("data-theme", "light");
           const exportStyles = clonedDocument.createElement("style");
           exportStyles.textContent = `
-            .amg-card-pair {
-              display: grid !important;
-              grid-template-columns: minmax(0, 1fr) !important;
-              gap: 18px !important;
-              width: 860px !important;
-              min-width: 860px !important;
-              max-width: 860px !important;
-              margin: 0 !important;
-              padding: 0 !important;
-              box-sizing: border-box !important;
-              background: #ffffff !important;
-            }
-            .amg-card-pair .amg-id-card {
-              display: grid !important;
-              grid-template-columns: 27% minmax(0, 1fr) !important;
-              width: 860px !important;
-              min-width: 860px !important;
-              max-width: 860px !important;
-              height: 543px !important;
-              min-height: 543px !important;
-              max-height: 543px !important;
-              box-sizing: border-box !important;
-              overflow: hidden !important;
-              transform: none !important;
-              break-inside: avoid !important;
-            }
-            .amg-card-pair .amg-id-brand-panel { min-width: 0 !important; box-sizing: border-box !important; }
-            .amg-card-pair .amg-id-front-content {
-              display: grid !important;
-              grid-template-columns: minmax(0, 1fr) 112px !important;
-              grid-template-rows: minmax(0, 1fr) auto !important;
-              min-width: 0 !important;
-              box-sizing: border-box !important;
-            }
-            .amg-card-pair .amg-id-qr-block {
-              grid-column: 2 !important;
-              grid-row: 1 / 3 !important;
-              width: 112px !important;
-              min-width: 112px !important;
-            }
-            .amg-card-pair .amg-id-person { min-width: 0 !important; flex-wrap: nowrap !important; }
-            .amg-card-pair .amg-id-details { min-width: 0 !important; overflow-wrap: anywhere !important; }
-            .amg-card-pair .amg-id-front-barcode { grid-column: 1 / -1 !important; min-width: 0 !important; }
-            .amg-card-pair .amg-id-back { display: block !important; }
-            .amg-card-pair .amg-id-back-content {
-              display: flex !important;
-              flex-direction: row !important;
-              justify-content: space-between !important;
-              align-items: flex-start !important;
-              gap: 18px !important;
-              min-width: 0 !important;
-            }
-            .amg-card-pair .amg-id-back-content > section:first-child { flex: 1 1 auto !important; min-width: 0 !important; }
-            .amg-card-pair .amg-id-back-code { flex: 0 0 190px !important; width: 190px !important; }
-            .amg-card-pair .amg-id-back header,
-            .amg-card-pair .amg-id-back footer { display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: center !important; flex-wrap: nowrap !important; }
-            .amg-card-pair * { animation: none !important; transition: none !important; }
+            .amg-card-pair { display:grid!important; grid-template-columns:860px!important; gap:18px!important; width:860px!important; min-width:860px!important; max-width:860px!important; margin:0!important; padding:0!important; background:#fff!important; }
+            .amg-card-pair .amg-id-card { display:grid!important; width:860px!important; min-width:860px!important; max-width:860px!important; height:543px!important; min-height:543px!important; max-height:543px!important; aspect-ratio:auto!important; overflow:hidden!important; box-sizing:border-box!important; transform:none!important; break-inside:avoid!important; }
+            .amg-card-pair .amg-id-front { grid-template-columns:minmax(0,1fr)!important; grid-template-rows:22% 1fr 23%!important; }
+            .amg-card-pair .amg-front-top { display:grid!important; grid-template-columns:1fr 1.3fr auto!important; }
+            .amg-card-pair .amg-front-main { display:grid!important; grid-template-columns:19% minmax(0,1fr) 18%!important; }
+            .amg-card-pair .amg-front-bottom { display:grid!important; grid-template-columns:1.1fr 1fr auto!important; }
+            .amg-card-pair .amg-id-back { display:grid!important; grid-template-columns:32% minmax(0,1fr)!important; }
+            .amg-card-pair .amg-back-info { display:flex!important; flex-direction:column!important; justify-content:space-between!important; }
+            .amg-card-pair .amg-card-pair * { animation:none!important; transition:none!important; }
           `;
           clonedDocument.head.appendChild(exportStyles);
-          const printStyles = clonedDocument.createElement("style");
-          printStyles.textContent = `
-            .amg-card-pair { grid-template-columns:860px!important; width:860px!important; min-width:860px!important; max-width:860px!important; gap:18px!important; }
-            .amg-card-pair .amg-id-card { display:grid!important; grid-template-columns:25% minmax(0,1fr)!important; width:860px!important; min-width:860px!important; max-width:860px!important; height:543px!important; min-height:543px!important; max-height:543px!important; aspect-ratio:auto!important; }
-            .amg-card-pair .amg-id-front-content { grid-template-columns:minmax(0,1fr) 112px!important; grid-template-rows:58px minmax(0,1fr) 48px 25px!important; gap:10px 18px!important; padding:30px 34px 22px!important; }
-            .amg-card-pair .amg-id-person { grid-column:1!important; grid-row:2!important; }
-            .amg-card-pair .amg-id-qr-block { grid-column:2!important; grid-row:2/4!important; width:112px!important; }
-            .amg-card-pair .amg-id-qr-block .qr-holder { width:82px!important; height:82px!important; }
-            .amg-card-pair .amg-id-front-barcode { grid-column:1!important; grid-row:3!important; max-width:310px!important; }
-            .amg-card-pair .amg-id-front-footer { grid-column:1/-1!important; grid-row:4!important; }
-            .amg-card-pair .amg-id-back { display:flex!important; flex-direction:column!important; justify-content:space-between!important; padding:30px 38px 24px!important; }
-            .amg-card-pair .amg-id-back-content { display:flex!important; flex-direction:row!important; align-items:center!important; gap:34px!important; padding:22px 0!important; }
-            .amg-card-pair .amg-id-rules { flex:1 1 auto!important; min-width:0!important; }
-            .amg-card-pair .amg-id-back-reference { flex:0 0 260px!important; width:260px!important; }
-            .amg-card-pair .amg-id-back-footer,.amg-card-pair .amg-id-back-brand { display:flex!important; flex-direction:row!important; justify-content:space-between!important; align-items:center!important; }
-          `;
-          clonedDocument.head.appendChild(printStyles);
         }
       });
 
