@@ -101,6 +101,23 @@ export function MemberProfile({ active }) {
             .amg-card-pair * { animation: none !important; transition: none !important; }
           `;
           clonedDocument.head.appendChild(exportStyles);
+          const printStyles = clonedDocument.createElement("style");
+          printStyles.textContent = `
+            .amg-card-pair { grid-template-columns:860px!important; width:860px!important; min-width:860px!important; max-width:860px!important; gap:18px!important; }
+            .amg-card-pair .amg-id-card { display:grid!important; grid-template-columns:25% minmax(0,1fr)!important; width:860px!important; min-width:860px!important; max-width:860px!important; height:543px!important; min-height:543px!important; max-height:543px!important; aspect-ratio:auto!important; }
+            .amg-card-pair .amg-id-front-content { grid-template-columns:minmax(0,1fr) 112px!important; grid-template-rows:58px minmax(0,1fr) 48px 25px!important; gap:10px 18px!important; padding:30px 34px 22px!important; }
+            .amg-card-pair .amg-id-person { grid-column:1!important; grid-row:2!important; }
+            .amg-card-pair .amg-id-qr-block { grid-column:2!important; grid-row:2/4!important; width:112px!important; }
+            .amg-card-pair .amg-id-qr-block .qr-holder { width:82px!important; height:82px!important; }
+            .amg-card-pair .amg-id-front-barcode { grid-column:1!important; grid-row:3!important; max-width:310px!important; }
+            .amg-card-pair .amg-id-front-footer { grid-column:1/-1!important; grid-row:4!important; }
+            .amg-card-pair .amg-id-back { display:flex!important; flex-direction:column!important; justify-content:space-between!important; padding:30px 38px 24px!important; }
+            .amg-card-pair .amg-id-back-content { display:flex!important; flex-direction:row!important; align-items:center!important; gap:34px!important; padding:22px 0!important; }
+            .amg-card-pair .amg-id-rules { flex:1 1 auto!important; min-width:0!important; }
+            .amg-card-pair .amg-id-back-reference { flex:0 0 260px!important; width:260px!important; }
+            .amg-card-pair .amg-id-back-footer,.amg-card-pair .amg-id-back-brand { display:flex!important; flex-direction:row!important; justify-content:space-between!important; align-items:center!important; }
+          `;
+          clonedDocument.head.appendChild(printStyles);
         }
       });
 
