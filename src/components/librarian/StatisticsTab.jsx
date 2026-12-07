@@ -299,7 +299,8 @@ export function StatisticsTab({ active, compact = false }) {
         </div>
         <TrendChart title="Borrowing activity trend" description="Daily issue volume · smooth area chart" variant="area" entries={borrowingDays} />
       </section>
-      {!compact ? <div className="insight-chart-grid insight-secondary-grid">
+      {!compact ? <>
+      <div className="insight-chart-grid insight-secondary-grid">
         <section className="insight-panel">
           <div className="insight-panel-heading"><div><span className="insight-kicker">POPULARITY</span><h4>Most borrowed titles</h4></div></div>
           <BarChart entries={topBooks} />
@@ -319,7 +320,7 @@ export function StatisticsTab({ active, compact = false }) {
           {overdueList.length ? <div className="insight-alert-list">{overdueList.map(loan => <div className="insight-alert-row" key={loan.id}><span><strong>{loan.book_title || "Book"}</strong><small>{loan.member_name || "Member"} · {loan.loan_number || "Loan record"}</small></span><b className="is-empty">{loan.due_at ? new Date(loan.due_at).toLocaleDateString("en-KE") : "Overdue"}</b></div>)}</div> : <p className="insight-empty">No overdue loans in the loaded records.</p>}
         </section>
       </div>
-      </div> : null}
+      </> : null}
       <TrendChart
         title="Daily library visits"
         description="Visitor check-ins · database attendance summary"
