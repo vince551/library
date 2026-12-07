@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { apiRequest } from "../../lib/api";
 import { useAuth } from "../../store/AuthProvider";
 import { useLibrary } from "../../store/LibraryProvider";
 import { CardModal } from "../CardModal";
@@ -55,35 +56,18 @@ export function Desk({active}) {
   const [profileSaving,setProfileSaving]=useState(false);
   const [notifications,setNotifications]=useState([]);
   const [notificationsOpen,setNotificationsOpen]=useState(false);
-  const [notificationBaselineReady,setNotificationBaselineReady]=useState(false);
-  const observedNotifications=useRef(null);
-  const notificationKey=`amg-librarian-notifications:${user?.id||user?.email||"staff"}`;
-  const seenNotificationKey=`${notificationKey}:seen`;
   const [profileForm,setProfileForm]=useState({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});
+  const refreshNotifications=async()=>{
+    try{const result=await apiRequest("/notifications");setNotifications(result.notifications||[]);}
+    catch(error){console.error("Could not load database notifications:",error.message);}
+  };
   useEffect(()=>{
     if(!active)return;
-    let mounted=true;
-    refreshAdmin().then(ok=>{if(mounted&&ok)setNotificationBaselineReady(true);});
-    const poll=window.setInterval(()=>{void refreshAdmin();},30000);
-    return()=>{mounted=false;window.clearInterval(poll);};
+    void refreshAdmin();
+    void refreshNotifications();
+    const poll=window.setInterval(()=>{void refreshAdmin();void refreshNotifications();},30000);
+    return()=>window.clearInterval(poll);
   },[active,refreshAdmin]);
-  useEffect(()=>{
-    try{const saved=JSON.parse(window.localStorage.getItem(notificationKey)||"[]");setNotifications(Array.isArray(saved)?saved:[]);const seen=JSON.parse(window.localStorage.getItem(seenNotificationKey)||"null");observedNotifications.current=seen?{members:new Set(seen.members||[]),requests:new Set(seen.requests||[])}:null;}catch{setNotifications([]);observedNotifications.current=null;}
-    setNotificationBaselineReady(false);
-  },[notificationKey]);
-  useEffect(()=>{
-    if(!notificationBaselineReady)return;
-    const current={members:new Set(members.map(item=>String(item.id))),requests:new Set(requests.map(item=>String(item.id)))};
-    if(!observedNotifications.current){observedNotifications.current=current;try{window.localStorage.setItem(seenNotificationKey,JSON.stringify({members:[...current.members],requests:[...current.requests]}));}catch{}return;}
-    const previous=observedNotifications.current;
-    const additions=[];
-    members.filter(item=>!previous.members.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`member-${item.id}`,type:"member",title:"New learner application",message:`${item.full_name||"A learner"} submitted a membership application.`,target:"pendingLearnersTab",createdAt:new Date().toISOString(),read:false}));
-    requests.filter(item=>!previous.requests.has(String(item.id))&&String(item.status||"").toLowerCase()==="pending").forEach(item=>additions.push({id:`request-${item.id}`,type:"request",title:"New borrowing request",message:`${item.user_name||item.userName||"A learner"} requested ${item.book_title||item.bookTitle||"a book"}.`,target:"borrowRequestsTab",createdAt:new Date().toISOString(),read:false}));
-    observedNotifications.current=current;
-    try{window.localStorage.setItem(seenNotificationKey,JSON.stringify({members:[...current.members],requests:[...current.requests]}));}catch{}
-    if(additions.length)setNotifications(currentList=>[...additions,...currentList].slice(0,100));
-  },[members,requests,notificationBaselineReady,seenNotificationKey]);
-  useEffect(()=>{try{window.localStorage.setItem(notificationKey,JSON.stringify(notifications));}catch{}},[notifications,notificationKey]);
   useEffect(()=>{setMobileMenu(false);},[tab]);
   useEffect(()=>{setProfileForm({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});},[profile]);
   const pendingRequests=requests.filter(r=>String(r.status||"").toLowerCase()==="pending").length;
@@ -93,9 +77,10 @@ export function Desk({active}) {
   const staffName=profile?.fullName||user?.email||"Librarian";
   const initials=staffName.split(/[\s@.]+/).filter(Boolean).slice(0,2).map(part=>part[0]).join("").toUpperCase()||"L";
   const counts={requests:pendingRequests,pendingMembers,members:members.length,books:books.length,inside,ebooks:ebooks.length};
-  const unreadNotifications=notifications.filter(item=>!item.read).length;
-  const openNotification=item=>{setTab(item.target);setNotifications(list=>list.map(entry=>entry.id===item.id?{...entry,read:true}:entry));setNotificationsOpen(false);};
-  const markAllRead=()=>setNotifications(list=>list.map(item=>({...item,read:true})));
+  const unreadNotifications=notifications.filter(item=>!item.read_at).length;
+  const openNotification=async item=>{const target=item.link==="pendingLearnersTab"?"pendingLearnersTab":item.link==="borrowRequestsTab"?"borrowRequestsTab":null;if(target)setTab(target);if(!item.read_at){try{await apiRequest(`/notifications/${encodeURIComponent(item.id)}/read`,{method:"PATCH"});await refreshNotifications();}catch(error){console.error("Could not mark notification read:",error.message);}}setNotificationsOpen(false);};
+  const markAllRead=async()=>{try{await apiRequest("/notifications/read-all",{method:"PATCH"});await refreshNotifications();}catch(error){console.error("Could not mark notifications read:",error.message);}};
+  const clearNotifications=async()=>{try{await apiRequest("/notifications",{method:"DELETE"});setNotifications([]);}catch(error){console.error("Could not clear notifications:",error.message);}};
   const renderPage=()=>{
     switch(tab){
       case "overview":return <div className="workspace-home">
@@ -134,9 +119,9 @@ export function Desk({active}) {
       </aside>
       {mobileMenu?<button className="amg-admin-scrim" type="button" aria-label="Close navigation" onClick={()=>setMobileMenu(false)}/>:null}
       <main className="amg-admin-main">
-        <header className="amg-admin-topbar"><button type="button" className="amg-admin-mobile-toggle" aria-label="Open navigation" aria-expanded={mobileMenu} onClick={()=>setMobileMenu(true)}>☰</button>
+        <header className="amg-admin-topbar"><button type="button" className="amg-admin-mobile-toggle" aria-label="Open navigation" aria-expanded={mobileMenu} onClick={()=>setMobileMenu(true)}><span className="amg-menu-lines"/></button>
           <div className="amg-admin-breadcrumb"><span>Workspace</span><b>/</b><strong>{MODULE_TITLES[tab]}</strong></div>
-          <div className="amg-admin-topbar-meta"><span className="amg-admin-status-dot"/><span>Library workspace</span></div>
+          <div className="amg-admin-topbar-actions"><div className="amg-notifications"><button type="button" className="amg-notification-bell" aria-label={`Notifications${unreadNotifications?`, ${unreadNotifications} unread`:""}`} aria-expanded={notificationsOpen} onClick={()=>setNotificationsOpen(value=>!value)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>{unreadNotifications>0?<span className="amg-notification-badge">{unreadNotifications>99?"99+":unreadNotifications}</span>:null}</button>{notificationsOpen?<div className="amg-notification-panel" role="dialog" aria-label="Notifications"><div className="amg-notification-heading"><div><strong>Notifications</strong><small>{unreadNotifications} unread</small></div><div className="amg-notification-tools"><button type="button" onClick={markAllRead} disabled={!unreadNotifications}>Mark all read</button><button type="button" onClick={clearNotifications} disabled={!notifications.length}>Clear all</button><button type="button" aria-label="Close notifications" onClick={()=>setNotificationsOpen(false)}>×</button></div></div><div className="amg-notification-list">{notifications.length===0?<p className="amg-notification-empty">You are all caught up. New learner applications and borrowing requests will appear here.</p>:notifications.map(item=><div key={item.id} className={`amg-notification-item${item.read_at?"":" is-unread"}`}><button type="button" className="amg-notification-open" onClick={()=>void openNotification(item)}><span className="amg-notification-dot"/><span className="amg-notification-copy"><strong>{item.title}</strong><span>{item.message}</span><small>{new Date(item.created_at).toLocaleString("en-KE")}</small></span></button><button type="button" className="amg-notification-dismiss" aria-label="Clear notification" onClick={()=>void apiRequest(`/notifications/${encodeURIComponent(item.id)}/read`,{method:"PATCH"}).then(refreshNotifications).catch(error=>console.error(error))}>×</button></div>)}</div></div>:null}</div><button type="button" className="amg-admin-top-avatar" title="Edit profile" aria-label="Edit librarian profile" onClick={()=>setProfileOpen(true)}>{profile?.photoURL?<img src={profile.photoURL} alt=""/>:initials}</button></div>
         </header>
         <div className="amg-admin-page">{tab!=="overview"?<div className="amg-admin-page-heading"><div><span className="amg-admin-page-kicker">AMG LIBRARY KIBRA / ADMINISTRATION</span><h1>{MODULE_TITLES[tab]}</h1><p>{"Manage "+MODULE_TITLES[tab].toLowerCase()+" for your library."}</p></div></div>:null}
           <div className="amg-admin-page-content">{renderPage()}</div>
