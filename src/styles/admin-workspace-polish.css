@@ -43,3 +43,99 @@ html[data-theme=dark] #librarianSection .workspace-panel .data-table tbody td{bo
 html[data-theme=dark] #librarianSection .workspace-panel .data-table tbody td[data-label]:before{color:#9ab3a6}
 }
 @media(prefers-reduced-motion:reduce){#librarianSection .workspace-module,#librarianSection .workspace-module-arrow{transition:none!important}}
+
+
+/* Nexora-inspired librarian sidebar — deliberately scoped to the librarian workspace only. */
+#librarianSection{width:100%;max-width:none;padding:0!important;margin:0!important;overflow:visible}
+#librarianSection .amg-admin-shell{display:flex;align-items:stretch;width:100%;min-height:calc(100vh - 1px);background:#f6f9f7;color:#193c2d;border-radius:0;overflow:clip}
+#librarianSection .amg-admin-sidebar{position:sticky;top:0;z-index:30;display:flex;flex:0 0 252px;flex-direction:column;width:252px;height:100vh;min-height:640px;padding:25px 16px 15px;border-right:1px solid #e3ebe5;background:#fff}
+#librarianSection .amg-admin-brand{display:flex;align-items:center;gap:11px;padding:0 7px 25px}
+#librarianSection .amg-admin-brand-mark{display:grid;width:39px;height:39px;flex:0 0 auto;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(145deg,#16865b,#0d6244);box-shadow:0 5px 14px rgba(16,132,88,.2);font-size:20px;font-weight:850}
+#librarianSection .amg-admin-brand strong{display:block;color:#173d30;font-size:18px;font-weight:850;letter-spacing:-.7px;line-height:1.1}
+#librarianSection .amg-admin-brand strong span{color:#159765}
+#librarianSection .amg-admin-brand small{display:block;margin-top:5px;color:#9aa99f;font-size:8px;font-weight:800;letter-spacing:1.25px}
+#librarianSection .amg-admin-library-chip{display:flex;align-items:center;gap:10px;margin:0 0 25px;padding:10px;border:1px solid #e8eee9;border-radius:11px;background:#fbfdfb}
+#librarianSection .amg-admin-library-icon{display:grid;width:34px;height:34px;flex:0 0 auto;place-items:center;border-radius:9px;color:#176447;background:#e9f5ed;font-size:17px}
+#librarianSection .amg-admin-library-chip>span:nth-child(2){display:grid;min-width:0;gap:3px}
+#librarianSection .amg-admin-library-chip strong{overflow:hidden;color:#284b3a;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+#librarianSection .amg-admin-library-chip small{color:#92a197;font-size:9px}
+#librarianSection .amg-admin-online-dot,#librarianSection .amg-admin-status-dot{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#27ad70;box-shadow:0 0 0 4px rgba(39,173,112,.1)}
+#librarianSection .amg-admin-online-dot{margin-left:auto}
+#librarianSection .amg-admin-nav{display:grid;gap:19px;overflow-y:auto;min-height:0;padding:0 1px 12px}
+#librarianSection .amg-admin-nav-group{display:grid;gap:4px}
+#librarianSection .amg-admin-nav-caption{margin:0 0 5px;padding:0 10px;color:#a0ada4;font-size:9px;font-weight:850;letter-spacing:1.25px}
+#librarianSection .amg-admin-nav-item{position:relative;display:flex;align-items:center;gap:11px;width:100%;min-height:41px;padding:0 11px;border:0;border-radius:9px;color:#75877c;background:transparent;text-align:left;font-size:11px;font-weight:600;cursor:pointer;transition:background .16s ease,color .16s ease}
+#librarianSection .amg-admin-nav-item:hover{color:#176447;background:#f2f8f4}
+#librarianSection .amg-admin-nav-item.active{color:#116b49;background:#eaf5ee;font-weight:800}
+#librarianSection .amg-admin-nav-item.active:before{position:absolute;left:0;width:3px;height:21px;border-radius:0 4px 4px 0;background:#159765;content:""}
+#librarianSection .amg-admin-nav-icon{display:grid;width:19px;flex:0 0 19px;place-items:center;color:currentColor;font-size:16px}
+#librarianSection .amg-admin-nav-label{min-width:0;flex:1}
+#librarianSection .amg-admin-nav-count{min-width:20px;padding:3px 6px;border-radius:6px;color:#64796c;background:#f0f4f1;font-size:9px;font-weight:800;text-align:center}
+#librarianSection .amg-admin-nav-item.active .amg-admin-nav-count{color:#176447;background:#d9eddf}
+#librarianSection .amg-admin-sidebar-bottom{margin-top:auto;padding-top:14px}
+#librarianSection .amg-admin-sidebar-note{display:flex;gap:9px;margin-bottom:13px;padding:12px 10px;border:1px solid #e2eee6;border-radius:11px;background:linear-gradient(145deg,#f0f8f2,#fbfdfb)}
+#librarianSection .amg-admin-sidebar-note>span{color:#16865b;font-size:15px}
+#librarianSection .amg-admin-sidebar-note strong{display:block;color:#28513d;font-size:10px}
+#librarianSection .amg-admin-sidebar-note small{display:block;margin-top:4px;color:#84958a;font-size:9px;line-height:1.5}
+#librarianSection .amg-admin-account{display:flex;align-items:center;gap:9px;padding:13px 3px 0;border-top:1px solid #e9efeb}
+#librarianSection .amg-admin-avatar{display:grid;width:34px;height:34px;flex:0 0 auto;place-items:center;border-radius:11px;color:#176447;background:#e4f2e8;font-size:10px;font-weight:850}
+#librarianSection .amg-admin-account-copy{display:grid;min-width:0;gap:4px}
+#librarianSection .amg-admin-account-copy strong{overflow:hidden;color:#284b3a;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+#librarianSection .amg-admin-account-copy small{color:#92a197;font-size:9px}
+#librarianSection .amg-admin-main{display:flex;min-width:0;flex:1;flex-direction:column}
+#librarianSection .amg-admin-topbar{position:sticky;top:0;z-index:15;display:flex;min-height:64px;align-items:center;justify-content:space-between;gap:14px;padding:0 clamp(18px,3vw,34px);border-bottom:1px solid #e7eee9;background:rgba(255,255,255,.94);backdrop-filter:blur(14px)}
+#librarianSection .amg-admin-breadcrumb{display:flex;align-items:center;gap:10px;color:#9aa79f;font-size:10px}
+#librarianSection .amg-admin-breadcrumb b{color:#d3ddd6;font-weight:400}
+#librarianSection .amg-admin-breadcrumb strong{color:#365846;font-weight:800}
+#librarianSection .amg-admin-topbar-meta{display:flex;align-items:center;gap:9px;color:#84958a;font-size:10px}
+#librarianSection .amg-admin-page{width:100%;max-width:1600px;margin:0 auto;padding:clamp(20px,3vw,34px)}
+#librarianSection .amg-admin-page-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:23px}
+#librarianSection .amg-admin-page-kicker{color:#16805b;font-size:9px;font-weight:850;letter-spacing:1.35px}
+#librarianSection .amg-admin-page-heading h1{margin:5px 0 4px;color:#173d30;font-size:clamp(23px,2.6vw,30px);font-weight:800;letter-spacing:-1px}
+#librarianSection .amg-admin-page-heading p{margin:0;color:#84938a;font-size:11px}
+#librarianSection .amg-admin-page-content{min-width:0}
+#librarianSection .amg-admin-mobile-toggle{display:none;width:36px;height:36px;place-items:center;border:1px solid #e3ebe5;border-radius:9px;color:#41614e;background:#fff;font-size:17px}
+#librarianSection .amg-admin-scrim{display:none}
+#librarianSection .amg-admin-page-content>.tab-content{margin-top:0}
+#librarianSection .amg-admin-page-content .workspace-home{gap:19px}
+#librarianSection .amg-admin-page-content .workspace-hero{min-height:205px;border-radius:19px;padding:clamp(23px,3vw,34px)}
+#librarianSection .amg-admin-page-content .workspace-hero h2{font-size:clamp(27px,3.5vw,39px)}
+#librarianSection .amg-admin-page-content .insight-header h3{font-size:22px}
+html[data-theme=dark] #librarianSection .amg-admin-shell{color:#e1f2e7;background:#0a1f16}
+html[data-theme=dark] #librarianSection .amg-admin-sidebar{border-right-color:#1e3d2f;background:#0d261b}
+html[data-theme=dark] #librarianSection .amg-admin-brand strong,html[data-theme=dark] #librarianSection .amg-admin-page-heading h1{color:#f0fdf4}
+html[data-theme=dark] #librarianSection .amg-admin-brand small,html[data-theme=dark] #librarianSection .amg-admin-nav-caption{color:#789687}
+html[data-theme=dark] #librarianSection .amg-admin-library-chip{border-color:#1e3d2f;background:#122e22}
+html[data-theme=dark] #librarianSection .amg-admin-library-chip strong,html[data-theme=dark] #librarianSection .amg-admin-account-copy strong{color:#e1f2e7}
+html[data-theme=dark] #librarianSection .amg-admin-library-chip small,html[data-theme=dark] #librarianSection .amg-admin-account-copy small{color:#9ab3a6}
+html[data-theme=dark] #librarianSection .amg-admin-nav-item{color:#9ab3a6}
+html[data-theme=dark] #librarianSection .amg-admin-nav-item:hover{color:#6ee7b7;background:#122e22}
+html[data-theme=dark] #librarianSection .amg-admin-nav-item.active{color:#6ee7b7;background:#153a29}
+html[data-theme=dark] #librarianSection .amg-admin-nav-count{color:#b7d3c2;background:#1a3b2b}
+html[data-theme=dark] #librarianSection .amg-admin-sidebar-note{border-color:#1e3d2f;background:#122e22}
+html[data-theme=dark] #librarianSection .amg-admin-sidebar-note strong{color:#d9f5e3}
+html[data-theme=dark] #librarianSection .amg-admin-sidebar-note small{color:#9ab3a6}
+html[data-theme=dark] #librarianSection .amg-admin-account{border-top-color:#1e3d2f}
+html[data-theme=dark] #librarianSection .amg-admin-avatar{color:#6ee7b7;background:#173d2b}
+html[data-theme=dark] #librarianSection .amg-admin-topbar{border-bottom-color:#1e3d2f;background:rgba(10,31,22,.94)}
+html[data-theme=dark] #librarianSection .amg-admin-breadcrumb strong,html[data-theme=dark] #librarianSection .amg-admin-page-heading h1{color:#f0fdf4}
+html[data-theme=dark] #librarianSection .amg-admin-page-heading p,html[data-theme=dark] #librarianSection .amg-admin-topbar-meta{color:#9ab3a6}
+html[data-theme=dark] #librarianSection .amg-admin-mobile-toggle{border-color:#28533d;color:#b7d3c2;background:#122e22}
+@media(max-width:900px){
+#librarianSection .amg-admin-sidebar{position:fixed;inset:0 auto 0 0;width:252px;height:100dvh;min-height:0;transform:translateX(-105%);transition:transform .22s ease;box-shadow:none}
+#librarianSection .amg-admin-sidebar.is-open{transform:translateX(0);box-shadow:12px 0 45px rgba(12,43,28,.18)}
+#librarianSection .amg-admin-scrim{position:fixed;inset:0;z-index:25;display:block;border:0;background:rgba(9,25,17,.48)}
+#librarianSection .amg-admin-main{width:100%}
+#librarianSection .amg-admin-mobile-toggle{display:grid;flex:0 0 auto}
+#librarianSection .amg-admin-topbar{justify-content:flex-start;min-height:60px;padding:0 16px}
+#librarianSection .amg-admin-breadcrumb{flex:1}
+#librarianSection .amg-admin-page{padding:22px 18px}
+}
+@media(max-width:600px){
+#librarianSection .amg-admin-topbar-meta{font-size:0}
+#librarianSection .amg-admin-topbar-meta .amg-admin-status-dot{width:8px;height:8px}
+#librarianSection .amg-admin-page{padding:18px 12px}
+#librarianSection .amg-admin-page-heading{margin-bottom:17px}
+#librarianSection .amg-admin-page-content .workspace-hero{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){#librarianSection .amg-admin-sidebar{transition:none}}
