@@ -297,3 +297,52 @@ html[data-theme=dark] #librarianSection .amg-admin-page-content .insight-bar-tra
 .amg-profile-save{border:1px solid #166534;background:#166534;color:#fff}
 .amg-profile-save:disabled{opacity:.6;cursor:wait}
 @media(max-width:560px){.amg-profile-dialog{padding:20px}.amg-profile-fields{grid-template-columns:1fr}.amg-profile-photo-row{flex-wrap:wrap}.amg-profile-photo-row small{width:100%;margin-left:66px}}
+
+
+/* Top-right librarian account and notifications */
+#librarianSection .amg-admin-topbar-actions{display:flex;align-items:center;gap:13px;margin-left:auto}
+#librarianSection .amg-admin-topbar-actions .amg-notifications{position:relative;z-index:40}
+#librarianSection .amg-admin-topbar-actions .amg-notification-bell{position:relative;display:grid;width:39px;height:39px;place-items:center;border:1px solid #dce8e1;border-radius:12px;background:#fff;color:#315c49;cursor:pointer;transition:background .16s,border-color .16s}
+#librarianSection .amg-admin-topbar-actions .amg-notification-bell:hover{border-color:#9bc9ae;background:#f2f8f4}
+#librarianSection .amg-admin-topbar-actions .amg-notification-bell svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#librarianSection .amg-notification-badge{position:absolute;top:-5px;right:-5px;display:grid;min-width:18px;height:18px;place-items:center;padding:0 4px;border:2px solid #fff;border-radius:999px;background:#2563eb;color:#fff;font-size:9px;font-weight:800}
+#librarianSection .amg-admin-top-avatar{display:grid;width:39px;height:39px;flex:0 0 39px;place-items:center;overflow:hidden;padding:0;border:1px solid #dce8e1;border-radius:50%;background:#e8f2ec;color:#176447;font-size:11px;font-weight:850;cursor:pointer}
+#librarianSection .amg-admin-top-avatar img{width:100%;height:100%;object-fit:cover}
+#librarianSection .amg-admin-top-avatar:focus-visible,#librarianSection .amg-notification-bell:focus-visible{outline:3px solid rgba(37,99,235,.25);outline-offset:2px}
+#librarianSection .amg-admin-nav-icon svg{display:block;width:17px;height:17px}
+#librarianSection .amg-admin-mobile-toggle .amg-menu-lines{position:relative;width:16px;height:12px;border-top:2px solid currentColor;border-bottom:2px solid currentColor}
+#librarianSection .amg-admin-mobile-toggle .amg-menu-lines:after{position:absolute;top:4px;left:0;width:16px;border-top:2px solid currentColor;content:""}
+#librarianSection .amg-notification-panel{z-index:60;width:min(410px,calc(100vw - 24px));border-color:#dce8e1;border-radius:15px;background:#fff;color:#1d3d2d;box-shadow:0 18px 55px rgba(18,54,35,.2)}
+#librarianSection .amg-notification-heading{border-bottom-color:#e7efe9}
+#librarianSection .amg-notification-heading strong{color:#173d30}
+#librarianSection .amg-notification-heading small,#librarianSection .amg-notification-item small{color:#819287}
+#librarianSection .amg-notification-tools button{color:#2563eb}
+#librarianSection .amg-notification-tools button:disabled{opacity:.4;cursor:not-allowed}
+#librarianSection .amg-notification-item{display:flex;align-items:stretch;gap:8px;padding:0;border-bottom-color:#edf2ee;background:#fff}
+#librarianSection .amg-notification-item.is-unread{background:#f4f8ff}
+#librarianSection .amg-notification-item:hover{background:#f7faf8}
+#librarianSection .amg-notification-open{display:flex;flex:1;min-width:0;gap:11px;padding:13px 0 13px 16px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+#librarianSection .amg-notification-copy{min-width:0}
+#librarianSection .amg-notification-copy strong{color:#244b37}
+#librarianSection .amg-notification-copy>span{color:#536b5d}
+#librarianSection .amg-notification-dismiss{align-self:flex-start;margin:10px 10px 0 0;width:27px;height:27px;border:0;border-radius:7px;background:transparent;color:#87988e;font-size:19px;cursor:pointer}
+#librarianSection .amg-notification-dismiss:hover{background:#edf3ef;color:#b42318}
+#librarianSection .amg-notification-empty{color:#819287}
+html[data-theme="dark"] #librarianSection .amg-admin-top-avatar,
+html[data-theme="dark"] #librarianSection .amg-admin-topbar-actions .amg-notification-bell{border-color:#28533d;background:#122e22;color:#d8f3e2}
+html[data-theme="dark"] #librarianSection .amg-notification-badge{border-color:#0d261b}
+html[data-theme="dark"] #librarianSection .amg-notification-panel{border-color:#28533d;background:#0d261b;color:#e1f2e7}
+html[data-theme="dark"] #librarianSection .amg-notification-heading{border-bottom-color:#28533d}
+html[data-theme="dark"] #librarianSection .amg-notification-heading strong,
+html[data-theme="dark"] #librarianSection .amg-notification-copy strong{color:#f0fdf4}
+html[data-theme="dark"] #librarianSection .amg-notification-item{border-bottom-color:#1e3d2f;background:#0d261b}
+html[data-theme="dark"] #librarianSection .amg-notification-item.is-unread,
+html[data-theme="dark"] #librarianSection .amg-notification-item:hover{background:#122e22}
+html[data-theme="dark"] #librarianSection .amg-notification-copy>span{color:#c5d8ce}
+html[data-theme="dark"] #librarianSection .amg-notification-dismiss{color:#9ab3a6}
+html[data-theme="dark"] #librarianSection .amg-notification-dismiss:hover{background:#1e3d2f;color:#fca5a5}
+@media(max-width:600px){
+ #librarianSection .amg-admin-topbar-actions{gap:8px}
+ #librarianSection .amg-admin-top-avatar,#librarianSection .amg-admin-topbar-actions .amg-notification-bell{width:35px;height:35px;flex-basis:35px}
+ #librarianSection .amg-notification-panel{position:fixed;top:62px;right:10px;width:calc(100vw - 20px);max-height:calc(100dvh - 78px)}
+}
