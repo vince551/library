@@ -128,7 +128,7 @@ export function Desk({active}) {
             </button>)}
           </div>)}
         </nav>
-        <div className="amg-admin-sidebar-bottom"><div className="amg-admin-account"><button className="amg-admin-avatar amg-admin-avatar-button" type="button" title="Edit profile" aria-label="Edit your profile" onClick={()=>setProfileOpen(true)}>{profile?.photoURL?<img src={profile.photoURL} alt="" />:initials}</button><span className="amg-admin-account-copy"><strong>{staffName}</strong><small>Librarian</small></span><button className="amg-admin-logout" type="button" onClick={()=>void logout()}><span aria-hidden="true">↪</span> Logout</button></div>
+        <div className="amg-admin-sidebar-bottom"><div className="amg-admin-account"><button className="amg-admin-avatar amg-admin-avatar-button" type="button" title="Edit profile" aria-label="Edit your profile" onClick={()=>setProfileOpen(true)}>{profile?.photoURL?<img src={profile.photoURL} alt="" />:initials}</button><span className="amg-admin-account-copy"><strong>{staffName}</strong><small>Librarian</small></span><button className="amg-admin-logout" type="button" onClick={()=>void logout()}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/></svg> Logout</button></div>
         </div>
       </aside>
       {mobileMenu?<button className="amg-admin-scrim" type="button" aria-label="Close navigation" onClick={()=>setMobileMenu(false)}/>:null}
