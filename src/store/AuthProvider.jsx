@@ -28,7 +28,7 @@ function toProfile(user) {
     eduLevel: user.edu_level || user.eduLevel || "Member",
     studyLevel: user.study_level || user.studyLevel || "Library member",
     school: user.school || "",
-    phone: user.phone || "",
+    phone: user.phone || "",\n    address: user.address || "",
     gender: user.gender || "",
     guardianName: user.guardian_name || user.guardianName || "",
     guardianRelation: user.guardian_relation || user.guardianRelation || "",
