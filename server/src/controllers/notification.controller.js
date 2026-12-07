@@ -49,3 +49,14 @@ export async function markAllNotificationsRead(req, res, next) {
     return res.json({ success: true, updated: result.rowCount, message: "All notifications marked as read." });
   } catch (error) { return next(error); }
 }
+
+
+export async function clearMyNotifications(req, res, next) {
+  try {
+    const result = await pool.query(
+      "DELETE FROM member_notifications WHERE user_id = $1",
+      [req.user.id]
+    );
+    return res.json({ success: true, deleted: result.rowCount, message: "Notifications cleared." });
+  } catch (error) { return next(error); }
+}
