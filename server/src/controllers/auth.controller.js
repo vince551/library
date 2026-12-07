@@ -427,6 +427,56 @@ export async function getMe(req, res) {
   });
 }
 
+const profileUpdateSchema = z.object({
+  fullName: z.string().trim().min(2).max(150),
+  email: z.union([z.string().trim().email().max(255), z.literal("")]),
+  phone: z.string().trim().max(30).optional().default(""),
+  address: z.string().trim().max(240).optional().default("")
+});
+
+export async function updateOwnProfile(req, res, next) {
+  const parsed = profileUpdateSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ success: false, message: parsed.error.issues[0]?.message || "Check your profile details." });
+  }
+  const { fullName, email, phone, address } = parsed.data;
+  const normalizedEmail = email ? email.toLowerCase() : null;
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    if (normalizedEmail) {
+      const duplicate = await client.query("SELECT id FROM users WHERE LOWER(email) = $1 AND id <> $2 LIMIT 1", [normalizedEmail, req.user.id]);
+      if (duplicate.rowCount) {
+        await client.query("ROLLBACK");
+        return res.status(409).json({ success: false, message: "That email address is already used by another account." });
+      }
+    }
+    const updated = await client.query(
+      "UPDATE users SET full_name = $1, email = $2 WHERE id = $3 RETURNING id, full_name, email, role, status, login_code",
+      [fullName, normalizedEmail, req.user.id]
+    );
+    await client.query(
+      "UPDATE member_profiles SET phone = $1, address = $2 WHERE user_id = $3",
+      [phone || null, address || null, req.user.id]
+    );
+    await client.query("COMMIT");
+    return res.json({ success: true, message: "Your profile has been updated.", user: {
+      ...updated.rows[0], phone: phone || "", address: address || "",
+      membership_number: req.user.membership_number, login_code: req.user.login_code,
+      approved_at: req.user.approved_at, gender: req.user.gender, school: req.user.school,
+      study_level: req.user.study_level, edu_level: req.user.edu_level,
+      guardian_name: req.user.guardian_name, guardian_relation: req.user.guardian_relation,
+      guardian_phone: req.user.guardian_phone, avatar_choice: req.user.avatar_choice,
+      photoURL: await signedProfilePhoto(req.user.photo_storage_key).catch(() => "")
+    }});
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    return next(error);
+  } finally {
+    client.release();
+  }
+}
+
 export async function updateProfilePhoto(req, res, next) {
   const schema = z.object({
     photoType: z.string().min(1),
