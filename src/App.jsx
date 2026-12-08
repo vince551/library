@@ -109,7 +109,7 @@ function Shell() {
 
   return <>
     {section !== "librarianSection" ? <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} /> : null}
-    {section !== "librarianSection" ? <main className="container">
+    {section !== "librarianSection" ? <main className="container learner-experience">
       <MemoHero active={section === "heroSection"} onNavigate={showSection} onOpenAuth={openAuth} books={books} ebooks={ebooks} posts={publicPosts} />
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
