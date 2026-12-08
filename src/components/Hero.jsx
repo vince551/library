@@ -1,4 +1,6 @@
 import { useRef } from "react";
+import { useAuth } from "../store/AuthProvider";
+import { LearnerDashboard } from "./LearnerDashboard";
 import { AnimatedCounter } from "./AnimatedCounter";
 import { AnnouncementCards } from "./AnnouncementCards";
 import { FeaturedBooks } from "./FeaturedBooks";
@@ -31,9 +33,12 @@ const VALUES = [
 ];
 
 export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts }) {
+  const { user } = useAuth();
   const galleryRef = useRef(null);
   useHeroParallax(galleryRef);
   useRevealTargets(`${books.length}-${posts.length}`);
+
+  if (user?.role === "member") return <LearnerDashboard onNavigate={onNavigate} books={books} ebooks={ebooks} posts={posts} />;
 
   const browse = () => onNavigate("libShelfSection");
 
