@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { formatDate, dateMillis } from "../lib/format";
@@ -8,7 +8,9 @@ const pendingStatuses = new Set(["pending", "requested", "approved"]);
 
 export function LearnerDashboard({ onNavigate, books = [], ebooks = [], posts = [] }) {
   const { user, profile } = useAuth();
-  const { myLoans = [], myRequests = [] } = useLibrary();
+  const { myLoans = [], myRequests = [], refreshMember } = useLibrary();
+
+  useEffect(() => { void refreshMember(); }, [refreshMember]);
 
   const activeLoans = useMemo(() => myLoans.filter(item => activeStatuses.has(String(item.status || "").toLowerCase())), [myLoans]);
   const pendingRequests = useMemo(() => myRequests.filter(item => pendingStatuses.has(String(item.status || "").toLowerCase())), [myRequests]);
