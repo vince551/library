@@ -1,0 +1,94 @@
+import { useMemo } from "react";
+import { useAuth } from "../store/AuthProvider";
+import { useLibrary } from "../store/LibraryProvider";
+import { formatDate, dateMillis } from "../lib/format";
+
+const activeStatuses = new Set(["active", "overdue", "issued"]);
+const pendingStatuses = new Set(["pending", "requested", "approved"]);
+
+export function LearnerDashboard({ onNavigate, books = [], ebooks = [], posts = [] }) {
+  const { user, profile } = useAuth();
+  const { myLoans = [], myRequests = [] } = useLibrary();
+
+  const activeLoans = useMemo(() => myLoans.filter(item => activeStatuses.has(String(item.status || "").toLowerCase())), [myLoans]);
+  const pendingRequests = useMemo(() => myRequests.filter(item => pendingStatuses.has(String(item.status || "").toLowerCase())), [myRequests]);
+  const recentBooks = useMemo(() => [...books, ...ebooks]
+    .sort((a, b) => dateMillis(b.createdAt || b.created_at) - dateMillis(a.createdAt || a.created_at))
+    .slice(0, 4), [books, ebooks]);
+  const latestUpdates = posts.slice(0, 2);
+  const firstName = (profile?.fullName || user?.full_name || "Learner").trim().split(/\s+/)[0];
+  const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
+  const avatar = profile?.photoURL || "";
+
+  return (
+    <section id="heroSection" className="section active amg-learner-dashboard">
+      <div className="learner-welcome">
+        <div className="learner-welcome-copy">
+          <span className="learner-kicker">AMG LEARNER SPACE</span>
+          <h1>Good to see you, {firstName}.</h1>
+          <p>Your next discovery is waiting. Pick up where you left off or explore something new.</p>
+          <div className="learner-welcome-actions">
+            <button className="btn btn-light" type="button" onClick={() => onNavigate("libShelfSection")}>Explore the library <span aria-hidden="true">↗</span></button>
+            <button className="learner-welcome-link" type="button" onClick={() => onNavigate("profileSection")}>View membership <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div className="learner-welcome-profile">
+          <div className="learner-avatar">{avatar ? <img src={avatar} alt="" /> : <span>{firstName.slice(0,1).toUpperCase()}</span>}</div>
+          <div><strong>{profile?.fullName || user?.full_name || "AMG Learner"}</strong><span>{approved ? "Approved member" : "Membership pending"}</span></div>
+          <span className="learner-member-mark">AMG<br/>MEMBER</span>
+        </div>
+        <div className="learner-welcome-decoration" aria-hidden="true">✳</div>
+      </div>
+
+      {!approved && (
+        <div className="learner-status-notice">
+          <span className="learner-status-icon">i</span>
+          <div><strong>Your membership is being reviewed</strong><p>You can browse the catalogue while the librarian reviews your application. Borrowing access becomes available after approval.</p></div>
+          <button type="button" onClick={() => onNavigate("profileSection")}>View status</button>
+        </div>
+      )}
+
+      <div className="learner-section-heading">
+        <div><span className="learner-kicker">YOUR LIBRARY AT A GLANCE</span><h2>Your reading activity</h2></div>
+        <button type="button" onClick={() => onNavigate("profileSection")}>See all activity <span aria-hidden="true">→</span></button>
+      </div>
+      <div className="learner-stat-grid">
+        <article className="learner-stat-card"><span className="learner-stat-icon green">▤</span><div><strong>{activeLoans.length}</strong><span>Active loans</span></div><small>Books with you</small></article>
+        <article className="learner-stat-card"><span className="learner-stat-icon blue">◷</span><div><strong>{pendingRequests.length}</strong><span>Requests in progress</span></div><small>Awaiting an update</small></article>
+        <article className="learner-stat-card"><span className="learner-stat-icon amber">▣</span><div><strong>{books.length + ebooks.length}</strong><span>Library resources</span></div><small>Print and digital</small></article>
+      </div>
+
+      <div className="learner-dashboard-columns">
+        <section className="learner-dashboard-panel learner-books-panel">
+          <div className="learner-panel-heading"><div><span className="learner-kicker">FRESH FROM THE SHELF</span><h2>Recently added</h2></div><button type="button" onClick={() => onNavigate("libShelfSection")}>View catalogue <span aria-hidden="true">→</span></button></div>
+          {recentBooks.length ? <div className="learner-recent-books">{recentBooks.map(book => (
+            <button className="learner-book-item" key={book.id} type="button" onClick={() => onNavigate("libShelfSection")}>
+              <span className="learner-book-cover">{book.coverUrl ? <img src={book.coverUrl} alt="" loading="lazy"/> : <span>AMG<br/>READ</span>}</span>
+              <span className="learner-book-copy"><strong>{book.title}</strong><small>{book.author || "AMG Library"}</small><em>{book.catalogueType === "ebook" || book.fileName ? "Digital resource" : "Print book"}</em></span>
+              <span className="learner-book-arrow">↗</span>
+            </button>
+          ))}</div> : <div className="learner-empty-state"><span>▤</span><strong>Your next read will appear here</strong><p>New books added to the catalogue will show up in this space.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Browse catalogue</button></div>}
+        </section>
+
+        <section className="learner-dashboard-panel learner-loans-panel">
+          <div className="learner-panel-heading"><div><span className="learner-kicker">KEEP ON TRACK</span><h2>My borrowing</h2></div><button type="button" onClick={() => onNavigate("profileSection")}>View all <span aria-hidden="true">→</span></button></div>
+          {activeLoans.length ? <div className="learner-loan-list">{activeLoans.slice(0,3).map(item => (
+            <article className="learner-loan-item" key={item.id}><span className="learner-loan-symbol">▤</span><div><strong>{item.book_title || item.bookTitle || "Library book"}</strong><small>Due {formatDate(item.due_at || item.dueAt)}</small></div><span className={String(item.status).toLowerCase() === "overdue" ? "loan-status overdue" : "loan-status"}>{String(item.status || "active").replace(/^./, x => x.toUpperCase())}</span></article>
+          ))}</div> : <div className="learner-empty-state compact"><span>◷</span><strong>No active loans</strong><p>When you borrow a book, its due date and status will appear here.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Find a book</button></div>}
+        </section>
+      </div>
+
+      <section className="learner-quick-links">
+        <button type="button" onClick={() => onNavigate("libShelfSection")}><span className="quick-link-icon green">⌕</span><span><strong>Find a book</strong><small>Search print and digital titles</small></span><b>→</b></button>
+        <button type="button" onClick={() => onNavigate("profileSection")}><span className="quick-link-icon blue">▣</span><span><strong>Membership card</strong><small>View or download your card</small></span><b>→</b></button>
+        <button type="button" onClick={() => onNavigate("newsSection")}><span className="quick-link-icon amber">◉</span><span><strong>Library updates</strong><small>Announcements and events</small></span><b>→</b></button>
+      </section>
+
+      <section className="learner-updates-panel">
+        <div className="learner-panel-heading"><div><span className="learner-kicker">FROM THE LIBRARY</span><h2>News & announcements</h2></div><button type="button" onClick={() => onNavigate("newsSection")}>All updates <span aria-hidden="true">→</span></button></div>
+        {latestUpdates.length ? <div className="learner-update-list">{latestUpdates.map(post => <article key={post.id}><span>{post.announcementKind || "UPDATE"}</span><div><strong>{post.title}</strong><p>{post.body}</p></div></article>)}</div> : <p className="learner-no-updates">Library announcements and upcoming events will appear here.</p>}
+      </section>
+      <div className="learner-dashboard-footer"><span>AMG LIBRARY</span><strong>Learn. Discover. Grow.</strong><span>Every page opens a possibility.</span></div>
+    </section>
+  );
+}
