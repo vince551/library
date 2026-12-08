@@ -1,0 +1,381 @@
+/* AMG catalogue completion — retains the existing green/white visual system. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.catalogue-heading{padding:clamp(22px,4vw,38px);border:1px solid #e0ebe4;border-radius:22px;background:radial-gradient(circle at 92% 5%,rgba(8,127,91,.09),transparent 32%),linear-gradient(135deg,#fff,#f7fbf8)}
+.catalogue-heading h2{margin:0 0 8px;color:#173d30;font-size:clamp(30px,4.2vw,46px);letter-spacing:-.055em}
+.catalogue-heading>p:not(.eyebrow){max-width:680px;color:#64766d;line-height:1.7}
+.catalogue-summary{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.catalogue-summary span{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border:1px solid #e0ebe4;border-radius:999px;background:#fff;color:#60756a;font-size:11px}
+.catalogue-summary strong{color:#087f5b;font-size:13px}
+.catalogue-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(170px,220px) auto;gap:10px;align-items:center;margin:22px 0 12px}
+.catalogue-search{display:flex;align-items:center;gap:10px;min-width:0;min-height:48px;padding:0 15px;border:1px solid #dce8e0;border-radius:13px;background:#fff;color:#087f5b}
+.catalogue-search>span{font-size:23px;line-height:1}
+.catalogue-search input{width:100%;min-width:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important}
+.catalogue-filter select{width:100%;min-height:48px;border:1px solid #dce8e0;border-radius:13px;background:#fff}
+.catalogue-format-filter{display:flex;gap:4px;padding:4px;border:1px solid #e0ebe4;border-radius:13px;background:#f5f9f6}
+.catalogue-format-filter button{min-height:38px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:#64766d;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer}
+.catalogue-format-filter button.active{background:#087f5b;color:#fff;box-shadow:0 3px 9px rgba(8,127,91,.16)}
+.catalogue-results-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 2px 16px;color:#84938b;font-size:11px}
+.catalogue-results-line button{border:0;background:transparent;color:#087f5b;font-size:11px;font-weight:800;cursor:pointer}
+.catalogue-grid{align-items:stretch}
+.catalogue-card{border-color:#e0eae3;border-radius:17px;box-shadow:0 7px 22px rgba(20,55,40,.035)}
+.catalogue-card:hover{border-color:#c5ddce}
+.catalogue-cover{position:relative;display:grid;place-items:center;aspect-ratio:4/3;min-height:170px;overflow:hidden;background:linear-gradient(145deg,#eef6f0,#e3eee7)}
+.catalogue-cover img{width:100%;height:100%;object-fit:cover}
+.catalogue-cover-placeholder{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;width:100%;height:100%;padding:22px;background:radial-gradient(circle at 80% 12%,rgba(255,255,255,.9),transparent 28%),linear-gradient(145deg,#e9f3ec,#dcebe1);color:#225b43;text-align:center}
+.catalogue-cover-placeholder b{font-size:12px;letter-spacing:.2em}
+.catalogue-cover-placeholder small{max-width:190px;color:#547365;font-size:13px;font-weight:800;line-height:1.45}
+.catalogue-format-badge,.featured-format-tag{position:absolute;left:10px;top:10px;padding:6px 9px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(255,255,255,.92);color:#087f5b;font-size:9px;font-weight:900;letter-spacing:.1em}
+.catalogue-card .book-details{gap:9px}
+.catalogue-card .book-title{font-size:16px}
+.catalogue-card .book-stock{font-size:10px}
+.catalogue-card .book-actions{display:flex;gap:7px}
+.catalogue-card .book-actions .btn{flex:1;min-width:0;padding-inline:9px;font-size:10px}
+.catalogue-empty{grid-column:1/-1;display:grid;justify-items:center;gap:10px;min-height:260px;padding:42px 24px;border:1px dashed #cbded1;border-radius:19px;background:linear-gradient(145deg,#fbfdfb,#f2f8f4);text-align:center}
+.catalogue-empty-mark{display:grid;place-items:center;width:58px;height:58px;border:1px solid #d8e9de;border-radius:17px;background:#eaf5ee;color:#087f5b;font-size:12px;font-weight:900;letter-spacing:.08em}
+.catalogue-empty h3{margin:4px 0 0;color:#244638;font-size:19px}
+.catalogue-empty p{max-width:470px;margin:0;color:#718078;font-size:12px;line-height:1.75}
+.catalogue-modal-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:20px;background:rgba(12,34,25,.58);backdrop-filter:blur(8px)}
+.catalogue-detail-modal{position:relative;width:min(100%,560px);max-height:min(82vh,720px);overflow:auto;padding:clamp(22px,4vw,34px);border:1px solid #e0ebe4;border-radius:22px;background:#fff;box-shadow:0 25px 80px rgba(0,0,0,.2)}
+.catalogue-detail-modal h2{margin:0 32px 8px 0;color:#173d30;font-size:clamp(24px,4vw,32px);line-height:1.2}
+.catalogue-detail-modal>p:not(.eyebrow){color:#65776e;font-size:13px;line-height:1.75}
+.catalogue-detail-author{font-weight:700}
+.catalogue-modal-close{position:absolute;right:16px;top:13px;width:36px;height:36px;border:1px solid #e2ebe5;border-radius:50%;background:#f7faf8;color:#315b48;font-size:23px;cursor:pointer}
+.catalogue-detail-modal dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:20px 0}
+.catalogue-detail-modal dl div{min-width:0;padding:12px;border:1px solid #e7eee9;border-radius:11px;background:#f9fbf9}
+.catalogue-detail-modal dt{margin-bottom:5px;color:#84938b;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.catalogue-detail-modal dd{margin:0;color:#274b39;font-size:12px;font-weight:750;overflow-wrap:anywhere}
+.featured-book-cover{position:relative;overflow:hidden}
+.featured-format-tag{left:8px;top:8px}
+.ebook-admin-item{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.ebook-admin-item>div:first-child{min-width:0}
+.ebook-admin-item .book-actions{flex-wrap:wrap}
+.ebook-file-picker small{display:block;margin-top:6px;color:#7b8a82;font-size:11px}
+@media(max-width:980px){.catalogue-toolbar{grid-template-columns:minmax(0,1fr) minmax(160px,220px)}.catalogue-format-filter{grid-column:1/-1;justify-self:start}}
+@media(max-width:680px){.catalogue-heading{padding:23px 18px;border-radius:17px}.catalogue-heading h2{font-size:32px}.catalogue-summary{gap:6px}.catalogue-summary span{padding:7px 9px;font-size:9px}.catalogue-toolbar{grid-template-columns:1fr;gap:8px;margin-top:16px}.catalogue-format-filter{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.catalogue-format-filter button{padding:7px 4px;font-size:9px}.catalogue-cover{min-height:130px;aspect-ratio:3/2}.catalogue-card .book-details{padding:11px}.catalogue-card .book-title{font-size:14px}.catalogue-card .book-description{font-size:10px}.catalogue-card .book-actions{flex-direction:column}.catalogue-card .book-actions .btn{width:100%;min-height:36px}.catalogue-detail-modal dl{grid-template-columns:1fr 1fr}.ebook-admin-item{align-items:flex-start;flex-direction:column}.ebook-admin-item .book-actions{width:100%}.ebook-admin-item .book-actions .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){.catalogue-card,.catalogue-card:hover{transition:none;transform:none}}
+
+
+/* Homepage featured-book cards — polished metadata hierarchy and catalogue CTA */
+.home-featured-section {
+  position: relative;
+  margin-block: clamp(30px,5vw,58px);
+}
+.home-featured-section .featured-heading {
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:22px;
+  margin-bottom:22px;
+}
+.home-featured-section .featured-heading h2 {
+  max-width:680px;
+  margin:5px 0 8px;
+  color:#173d30;
+  font-size:clamp(25px,3.4vw,36px);
+  line-height:1.16;
+  letter-spacing:-.045em;
+}
+.home-featured-section .featured-heading p:not(.eyebrow) {
+  margin:0;
+  color:#6b7d73;
+  font-size:13px;
+  line-height:1.7;
+}
+.home-featured-section .text-link-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  flex:0 0 auto;
+  min-height:43px;
+  padding:0 16px;
+  border:1px solid #cfe1d5;
+  border-radius:999px;
+  background:linear-gradient(135deg,#fff,#f4faf6);
+  color:#087f5b;
+  font-size:11px;
+  font-weight:850;
+  box-shadow:0 5px 15px rgba(18,65,44,.055);
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.home-featured-section .text-link-button:hover {
+  transform:translateY(-2px);
+  border-color:#9fc9af;
+  box-shadow:0 9px 20px rgba(18,65,44,.1);
+}
+#homeFeaturedBooks.featured-books-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:16px;
+}
+#homeFeaturedBooks .featured-book-card {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  overflow:hidden;
+  border:1px solid #e0eae3;
+  border-radius:19px;
+  background:linear-gradient(160deg,#fff 0%,#fff 68%,#f7fbf8 100%);
+  box-shadow:0 8px 24px rgba(20,55,40,.055);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+#homeFeaturedBooks .featured-book-card:hover {
+  transform:translateY(-4px);
+  border-color:#bdd9c8;
+  box-shadow:0 17px 34px rgba(20,55,40,.105);
+}
+#homeFeaturedBooks .featured-book-cover {
+  display:grid;
+  place-items:center;
+  min-height:0;
+  aspect-ratio:5/4;
+  background:radial-gradient(circle at 82% 12%,rgba(255,255,255,.95),transparent 27%),linear-gradient(145deg,#edf6f0,#dfeee5);
+}
+#homeFeaturedBooks .featured-book-cover img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:13px;
+  transition:transform .35s ease;
+}
+#homeFeaturedBooks .featured-book-card:hover .featured-book-cover img { transform:scale(1.035); }
+#homeFeaturedBooks .featured-cover-placeholder {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  padding:22px;
+  color:#286247;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.13em;
+  text-align:center;
+}
+#homeFeaturedBooks .featured-format-tag {
+  left:12px;
+  top:12px;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.82);
+  border-radius:999px;
+  background:rgba(255,255,255,.92);
+  color:#087f5b;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.1em;
+  box-shadow:0 3px 10px rgba(20,55,40,.07);
+}
+#homeFeaturedBooks .featured-book-details {
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+  min-width:0;
+  padding:17px 17px 16px;
+}
+#homeFeaturedBooks .featured-book-category {
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  min-height:24px;
+  padding:4px 9px;
+  overflow:hidden;
+  border:1px solid #deebe2;
+  border-radius:999px;
+  background:#f0f7f2;
+  color:#397454;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.045em;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+#homeFeaturedBooks .featured-book-details h3 {
+  display:-webkit-box;
+  width:100%;
+  margin:0;
+  overflow:hidden;
+  color:#1c3c2f;
+  font-size:clamp(14px,1.35vw,17px);
+  font-weight:850;
+  line-height:1.35;
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+#homeFeaturedBooks .featured-book-author {
+  margin:0;
+  color:#718078;
+  font-size:11px;
+  line-height:1.55;
+}
+#homeFeaturedBooks .featured-availability {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  margin-top:2px;
+  color:#9a6a36;
+  font-size:10px;
+  font-weight:800;
+}
+#homeFeaturedBooks .featured-availability::before {
+  width:7px;
+  height:7px;
+  flex:0 0 7px;
+  border-radius:50%;
+  background:#d69a4e;
+  content:"";
+}
+#homeFeaturedBooks .featured-availability.is-available { color:#28734e; }
+#homeFeaturedBooks .featured-availability.is-available::before {
+  background:#35a36b;
+  box-shadow:0 0 0 3px rgba(53,163,107,.12);
+}
+#homeFeaturedBooks .featured-book-link {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-height:42px;
+  margin-top:auto;
+  padding:10px 13px;
+  border:1px solid #087f5b;
+  border-radius:11px;
+  background:linear-gradient(135deg,#0a8963,#076d50);
+  color:#fff;
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.01em;
+  box-shadow:0 6px 14px rgba(8,127,91,.16);
+  cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+#homeFeaturedBooks .featured-book-link:hover {
+  transform:translateY(-1px);
+  background:linear-gradient(135deg,#087b59,#055c43);
+  box-shadow:0 9px 18px rgba(8,127,91,.23);
+}
+#homeFeaturedBooks .featured-book-link:focus-visible,
+.home-featured-section .text-link-button:focus-visible {
+  outline:3px solid rgba(8,127,91,.25);
+  outline-offset:3px;
+}
+#homeFeaturedBooks .featured-empty {
+  grid-column:1/-1;
+  margin:0;
+  padding:25px;
+  border:1px dashed #cbded1;
+  border-radius:16px;
+  background:#f8fbf8;
+  color:#687b70;
+  font-size:13px;
+  line-height:1.7;
+  text-align:center;
+}
+#homeFeaturedBooks .featured-empty-action {
+  justify-self:center;
+}
+@media(max-width:980px) {
+  #homeFeaturedBooks.featured-books-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #homeFeaturedBooks .featured-book-details h3 { font-size:16px; }
+}
+@media(max-width:600px) {
+  .home-featured-section { margin-block:30px; }
+  .home-featured-section .featured-heading {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:13px;
+    margin-bottom:16px;
+  }
+  .home-featured-section .featured-heading h2 { font-size:27px; }
+  .home-featured-section .featured-heading p:not(.eyebrow) { font-size:12px; }
+  .home-featured-section .text-link-button { min-height:40px; }
+  #homeFeaturedBooks.featured-books-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #homeFeaturedBooks .featured-book-card { border-radius:14px; }
+  #homeFeaturedBooks .featured-book-cover { aspect-ratio:4/3; }
+  #homeFeaturedBooks .featured-book-cover img { padding:8px; }
+  #homeFeaturedBooks .featured-format-tag { left:7px; top:7px; padding:5px 7px; font-size:8px; }
+  #homeFeaturedBooks .featured-book-details { gap:7px; padding:12px 11px 11px; }
+  #homeFeaturedBooks .featured-book-category { min-height:21px; padding:3px 7px; font-size:8px; }
+  #homeFeaturedBooks .featured-book-details h3 { font-size:13px; line-height:1.35; }
+  #homeFeaturedBooks .featured-book-author { font-size:10px; }
+  #homeFeaturedBooks .featured-availability { font-size:9px; }
+  #homeFeaturedBooks .featured-book-link { min-height:38px; padding:8px 7px; border-radius:9px; font-size:10px; }
+}
+@media(max-width:360px) {
+  #homeFeaturedBooks.featured-books-grid { grid-template-columns:1fr; }
+  #homeFeaturedBooks .featured-book-cover { aspect-ratio:16/9; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #homeFeaturedBooks .featured-book-card,
+  #homeFeaturedBooks .featured-book-cover img,
+  #homeFeaturedBooks .featured-book-link,
+  .home-featured-section .text-link-button { transition:none; }
+  #homeFeaturedBooks .featured-book-card:hover,
+  #homeFeaturedBooks .featured-book-card:hover .featured-book-cover img,
+  #homeFeaturedBooks .featured-book-link:hover,
+  .home-featured-section .text-link-button:hover { transform:none; }
+}
+
+/* E-book and print cover fit: preserve full artwork inside the card frame. */
+.catalogue-card .catalogue-cover {
+  aspect-ratio: 3 / 4;
+  min-height: 0;
+  background: linear-gradient(145deg, #f3f7f4, #e8f0eb);
+}
+.catalogue-card .catalogue-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
+}
+@media (max-width: 680px) {
+  .catalogue-card .catalogue-cover {
+    aspect-ratio: 3 / 4;
+    min-height: 0;
+  }
+  .catalogue-card .catalogue-cover img {
+    height: 100%;
+  }
+}
+
+
+/* Lib Shelf refinement — clearer hierarchy, tactile controls and premium catalogue cards. */
+#libShelfSection{isolation:isolate}
+#libShelfSection .catalogue-heading{position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(24,67,46,.055)}
+#libShelfSection .catalogue-heading::after{position:absolute;right:-52px;bottom:-108px;width:250px;height:250px;border:1px solid rgba(8,127,91,.12);border-radius:50%;box-shadow:0 0 0 22px rgba(8,127,91,.035),0 0 0 46px rgba(8,127,91,.025);content:"";pointer-events:none}
+#libShelfSection .catalogue-heading .eyebrow{color:#087f5b;font-weight:900;letter-spacing:.16em}
+#libShelfSection .catalogue-summary span{box-shadow:0 3px 10px rgba(20,55,40,.035)}
+#libShelfSection .catalogue-toolbar{padding:12px;border:1px solid #e1ece5;border-radius:17px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(244,250,246,.92));box-shadow:0 8px 24px rgba(20,55,40,.035)}
+#libShelfSection .catalogue-search,#libShelfSection .catalogue-filter select{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+#libShelfSection .catalogue-search:focus-within{border-color:#73b99a;box-shadow:0 0 0 4px rgba(8,127,91,.09)}
+#libShelfSection .catalogue-format-filter{border-color:#dce9e0;background:#edf5ef}
+#libShelfSection .catalogue-format-filter button{transition:background .18s ease,color .18s ease,transform .18s ease}
+#libShelfSection .catalogue-format-filter button:hover{color:#087f5b;background:rgba(8,127,91,.08)}
+#libShelfSection .catalogue-format-filter button.active{background:linear-gradient(120deg,#0b8963,#086b50);box-shadow:0 5px 12px rgba(8,127,91,.2)}
+#libShelfSection .catalogue-results-line{padding:0 4px}
+#libShelfSection .catalogue-card{position:relative;border-radius:19px;box-shadow:0 8px 25px rgba(20,55,40,.055);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+#libShelfSection .catalogue-card:hover{transform:translateY(-5px);border-color:#a9ceb7;box-shadow:0 18px 38px rgba(20,55,40,.12)}
+#libShelfSection .catalogue-cover{background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.9),transparent 28%),linear-gradient(145deg,#eaf4ed,#dcebe2)}
+#libShelfSection .catalogue-cover>img{transition:transform .35s ease}
+#libShelfSection .catalogue-card:hover .catalogue-cover>img{transform:scale(1.035)}
+#libShelfSection .catalogue-format-badge{box-shadow:0 4px 12px rgba(20,55,40,.1)}
+#libShelfSection .catalogue-card .star-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.94);color:#9a7540;font-size:19px;box-shadow:0 4px 14px rgba(20,55,40,.12);backdrop-filter:blur(10px);transition:transform .18s ease,background .18s ease}
+#libShelfSection .catalogue-card .star-btn:hover{transform:scale(1.08)}
+#libShelfSection .catalogue-card .star-btn[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#d7a64f,#b77b2e)}
+#libShelfSection .catalogue-card .book-category{align-self:flex-start;padding:5px 9px;border:1px solid #deebe2;border-radius:999px;background:#f0f7f2;color:#397454;font-size:9px;font-weight:850;letter-spacing:.035em}
+#libShelfSection .catalogue-card .book-title{letter-spacing:-.025em}
+#libShelfSection .catalogue-card .book-stock{display:inline-flex;align-self:flex-start;padding:6px 9px;border:1px solid #e3eee6;border-radius:9px;background:#f5faf6;color:#397454;font-weight:750}
+#libShelfSection .catalogue-card .book-actions .btn{min-height:42px;border-radius:11px;font-weight:800;transition:transform .18s ease,box-shadow .18s ease}
+#libShelfSection .catalogue-card .book-actions .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px rgba(8,127,91,.13)}
+#libShelfSection .catalogue-empty{box-shadow:inset 0 1px rgba(255,255,255,.8),0 12px 28px rgba(20,55,40,.04)}
+.catalogue-modal-backdrop{background:rgba(5,24,17,.66)}
+.catalogue-detail-modal{box-shadow:0 30px 90px rgba(0,0,0,.28)}
+@media(max-width:680px){#libShelfSection .catalogue-toolbar{padding:9px;border-radius:14px}#libShelfSection .catalogue-card{border-radius:15px}#libShelfSection .catalogue-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){#libShelfSection .catalogue-card,#libShelfSection .catalogue-cover>img,#libShelfSection .catalogue-format-filter button{transition:none}}
