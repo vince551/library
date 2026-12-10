@@ -3,6 +3,7 @@ import { ToastProvider, useToast } from "./store/ToastProvider";
 import { AuthProvider, useAuth } from "./store/AuthProvider";
 import { LibraryProvider, useLibrary } from "./store/LibraryProvider";
 import { Navbar } from "./components/Navbar";
+import { LearnerSidebar } from "./components/LearnerSidebar";
 import { Hero } from "./components/Hero";
 import { LibShelf } from "./components/LibShelf";
 import { MemberProfile } from "./components/MemberProfile";
@@ -108,8 +109,8 @@ function Shell() {
   }, []);
 
   return <>
-    {section !== "librarianSection" ? <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} /> : null}
-    {section !== "librarianSection" ? <main className="container learner-experience">
+    {user?.role === "member" ? <LearnerSidebar section={section} onNavigate={showSection} /> : section !== "librarianSection" ? <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} /> : null}
+    {section !== "librarianSection" ? <main className={"container learner-experience" + (user?.role === "member" ? " amg-learner-main" : "")}>
       <MemoHero active={section === "heroSection"} onNavigate={showSection} onOpenAuth={openAuth} books={books} ebooks={ebooks} posts={publicPosts} />
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
