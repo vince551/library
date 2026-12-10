@@ -71,7 +71,7 @@ export function NotificationBell({ onNavigate }) {
       <button className="amg-notification-trigger" type="button"
         aria-label={unread ? unread + " unread notifications" : "Notifications"}
         aria-expanded={open} onClick={() => { setOpen(value => !value); if (!open) void load(); }}>
-        <span aria-hidden="true">♧</span>
+        <span aria-hidden="true">🔔</span>
         <span>Alerts</span>
         {unread > 0 && <b className="amg-notification-count">{unread > 99 ? "99+" : unread}</b>}
       </button>
