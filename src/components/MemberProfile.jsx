@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import html2canvas from "html2canvas";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
@@ -7,7 +7,22 @@ import { MemberCard } from "./MemberCard";
 import { dateMillis, formatDate } from "../lib/format";
 
 export function MemberProfile({ active }) {
-  const { user, profile, updatePhoto } = useAuth();
+  const { user, profile, updatePhoto, updateProfile } = useAuth();
+  const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({ fullName: "", email: "", phone: "", address: "" });
+
+  useEffect(() => {
+    setForm({ fullName: profile?.fullName || "", email: profile?.email || "", phone: profile?.phone || "", address: profile?.address || "" });
+  }, [profile?.fullName, profile?.email, profile?.phone, profile?.address]);
+
+  const saveProfile = async event => {
+    event.preventDefault();
+    setSaving(true);
+    const saved = await updateProfile(form);
+    setSaving(false);
+    if (saved) setEditing(false);
+  };
   const { myRequests, myLoans, refreshMember } = useLibrary();
   const { showToast } = useToast();
   const cardRef = useRef(null);
@@ -123,6 +138,19 @@ export function MemberProfile({ active }) {
           <div className="notice notice-success">
             <strong>Your 3-digit login ID: {profile?.loginCode || "Loading…"}</strong>
             <p className="muted">Use this ID, your full name or your email with your password to sign in. This is separate from your library membership number.</p>
+          </div>
+          <div className="profile-edit-panel">
+            <h3>Personal information</h3>
+            <p>Keep your contact details up to date. Your membership number and learner login ID remain protected.</p>
+            {editing ? <form onSubmit={saveProfile}>
+              <div className="profile-edit-grid">
+                <label>Full name<input required minLength="2" maxLength="150" value={form.fullName} onChange={event => setForm(current => ({ ...current, fullName: event.target.value }))}/></label>
+                <label>Email address<input type="email" maxLength="255" value={form.email} onChange={event => setForm(current => ({ ...current, email: event.target.value }))}/></label>
+                <label>Phone number<input type="tel" maxLength="30" value={form.phone} onChange={event => setForm(current => ({ ...current, phone: event.target.value }))}/></label>
+                <label>Address<input maxLength="240" value={form.address} onChange={event => setForm(current => ({ ...current, address: event.target.value }))}/></label>
+              </div>
+              <div className="profile-edit-actions"><span className="profile-readonly">Login ID: {profile?.loginCode || "—"} · Membership: {profile?.libraryNumber || "Pending"}</span><div><button type="button" className="btn btn-outline" onClick={() => { setEditing(false); setForm({ fullName: profile?.fullName || "", email: profile?.email || "", phone: profile?.phone || "", address: profile?.address || "" }); }}>Cancel</button> <button type="submit" disabled={saving}>{saving ? "Saving…" : "Save changes"}</button></div></div>
+            </form> : <div className="profile-edit-actions"><span className="profile-readonly">{profile?.email || "No email"} · {profile?.phone || "No phone added"}</span><button type="button" onClick={() => setEditing(true)}>Edit details</button></div>}
           </div>
           <h3>My requests and loans</h3>
           <div id="myLoansList" className="stack-list">
