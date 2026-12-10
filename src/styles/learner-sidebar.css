@@ -30,6 +30,7 @@
 .amg-learner-main .learner-experience{width:min(1440px,100%);margin:0 auto;padding:28px clamp(18px,3vw,42px) 24px}
 .amg-learner-main .site-footer{margin-left:258px}
 .amg-learner-mobilebar{display:none}
+.amg-mobile-menu{display:none;place-items:center;width:39px;height:39px;border:1px solid #dce9e1;border-radius:11px;background:#fff;color:#14543a;font-size:20px;cursor:pointer}
 .amg-sidebar-scrim{display:none}
 .amg-learner-main .amg-learner-dashboard{padding-top:4px}
 .amg-learner-main #heroSection{padding-top:0}
