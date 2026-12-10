@@ -27,7 +27,7 @@
 .amg-top-avatar{display:grid;place-items:center;overflow:hidden;width:37px;height:37px;flex:none;border:2px solid #c7e7d3;border-radius:50%;background:#e1f3e7;color:#07543b;font-size:12px;font-weight:900;cursor:pointer}
 .amg-top-avatar img{width:100%;height:100%;object-fit:cover}
 .amg-learner-main{width:calc(100% - 258px);margin-left:258px}
-.amg-learner-main .learner-experience{width:min(1440px,100%);margin:0 auto;padding:28px clamp(18px,3vw,42px) 24px}
+.amg-learner-main.learner-experience{width:min(1440px,100%);margin:0 0 0 258px;padding:28px clamp(18px,3vw,42px) 24px}
 .amg-learner-main .site-footer{margin-left:258px}
 .amg-learner-mobilebar{display:none}
 .amg-mobile-menu{display:none;place-items:center;width:39px;height:39px;border:1px solid #dce9e1;border-radius:11px;background:#fff;color:#14543a;font-size:20px;cursor:pointer}
@@ -64,7 +64,7 @@
  .amg-mobile-account .amg-notification-trigger{width:38px;height:38px}
  .amg-mobile-account .amg-notification-panel{position:fixed;top:68px;right:9px;width:min(380px,calc(100vw - 18px));max-height:calc(100dvh - 80px)}
  .amg-learner-main{width:100%;margin-left:0}
- .amg-learner-main .learner-experience{width:100%;padding:17px 13px 14px}
+ .amg-learner-main.learner-experience{width:100%;margin:0;padding:17px 13px 14px}
  .amg-learner-main .site-footer{margin-left:0}
  .amg-learner-main .learner-welcome{min-height:0;padding:24px 20px}
  .amg-learner-main .learner-welcome-profile{display:none}
