@@ -73,3 +73,10 @@
  #profileSection .profile-edit-actions button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.amg-learner-sidebar{transition:none}}
+
+/* Compact notification control in the mobile learner bar */
+@media(max-width:760px){
+ .amg-mobile-account .amg-notification-trigger{width:38px;height:38px;justify-content:center;padding:0;border-radius:50%;font-size:0}
+ .amg-mobile-account .amg-notification-trigger>span:first-child{font-size:18px}
+ .amg-mobile-account .amg-notification-trigger>span:nth-child(2){display:none}
+}
