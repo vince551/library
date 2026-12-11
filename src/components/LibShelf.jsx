@@ -23,7 +23,6 @@ export function LibShelf({ active, onOpenAuth }) {
   const [stars, setStars] = useState(() => readStars(user?.uid));
   const [selected, setSelected] = useState(null);
   const [reader, setReader] = useState(null);
-  const [readerZoom, setReaderZoom] = useState(100);
   const [page, setPage] = useState(1);
   const pageSize = 12;
 
@@ -32,9 +31,14 @@ export function LibShelf({ active, onOpenAuth }) {
 
   useEffect(() => {
     if (!reader) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = event => { if (event.key === "Escape") closeReader(); };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [reader]);
 
   useEffect(() => () => {
@@ -44,7 +48,6 @@ export function LibShelf({ active, onOpenAuth }) {
   const closeReader = () => {
     if (reader?.url) URL.revokeObjectURL(reader.url);
     setReader(null);
-    setReaderZoom(100);
   };
 
   const toggleStar = id => setStars(current => {
@@ -90,7 +93,6 @@ export function LibShelf({ active, onOpenAuth }) {
     if (url) {
       setSelected(null);
       setReader({ book, url });
-      setReaderZoom(100);
     }
   };
 
@@ -228,15 +230,12 @@ export function LibShelf({ active, onOpenAuth }) {
                 <p>{reader.book.author || "Digital reading resource"}</p>
               </div>
               <div className="amg-reader-controls">
-                <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => setReaderZoom(value => Math.max(50, value - 10))}>−</button>
-                <span aria-live="polite">{readerZoom}%</span>
-                <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => setReaderZoom(value => Math.min(200, value + 10))}>+</button>
                 <a href={reader.url} target="_blank" rel="noreferrer">Open separately</a>
                 <button type="button" className="amg-reader-close" aria-label="Close reader" onClick={closeReader}>×</button>
               </div>
             </header>
             <div className="amg-reader-frame-wrap">
-              <iframe key={reader.url + readerZoom} className="amg-reader-frame" src={reader.url + "#toolbar=1&navpanes=0&zoom=" + readerZoom} title={"Reading " + reader.book.title} />
+              <iframe className="amg-reader-frame" src={reader.url + "#toolbar=1&navpanes=0&view=FitH"} title={"Reading " + reader.book.title} />
             </div>
             <footer className="amg-reader-footer">
               <span>Use the document controls to navigate pages and search within this PDF.</span>
