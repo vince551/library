@@ -6,7 +6,7 @@ import { formatDate, dateMillis } from "../lib/format";
 const activeStatuses = new Set(["active", "overdue", "issued"]);
 const pendingStatuses = new Set(["pending", "requested", "approved"]);
 
-export function LearnerDashboard({ onNavigate, books = [], ebooks = [], posts = [] }) {
+export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks = [], posts = [] }) {
   const { user, profile } = useAuth();
   const { myLoans = [], myRequests = [], refreshMember } = useLibrary();
 
@@ -23,7 +23,7 @@ export function LearnerDashboard({ onNavigate, books = [], ebooks = [], posts = 
   const avatar = profile?.photoURL || "";
 
   return (
-    <section id="heroSection" className="section active amg-learner-dashboard">
+    <section id="heroSection" className={"section" + (active ? " active" : "") + " amg-learner-dashboard"}>
       <div className="learner-welcome">
         <div className="learner-welcome-copy">
           <span className="learner-kicker">AMG LEARNER SPACE</span>
