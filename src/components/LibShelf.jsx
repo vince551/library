@@ -50,6 +50,13 @@ export function LibShelf({ active, onOpenAuth }) {
     setReader(null);
   };
 
+  useEffect(() => {
+    if (!active) {
+      setSelected(null);
+      if (reader) closeReader();
+    }
+  }, [active, reader]);
+
   const toggleStar = id => setStars(current => {
     const next = current.includes(id) ? current.filter(value => value !== id) : [...current, id];
     try { localStorage.setItem(starKey(user?.uid), JSON.stringify(next)); } catch (_) {}
