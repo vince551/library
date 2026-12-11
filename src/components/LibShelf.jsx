@@ -22,12 +22,30 @@ export function LibShelf({ active, onOpenAuth }) {
   const [format, setFormat] = useState("All");
   const [stars, setStars] = useState(() => readStars(user?.uid));
   const [selected, setSelected] = useState(null);
+  const [reader, setReader] = useState(null);
+  const [readerZoom, setReaderZoom] = useState(100);
   const [page, setPage] = useState(1);
   const pageSize = 12;
 
   useEffect(() => setPage(1), [search, category, format]);
-
   useEffect(() => setStars(readStars(user?.uid)), [user?.uid]);
+
+  useEffect(() => {
+    if (!reader) return undefined;
+    const onKeyDown = event => { if (event.key === "Escape") closeReader(); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [reader]);
+
+  useEffect(() => () => {
+    if (reader?.url) URL.revokeObjectURL(reader.url);
+  }, [reader?.url]);
+
+  const closeReader = () => {
+    if (reader?.url) URL.revokeObjectURL(reader.url);
+    setReader(null);
+    setReaderZoom(100);
+  };
 
   const toggleStar = id => setStars(current => {
     const next = current.includes(id) ? current.filter(value => value !== id) : [...current, id];
@@ -60,7 +78,7 @@ export function LibShelf({ active, onOpenAuth }) {
   const firstItem = visible.length ? (currentPage - 1) * pageSize + 1 : 0;
   const lastItem = Math.min(currentPage * pageSize, visible.length);
 
-  const isEpub = book => String(book?.fileType || "").toLowerCase().includes("epub") || /\.epub$/i.test(book?.fileName || "");
+  const isEpub = book => String(book?.fileType || "").toLowerCase().includes("epub") || /\\.epub$/i.test(book?.fileName || "");
 
   const openEbook = async book => {
     if (!user) { onOpenAuth?.("login"); return; }
@@ -68,11 +86,12 @@ export function LibShelf({ active, onOpenAuth }) {
       await downloadEbook(book);
       return;
     }
-    const preview = window.open("about:blank", "_blank");
-    if (!preview) return;
     const url = await resolveEbookUrl(book);
-    if (url) preview.location.href = url;
-    else preview.close();
+    if (url) {
+      setSelected(null);
+      setReader({ book, url });
+      setReaderZoom(100);
+    }
   };
 
   const requestPhysical = book => {
@@ -101,13 +120,7 @@ export function LibShelf({ active, onOpenAuth }) {
         <label className="catalogue-search">
           <span className="sr-only">Search the catalogue</span>
           <span aria-hidden="true">⌕</span>
-          <input
-            id="searchInput"
-            type="search"
-            placeholder="Search title, author, ISBN or topic…"
-            value={search}
-            onChange={event => setSearch(event.target.value)}
-          />
+          <input id="searchInput" type="search" placeholder="Search title, author, ISBN or topic…" value={search} onChange={event => setSearch(event.target.value)} />
         </label>
         <label className="catalogue-filter">
           <span className="sr-only">Filter by category</span>
@@ -118,11 +131,7 @@ export function LibShelf({ active, onOpenAuth }) {
           </select>
         </label>
         <div className="catalogue-format-filter" role="group" aria-label="Filter by format">
-          {[
-            ["All", "All resources"],
-            ["physical", "Print books"],
-            ["ebook", "E-books"]
-          ].map(([value, label]) => (
+          {[["All", "All resources"], ["physical", "Print books"], ["ebook", "E-books"]].map(([value, label]) => (
             <button key={value} type="button" className={format === value ? "active" : ""} aria-pressed={format === value} onClick={() => setFormat(value)}>{label}</button>
           ))}
         </div>
@@ -205,6 +214,34 @@ export function LibShelf({ active, onOpenAuth }) {
               {selected.catalogueType === "ebook" ? <button className="btn btn-primary" type="button" onClick={() => void openEbook(selected)}>{isEpub(selected) ? "Download EPUB" : "Read PDF"}</button> : <button className="btn btn-primary" type="button" disabled={Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>Request book</button>}
               <button className="btn btn-outline" type="button" onClick={() => setSelected(null)}>Close</button>
             </div>
+          </section>
+        </div>
+      ) : null}
+
+      {reader ? (
+        <div className="amg-reader-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) closeReader(); }}>
+          <section className="amg-reader-dialog" role="dialog" aria-modal="true" aria-labelledby="amgReaderTitle">
+            <header className="amg-reader-header">
+              <div className="amg-reader-book-heading">
+                <span>AMG LIBRARY · NOW READING</span>
+                <h2 id="amgReaderTitle">{reader.book.title}</h2>
+                <p>{reader.book.author || "Digital reading resource"}</p>
+              </div>
+              <div className="amg-reader-controls">
+                <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => setReaderZoom(value => Math.max(50, value - 10))}>−</button>
+                <span aria-live="polite">{readerZoom}%</span>
+                <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => setReaderZoom(value => Math.min(200, value + 10))}>+</button>
+                <a href={reader.url} target="_blank" rel="noreferrer">Open separately</a>
+                <button type="button" className="amg-reader-close" aria-label="Close reader" onClick={closeReader}>×</button>
+              </div>
+            </header>
+            <div className="amg-reader-frame-wrap">
+              <iframe key={reader.url + readerZoom} className="amg-reader-frame" src={reader.url + "#toolbar=1&navpanes=0&zoom=" + readerZoom} title={"Reading " + reader.book.title} />
+            </div>
+            <footer className="amg-reader-footer">
+              <span>Use the document controls to navigate pages and search within this PDF.</span>
+              <button type="button" onClick={() => void downloadEbook(reader.book)}>Download PDF</button>
+            </footer>
           </section>
         </div>
       ) : null}
