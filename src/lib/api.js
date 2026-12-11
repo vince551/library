@@ -24,9 +24,9 @@ function isPublicCatalogueRead(path, method) {
 }
 
 function expectedCatalogueKey(path) {
-  if (/^\\/books(?:[/?]|$)/.test(path)) return "books";
-  if (/^\\/ebooks(?:[/?]|$)/.test(path)) return "ebooks";
-  if (/^\\/content(?:[/?]|$)/.test(path)) return "posts";
+  if (/^\/books(?:[/?]|$)/.test(path)) return "books";
+  if (/^\/ebooks(?:[/?]|$)/.test(path)) return "ebooks";
+  if (/^\/content(?:[/?]|$)/.test(path)) return "posts";
   return "";
 }
 
