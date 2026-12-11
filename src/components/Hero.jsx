@@ -38,7 +38,7 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
   useHeroParallax(galleryRef);
   useRevealTargets(`${books.length}-${posts.length}`);
 
-  if (user?.role === "member") return <LearnerDashboard onNavigate={onNavigate} books={books} ebooks={ebooks} posts={posts} />;
+  if (user?.role === "member") return <LearnerDashboard active={active} onNavigate={onNavigate} books={books} ebooks={ebooks} posts={posts} />;
 
   const browse = () => onNavigate("libShelfSection");
 
