@@ -86,11 +86,39 @@ export function LibraryProvider({ children }) {
     if (postResult.status === "fulfilled") setPosts((postResult.value.posts || []).map(mapPost));
     else showToast(postResult.reason?.message || "Could not load News & Events updates.", "error");
 
-    return bookResult.status === "fulfilled" || ebookResult.status === "fulfilled" || postResult.status === "fulfilled";
+    return bookResult.status === "fulfilled" && ebookResult.status === "fulfilled" && postResult.status === "fulfilled";
   }, [showToast]);
 
   useEffect(() => {
-    void refreshPublic();
+    let retryTimer;
+    let disposed = false;
+
+    const loadCatalogue = async () => {
+      const loaded = await refreshPublic();
+      if (!loaded && !disposed) {
+        // A transient cold-start/network failure must not leave both catalogues blank
+        // for the lifetime of the page.
+        retryTimer = window.setTimeout(() => {
+          if (!disposed) void refreshPublic();
+        }, 1800);
+      }
+    };
+
+    const handleOnline = () => { void refreshPublic(); };
+    const handleVisible = () => {
+      if (document.visibilityState === "visible") void refreshPublic();
+    };
+
+    void loadCatalogue();
+    window.addEventListener("online", handleOnline);
+    document.addEventListener("visibilitychange", handleVisible);
+
+    return () => {
+      disposed = true;
+      window.clearTimeout(retryTimer);
+      window.removeEventListener("online", handleOnline);
+      document.removeEventListener("visibilitychange", handleVisible);
+    };
   }, [refreshPublic]);
 
   const refreshMember = useCallback(async () => {
