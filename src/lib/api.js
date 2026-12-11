@@ -23,30 +23,55 @@ function isPublicCatalogueRead(path, method) {
   return method === "GET" && /^\/(?:books(?:[/?]|$)|ebooks(?:[/?]|$)|content(?:[/?]|$))/.test(path);
 }
 
+function expectedCatalogueKey(path) {
+  if (/^\\/books(?:[/?]|$)/.test(path)) return "books";
+  if (/^\\/ebooks(?:[/?]|$)/.test(path)) return "ebooks";
+  if (/^\\/content(?:[/?]|$)/.test(path)) return "posts";
+  return "";
+}
+
+async function hasExpectedCataloguePayload(response, path) {
+  const key = expectedCatalogueKey(path);
+  if (!key) return true;
+  try {
+    const data = await response.clone().json();
+    return data?.success !== false && Array.isArray(data?.[key]);
+  } catch {
+    return false;
+  }
+}
+
 async function fetchApi(path, options, method = "GET") {
   let proxyResponse;
   let proxyError;
+  const publicRead = import.meta.env.PROD && isPublicCatalogueRead(path, method);
   try {
     proxyResponse = await fetch(apiUrl(path), { ...options, cache: "no-store" });
-    // Do not mask real client errors (for example, validation or authorization).
-    // A failed proxy/server response should still allow public catalogue reads to use Render directly.
-    if (proxyResponse.ok || !import.meta.env.PROD || !isPublicCatalogueRead(path, method) || proxyResponse.status < 500) {
+    // A proxy can occasionally return an HTML fallback with HTTP 200. Treat that as
+    // a failed catalogue response rather than silently rendering an empty catalogue.
+    if (publicRead && proxyResponse.ok && !await hasExpectedCataloguePayload(proxyResponse, path)) {
+      proxyError = new Error("The catalogue proxy returned an invalid response.");
+      proxyResponse = undefined;
+    } else if (proxyResponse.ok || !publicRead || proxyResponse.status < 500) {
       return proxyResponse;
     }
   } catch (error) {
     proxyError = error;
   }
 
-  if (import.meta.env.PROD && isPublicCatalogueRead(path, method)) {
+  if (publicRead) {
     try {
-      return await fetch(PUBLIC_API_ORIGIN + (path.startsWith("/") ? path : "/" + path), {
+      const directResponse = await fetch(PUBLIC_API_ORIGIN + (path.startsWith("/") ? path : "/" + path), {
         method,
         headers: { Accept: "application/json" },
         credentials: "omit",
         cache: "no-store"
       });
-    } catch {
-      // Preserve the original connection error below.
+      if (directResponse.ok && await hasExpectedCataloguePayload(directResponse, path)) return directResponse;
+      if (!directResponse.ok) return directResponse;
+      throw new Error("The catalogue API returned an invalid response.");
+    } catch (error) {
+      proxyError = error || proxyError;
     }
   }
   if (proxyResponse) return proxyResponse;
