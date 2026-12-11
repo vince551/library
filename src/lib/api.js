@@ -1,5 +1,5 @@
 // In production, use Vercel's same-origin proxy first so authenticated cookies remain first-party.
-// Public catalogue reads can fall back to the Render API if the proxy is temporarily unreachable.
+// Public catalogue reads can fall back to the Render API if the proxy is unavailable.
 const API_BASE_URL = (import.meta.env.DEV
   ? (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api")
   : "/api").replace(/\/+$/, "");
@@ -20,33 +20,41 @@ function requestError(message, status) {
 }
 
 function isPublicCatalogueRead(path, method) {
-  return method === "GET" && /^\/(?:books(?:\?|$)|ebooks(?:\?|$)|content(?:\?|$))/.test(path);
+  return method === "GET" && /^\/(?:books(?:[/?]|$)|ebooks(?:[/?]|$)|content(?:[/?]|$))/.test(path);
 }
 
 async function fetchApi(path, options, method = "GET") {
+  let proxyResponse;
+  let proxyError;
   try {
-    return await fetch(apiUrl(path), options);
-  } catch (proxyError) {
-    if (import.meta.env.PROD && isPublicCatalogueRead(path, method)) {
-      try {
-        // These catalogue endpoints are public; omit credentials on the cross-origin fallback.
-        return await fetch(PUBLIC_API_ORIGIN + (path.startsWith("/") ? path : "/" + path), {
-          method,
-          headers: { Accept: "application/json" },
-          credentials: "omit",
-          cache: "no-store"
-        });
-      } catch {
-        // Preserve the normal, user-facing connection error below.
-      }
+    proxyResponse = await fetch(apiUrl(path), { ...options, cache: "no-store" });
+    // Do not mask real client errors (for example, validation or authorization).
+    // A failed proxy/server response should still allow public catalogue reads to use Render directly.
+    if (proxyResponse.ok || !import.meta.env.PROD || !isPublicCatalogueRead(path, method) || proxyResponse.status < 500) {
+      return proxyResponse;
     }
-    throw proxyError;
+  } catch (error) {
+    proxyError = error;
   }
+
+  if (import.meta.env.PROD && isPublicCatalogueRead(path, method)) {
+    try {
+      return await fetch(PUBLIC_API_ORIGIN + (path.startsWith("/") ? path : "/" + path), {
+        method,
+        headers: { Accept: "application/json" },
+        credentials: "omit",
+        cache: "no-store"
+      });
+    } catch {
+      // Preserve the original connection error below.
+    }
+  }
+  if (proxyResponse) return proxyResponse;
+  throw proxyError || new Error("Network request failed.");
 }
 
 export async function apiRequest(path, { token, method = "GET", body, headers = {}, suppressSessionNotice = false } = {}) {
   let response;
-
   try {
     response = await fetchApi(path, {
       method,
@@ -64,12 +72,10 @@ export async function apiRequest(path, { token, method = "GET", body, headers = 
   }
 
   const data = await response.json().catch(() => ({}));
-
   if (!response.ok || data.success === false) {
     notifyInvalidSession(token, response.status, data.message, suppressSessionNotice);
     throw requestError(data.message || ("Request failed with status " + response.status + "."), response.status);
   }
-
   return data;
 }
 
@@ -81,7 +87,8 @@ export async function apiFileRequest(path, { token } = {}) {
         Accept: "application/pdf, application/epub+zip, application/octet-stream",
         "X-AMG-Request": "1"
       },
-      credentials: "include"
+      credentials: "include",
+      cache: "no-store"
     });
   } catch {
     throw requestError("Cannot reach the AMG Library server.", 0);
@@ -92,6 +99,5 @@ export async function apiFileRequest(path, { token } = {}) {
     notifyInvalidSession(token, response.status, data.message);
     throw requestError(data.message || ("File request failed with status " + response.status + "."), response.status);
   }
-
   return response.blob();
 }
