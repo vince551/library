@@ -1,6 +1,7 @@
 const CACHE_PREFIX = "amg-library-pwa";
-const APP_CACHE = `${CACHE_PREFIX}-shell-v1`;
-const ASSET_CACHE = `${CACHE_PREFIX}-assets-v1`;
+// Bump cache versions to retire stale app-shell and asset entries after releases.
+const APP_CACHE = `${CACHE_PREFIX}-shell-v2`;
+const ASSET_CACHE = `${CACHE_PREFIX}-assets-v2`;
 const APP_SHELL = ["/", "/images/logo.png"];
 
 self.addEventListener("install", (event) => {
@@ -45,19 +46,17 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (["script", "style", "image", "font"].includes(request.destination)) {
+    // Network-first keeps deployed JavaScript and styles current; cached files are offline fallback only.
     event.respondWith(
-      caches.match(request).then((cached) => {
-        const fresh = fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              const copy = response.clone();
-              caches.open(ASSET_CACHE).then((cache) => cache.put(request, copy));
-            }
-            return response;
-          })
-          .catch(() => cached || Response.error());
-        return cached || fresh;
-      })
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(ASSET_CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(request)) || Response.error())
     );
   }
 });
