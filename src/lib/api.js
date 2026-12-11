@@ -2,10 +2,10 @@
 // Public catalogue reads can fall back to the Render API if the proxy is temporarily unreachable.
 const API_BASE_URL = (import.meta.env.DEV
   ? (import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api")
-  : "/api").replace(/\\/+$/, "");
+  : "/api").replace(/\/+$/, "");
 const PUBLIC_API_ORIGIN = "https://amg-library-api.onrender.com/api";
 
-export const apiUrl = path => `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+export const apiUrl = path => API_BASE_URL + (path.startsWith("/") ? path : "/" + path);
 
 function notifyInvalidSession(token, status, message, suppressSessionNotice = false) {
   const accountInactive = status === 403 && message === "This account is not active.";
@@ -20,7 +20,7 @@ function requestError(message, status) {
 }
 
 function isPublicCatalogueRead(path, method) {
-  return method === "GET" && /^\\/(?:books(?:\\?|$)|ebooks(?:\\?|$)|content(?:\\?|$))/.test(path);
+  return method === "GET" && /^\/(?:books(?:\?|$)|ebooks(?:\?|$)|content(?:\?|$))/.test(path);
 }
 
 async function fetchApi(path, options, method = "GET") {
@@ -30,7 +30,7 @@ async function fetchApi(path, options, method = "GET") {
     if (import.meta.env.PROD && isPublicCatalogueRead(path, method)) {
       try {
         // These catalogue endpoints are public; omit credentials on the cross-origin fallback.
-        return await fetch(`${PUBLIC_API_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`, {
+        return await fetch(PUBLIC_API_ORIGIN + (path.startsWith("/") ? path : "/" + path), {
           method,
           headers: { Accept: "application/json" },
           credentials: "omit",
@@ -67,7 +67,7 @@ export async function apiRequest(path, { token, method = "GET", body, headers = 
 
   if (!response.ok || data.success === false) {
     notifyInvalidSession(token, response.status, data.message, suppressSessionNotice);
-    throw requestError(data.message || `Request failed with status ${response.status}.`, response.status);
+    throw requestError(data.message || ("Request failed with status " + response.status + "."), response.status);
   }
 
   return data;
@@ -90,7 +90,7 @@ export async function apiFileRequest(path, { token } = {}) {
   if (!response.ok) {
     const data = await response.json().catch(() => ({}));
     notifyInvalidSession(token, response.status, data.message);
-    throw requestError(data.message || `File request failed with status ${response.status}.`, response.status);
+    throw requestError(data.message || ("File request failed with status " + response.status + "."), response.status);
   }
 
   return response.blob();
