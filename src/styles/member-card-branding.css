@@ -231,3 +231,30 @@
 .amg-card-pair .amg-back-info footer{display:flex!important;justify-content:space-between!important;gap:8px!important;padding-top:8px!important;border-top:1px solid #dce8ef!important;color:#648198!important;font-size:clamp(5px,.53vw,7px)!important;font-weight:900!important}
 @media(max-width:600px){.amg-card-pair{gap:12px!important}.amg-card-pair .amg-id-card{border-radius:9px!important}.amg-card-pair .amg-front-top{gap:4px!important;padding:0 2.5%!important;border-bottom-width:3px!important}.amg-card-pair .amg-front-brand{gap:4px!important}.amg-card-pair .amg-logo-frame{width:27px!important;height:27px!important;padding:2px!important;border-radius:5px!important}.amg-card-pair .amg-brand-copy strong{font-size:7px!important}.amg-card-pair .amg-brand-copy small{font-size:4px!important}.amg-card-pair .amg-front-title small{font-size:4px!important}.amg-card-pair .amg-front-title strong{font-size:6px!important}.amg-card-pair .amg-id-status{padding:3px 5px!important;font-size:4px!important}.amg-card-pair .amg-front-main{grid-template-columns:19% minmax(0,1fr) 17%!important;gap:2%!important;padding:2% 2.5%!important}.amg-card-pair .amg-front-portrait{padding:2px!important;border-radius:5px!important}.amg-card-pair .amg-field-label,.amg-card-pair .amg-member-number small,.amg-card-pair .amg-member-school small{font-size:4px!important}.amg-card-pair .amg-front-details h3{margin:2px 0 4px!important;font-size:8px!important}.amg-card-pair .amg-member-tags{gap:2px!important;margin-bottom:3px!important}.amg-card-pair .amg-member-tags span{padding:2px 3px!important;font-size:4px!important}.amg-card-pair .amg-member-number strong{font-size:6px!important}.amg-card-pair .amg-member-school strong{font-size:5px!important}.amg-card-pair .amg-front-qr{gap:2px!important;padding:2px!important}.amg-card-pair .amg-front-qr>span,.amg-card-pair .amg-front-qr>small{font-size:3px!important}.amg-card-pair .amg-front-qr .qr-holder{width:40px!important;height:40px!important}.amg-card-pair .amg-front-bottom{grid-template-columns:1fr 1fr!important;gap:4px!important;padding:0 2.5%!important}.amg-card-pair .amg-front-barcode{padding:2px 4px!important;border-left-width:2px!important}.amg-card-pair .amg-front-barcode svg{height:15px!important}.amg-card-pair .amg-front-dates{gap:4px 7px!important}.amg-card-pair .amg-front-dates small,.amg-card-pair .amg-front-dates strong{font-size:4px!important}.amg-card-pair .amg-front-footer-note{display:none!important}.amg-card-pair .amg-id-back{grid-template-columns:30% minmax(0,1fr)!important}.amg-card-pair .amg-back-art{gap:6px!important;padding:5%!important}.amg-card-pair .amg-back-art-logo{width:34px!important;height:34px!important;padding:3px!important}.amg-card-pair .amg-back-art-name{font-size:13px!important}.amg-card-pair .amg-book-shelf{height:20%!important;gap:2px!important;padding:0 2px 3px!important;border-bottom-width:3px!important}.amg-card-pair .amg-back-art>strong{font-size:3px!important}.amg-card-pair .amg-back-info{padding:4%!important}.amg-card-pair .amg-back-info header{padding-bottom:4px!important}.amg-card-pair .amg-back-info header small{font-size:4px!important}.amg-card-pair .amg-back-info header h3{font-size:7px!important}.amg-card-pair .amg-back-guidelines h4{margin-bottom:4px!important;font-size:5px!important}.amg-card-pair .amg-back-guidelines ol{gap:3px!important;padding-left:12px!important;font-size:5px!important;line-height:1.2!important}.amg-card-pair .amg-back-contact{gap:4px!important;padding:4px!important;border-left-width:2px!important}.amg-card-pair .amg-contact-mark{width:15px!important;height:15px!important;font-size:10px!important}.amg-card-pair .amg-back-contact strong,.amg-card-pair .amg-back-contact small{font-size:4px!important}.amg-card-pair .amg-back-info footer{gap:3px!important;padding-top:4px!important;font-size:3px!important}}
 @media print{.amg-card-pair{width:860px!important;max-width:none!important;gap:18px!important}.amg-card-pair .amg-id-card{width:860px!important;height:543px!important;aspect-ratio:auto!important}}
+
+
+/* Screen presentation: preserve real ID proportions and keep both sides legible. */
+#profileSection .card-preview-wrapper{min-width:0;overflow:hidden}
+#profileSection .card-preview-wrapper>.amg-card-pair{width:100%;max-width:720px;margin-inline:auto}
+#profileSection .amg-card-pair .amg-id-card{border-radius:18px;box-shadow:0 18px 42px rgba(14,54,42,.16),0 3px 9px rgba(14,54,42,.07)}
+#profileSection .amg-card-pair .amg-front-top{background:linear-gradient(110deg,#075b42 0%,#08784f 54%,#124d78 100%)}
+#profileSection .amg-card-pair .amg-front-bottom{background:linear-gradient(90deg,#f5faf7,#eef5f9)}
+#profileSection .amg-card-pair .amg-back-art{background:linear-gradient(155deg,#075b42 0%,#08784f 56%,#124d78 100%)}
+#profileSection .amg-card-pair .amg-back-info{background:linear-gradient(145deg,#fff 0%,#f4f8fb 100%)}
+#profileSection .amg-card-pair .amg-front-details h3{overflow-wrap:anywhere;word-break:normal}
+#profileSection .amg-card-pair .amg-member-school strong{line-height:1.25}
+#profileSection .amg-card-pair .amg-front-qr .qr-holder img{object-fit:contain}
+#profileSection .amg-card-pair .amg-front-barcode svg{max-width:100%}
+@media(max-width:760px){
+  #profileSection .card-preview-wrapper{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  #profileSection .card-preview-wrapper>.amg-card-pair{width:560px;min-width:560px;max-width:none;margin:0}
+  #profileSection .amg-card-pair .amg-id-card{border-radius:13px}
+  #profileSection .card-preview-wrapper:after{content:"Swipe horizontally to view the full membership card";display:block;margin-top:9px;color:#648198;font-size:11px;font-weight:650;text-align:center}
+}
+@media(max-width:380px){
+  #profileSection .card-preview-wrapper>.amg-card-pair{width:520px;min-width:520px}
+}
+@media print{
+  #profileSection .card-preview-wrapper{overflow:visible}
+  #profileSection .card-preview-wrapper>.amg-card-pair{width:860px;max-width:none}
+}
