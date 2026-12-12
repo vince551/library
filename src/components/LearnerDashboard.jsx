@@ -103,7 +103,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
       <section className="learner-dashboard-panel learner-reading-panel">
         <div className="learner-panel-heading"><div><span className="learner-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recently opened</h2></div><button type="button" onClick={() => onNavigate("libShelfSection")}>Open Lib Shelf <span aria-hidden="true">→</span></button></div>
         {recentReads.length ? <div className="learner-reading-list">{recentReads.slice(0, 4).map(item => (
-          <button className="learner-reading-item" key={item.id} type="button" onClick={() => onNavigate("libShelfSection")}>
+          <button className="learner-reading-item" key={item.id} type="button" onClick={() => { window.dispatchEvent(new CustomEvent("amg:resume-reading", { detail: { id: item.id } })); onNavigate("libShelfSection"); }}>
             <span className="learner-reading-cover">{item.coverUrl ? <img src={item.coverUrl} alt="" loading="lazy"/> : <span>AMG</span>}</span>
             <span className="learner-reading-copy"><strong>{item.title}</strong><small>{item.author || "Digital reading resource"}</small><em>Last opened {formatDate(item.openedAt)}</em></span>
             <span className="learner-reading-arrow" aria-hidden="true">→</span>
