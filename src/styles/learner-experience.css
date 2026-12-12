@@ -168,3 +168,23 @@ body:has(.learner-experience){background:radial-gradient(ellipse at 8% 0%,rgba(2
 .learner-due-notice button{min-height:36px;padding:0 12px;border:1px solid rgba(145,102,31,.18);border-radius:10px;background:rgba(255,255,255,.75);color:inherit;font-size:10px;font-weight:850;white-space:nowrap}
 .learner-due-notice button:focus-visible{outline:3px solid rgba(8,127,91,.2);outline-offset:2px}
 @media(max-width:620px){.learner-due-notice{align-items:flex-start;flex-wrap:wrap;padding:13px}.learner-due-notice>div{flex:1 1 calc(100% - 28px)}.learner-due-notice button{margin-left:23px}}
+
+
+/* Overview: recent digital reading activity */
+.learner-reading-panel{display:grid;gap:14px}
+.learner-reading-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.learner-reading-item{display:flex;align-items:center;gap:11px;min-width:0;padding:11px;border:1px solid #e5eee7;border-radius:14px;background:#fbfdfb;text-align:left;transition:transform .18s,border-color .18s}
+.learner-reading-item:hover{transform:translateY(-2px);border-color:#b8d9c4}
+.learner-reading-cover{display:grid;place-items:center;overflow:hidden;width:48px;height:64px;flex:none;border-radius:7px;background:linear-gradient(145deg,#dcefe3,#c6dfd0);color:#176044;font-size:10px;font-weight:900}
+.learner-reading-cover img{width:100%;height:100%;object-fit:cover}
+.learner-reading-copy{display:grid;gap:4px;min-width:0;flex:1}
+.learner-reading-copy strong{display:-webkit-box;overflow:hidden;color:#264a38;font-size:11px;line-height:1.4;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.learner-reading-copy small{overflow:hidden;color:#839188;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.learner-reading-copy em{color:#087451;font-size:9px;font-style:normal;font-weight:750}
+.learner-reading-arrow{color:#91a79a}
+.learner-reading-empty{display:grid;justify-items:start;gap:7px;padding:12px 2px}
+.learner-reading-empty strong{color:#365643;font-size:12px}
+.learner-reading-empty p,.learner-reading-note{margin:0;color:#87958d;font-size:10px;line-height:1.6}
+.learner-reading-empty button{margin-top:3px;padding:8px 12px;border:1px solid #cfe4d5;border-radius:9px;background:#f4faf6;color:#087451;font-size:10px;font-weight:850}
+.learner-reading-note{padding-top:10px;border-top:1px solid #edf2ee}
+@media(max-width:620px){.learner-reading-list{grid-template-columns:1fr}}
