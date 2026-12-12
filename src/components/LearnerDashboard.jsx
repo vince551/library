@@ -5,6 +5,12 @@ import { formatDate, dateMillis } from "../lib/format";
 
 const activeStatuses = new Set(["active", "overdue", "issued"]);
 const pendingStatuses = new Set(["pending", "requested", "approved"]);
+const dueTimestamp = item => {
+  const value = item.due_at || item.dueAt;
+  if (!value) return NaN;
+  const timestamp = new Date(value).getTime();
+  return Number.isFinite(timestamp) ? timestamp : NaN;
+};
 
 export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks = [], posts = [] }) {
   const { user, profile } = useAuth();
@@ -17,7 +23,15 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
   const recentBooks = useMemo(() => [...books, ...ebooks]
     .sort((a, b) => dateMillis(b.createdAt || b.created_at) - dateMillis(a.createdAt || a.created_at))
     .slice(0, 4), [books, ebooks]);
-  const latestUpdates = posts.slice(0, 2);
+  const sortedLoans = useMemo(() => [...activeLoans].sort((a, b) => dueTimestamp(a) - dueTimestamp(b)), [activeLoans]);
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const overdueLoans = activeLoans.filter(item => Number.isFinite(dueTimestamp(item)) && dueTimestamp(item) < today.getTime());
+  const dueSoonLoans = activeLoans.filter(item => {
+    const due = dueTimestamp(item);
+    return Number.isFinite(due) && due >= today.getTime() && due <= today.getTime() + 3 * 86400000;
+  });
+  const latestUpdates = useMemo(() => [...posts].sort((a, b) => dateMillis(b.date || b.createdAt) - dateMillis(a.date || a.createdAt)).slice(0, 2), [posts]);
   const firstName = (profile?.fullName || user?.full_name || "Learner").trim().split(/\s+/)[0];
   const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
   const avatar = profile?.photoURL || "";
@@ -60,6 +74,12 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
         <article className="learner-stat-card"><span className="learner-stat-icon amber">▣</span><div><strong>{books.length + ebooks.length}</strong><span>Library resources</span></div><small>Print and digital</small></article>
       </div>
 
+      {(overdueLoans.length > 0 || dueSoonLoans.length > 0) && <div className={"learner-due-notice" + (overdueLoans.length ? " is-overdue" : "")}>
+        <span className="learner-due-indicator" aria-hidden="true" />
+        <div><strong>{overdueLoans.length ? `${overdueLoans.length} book${overdueLoans.length === 1 ? "" : "s"} overdue` : `${dueSoonLoans.length} book${dueSoonLoans.length === 1 ? "" : "s"} due soon`}</strong><p>{overdueLoans.length ? "Please contact the librarian or return overdue books as soon as possible." : "A few of your borrowed books are due within the next three days."}</p></div>
+        <button type="button" onClick={() => onNavigate("profileSection")}>Review loans</button>
+      </div>}
+
       <div className="learner-dashboard-columns">
         <section className="learner-dashboard-panel learner-books-panel">
           <div className="learner-panel-heading"><div><span className="learner-kicker">FRESH FROM THE SHELF</span><h2>Recently added</h2></div><button type="button" onClick={() => onNavigate("libShelfSection")}>View catalogue <span aria-hidden="true">→</span></button></div>
@@ -74,8 +94,8 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
 
         <section className="learner-dashboard-panel learner-loans-panel">
           <div className="learner-panel-heading"><div><span className="learner-kicker">KEEP ON TRACK</span><h2>My borrowing</h2></div><button type="button" onClick={() => onNavigate("profileSection")}>View all <span aria-hidden="true">→</span></button></div>
-          {activeLoans.length ? <div className="learner-loan-list">{activeLoans.slice(0,3).map(item => (
-            <article className="learner-loan-item" key={item.id}><span className="learner-loan-symbol">▤</span><div><strong>{item.book_title || item.bookTitle || "Library book"}</strong><small>Due {formatDate(item.due_at || item.dueAt)}</small></div><span className={String(item.status).toLowerCase() === "overdue" ? "loan-status overdue" : "loan-status"}>{String(item.status || "active").replace(/^./, x => x.toUpperCase())}</span></article>
+          {activeLoans.length ? <div className="learner-loan-list">{sortedLoans.slice(0,3).map(item => (
+            <article className="learner-loan-item" key={item.id}><span className="learner-loan-symbol">▤</span><div><strong>{item.book_title || item.bookTitle || "Library book"}</strong><small>{dueTimestamp(item) < today.getTime() ? "Overdue · " : "Due "}{formatDate(item.due_at || item.dueAt)}</small></div><span className={String(item.status).toLowerCase() === "overdue" ? "loan-status overdue" : "loan-status"}>{String(item.status || "active").replace(/^./, x => x.toUpperCase())}</span></article>
           ))}</div> : <div className="learner-empty-state compact"><span>◷</span><strong>No active loans</strong><p>When you borrow a book, its due date and status will appear here.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Find a book</button></div>}
         </section>
       </div>
