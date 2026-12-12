@@ -14,7 +14,7 @@ export function LearnerSidebar({ section, onNavigate }) {
   const [open, setOpen] = useState(false);
   const avatarInput = useRef(null);
   const name = profile?.fullName || user?.full_name || "AMG Learner";
-  const initials = name.trim().split(/\s+/).filter(Boolean).filter(Boolean).length ? name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() : "AM";
+  const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
   const navigate = id => { setOpen(false); onNavigate(id); };
   const changePhoto = async event => {
     const file = event.target.files?.[0];
