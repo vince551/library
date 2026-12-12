@@ -17,6 +17,8 @@ const formatSize = bytes => {
 
 function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload }) {
   const canvasRef = useRef(null);
+  const onProgressRef = useRef(onProgress);
+  useEffect(() => { onProgressRef.current = onProgress; }, [onProgress]);
   const [pdf, setPdf] = useState(null);
   const [page, setPage] = useState(initialPage);
   const [totalPages, setTotalPages] = useState(0);
@@ -66,7 +68,7 @@ function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload
         canvas.height = Math.ceil(viewport.height);
         renderTask = pdfPage.render({ canvasContext: context, viewport });
         await renderTask.promise;
-        if (!cancelled) onProgress?.(page, totalPages);
+        if (!cancelled) onProgressRef.current?.(page, totalPages);
       } catch (err) {
         if (!cancelled && err?.name !== "RenderingCancelledException") setError("The selected page could not be rendered.");
       }
@@ -76,7 +78,7 @@ function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload
       cancelled = true;
       renderTask?.cancel();
     };
-  }, [pdf, page, scale, totalPages, onProgress]);
+  }, [pdf, page, scale, totalPages]);
 
   return (
     <>
