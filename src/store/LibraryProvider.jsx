@@ -57,7 +57,7 @@ async function fetchAllPublicBooks() {
 
 export function LibraryProvider({ children }) {
   const { showToast } = useToast();
-  const { token } = useAuth();
+  const { token, user } = useAuth();
   const [books, setBooks] = useState([]);
   const [members, setMembers] = useState([]);
   const [requests, setRequests] = useState([]);
@@ -69,6 +69,34 @@ export function LibraryProvider({ children }) {
   const [capacity, setCapacity] = useState(100);
   const [myRequests, setMyRequests] = useState([]);
   const [myLoans, setMyLoans] = useState([]);
+  const [recentReads, setRecentReads] = useState([]);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("amg_recent_reads_" + (user?.uid || "guest"));
+      setRecentReads(saved ? JSON.parse(saved) : []);
+    } catch {
+      setRecentReads([]);
+    }
+  }, [user?.uid]);
+
+  const recordRecentRead = useCallback((book) => {
+    if (!user?.uid || !book?.id) return;
+    const entry = {
+      id: book.id,
+      title: book.title || "Untitled resource",
+      author: book.author || "",
+      coverUrl: book.coverUrl || "",
+      fileName: book.fileName || "",
+      fileType: book.fileType || "",
+      openedAt: new Date().toISOString()
+    };
+    setRecentReads(current => {
+      const next = [entry, ...current.filter(item => String(item.id) !== String(entry.id))].slice(0, 8);
+      try { localStorage.setItem("amg_recent_reads_" + user.uid, JSON.stringify(next)); } catch (_) {}
+      return next;
+    });
+  }, [user?.uid]);
   const [scanMemberCode, setScanMemberCode] = useState("");
   const [scanMemberId, setScanMemberId] = useState("");
 
@@ -615,14 +643,14 @@ export function LibraryProvider({ children }) {
 
   const value = useMemo(() => ({
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
-    myRequests, myLoans, publicPosts, scanMemberCode,
+    myRequests, myLoans, recentReads, recordRecentRead, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
     publishNews, deletePost
   }), [
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
-    myRequests, myLoans, publicPosts, scanMemberCode,
+    myRequests, myLoans, recentReads, recordRecentRead, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
