@@ -16,7 +16,7 @@ const formatSize = bytes => {
 
 export function LibShelf({ active, onOpenAuth }) {
   const { user, profile } = useAuth();
-  const { books, ebooks, requestBook, resolveEbookUrl, downloadEbook } = useLibrary();
+  const { books, ebooks, requestBook, resolveEbookUrl, downloadEbook, recordRecentRead } = useLibrary();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [format, setFormat] = useState("All");
@@ -93,11 +93,13 @@ export function LibShelf({ active, onOpenAuth }) {
   const openEbook = async book => {
     if (!user) { onOpenAuth?.("login"); return; }
     if (isEpub(book)) {
-      await downloadEbook(book);
+      const downloaded = await downloadEbook(book);
+      if (downloaded) recordRecentRead(book);
       return;
     }
     const url = await resolveEbookUrl(book);
     if (url) {
+      recordRecentRead(book);
       setSelected(null);
       setReader({ book, url });
     }
