@@ -12,6 +12,7 @@ import "./styles/notifications.css";
 import "./styles/admin-workspace-polish.css";
 import "./styles/learner-experience.css";
 import "./styles/learner-sidebar.css";
+import "./styles/learner-librarian-theme.css";
 import "./styles/ebook-reader.css";
 import "./styles/whole-site-responsive.css";
 import App from "./App.jsx";
