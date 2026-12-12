@@ -96,7 +96,7 @@ function Shell() {
     if (id === "librarianSection" && !librarian) {
       setAuthMode("login");
       setAuthOpen(true);
-      showToast("Sign in with a librarian demo account to open the staff workspace.", "error");
+      showToast("Sign in with your librarian account to open the staff workspace.", "error");
       return;
     }
     setSection(id);
