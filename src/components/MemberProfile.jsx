@@ -13,6 +13,12 @@ export function MemberProfile({ active }) {
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", address: "" });
 
   useEffect(() => {
+    const openEditor = () => setEditing(true);
+    window.addEventListener("amg:edit-profile", openEditor);
+    return () => window.removeEventListener("amg:edit-profile", openEditor);
+  }, []);
+
+  useEffect(() => {
     setForm({ fullName: profile?.fullName || "", email: profile?.email || "", phone: profile?.phone || "", address: profile?.address || "" });
   }, [profile?.fullName, profile?.email, profile?.phone, profile?.address]);
 
@@ -140,7 +146,7 @@ export function MemberProfile({ active }) {
             <p className="muted">Use this ID, your full name or your email with your password to sign in. This is separate from your library membership number.</p>
           </div>
           <div className="profile-edit-panel">
-            <h3>Personal information</h3>
+            <div className="profile-edit-heading"><div><h3>Personal information</h3><p>Manage the details associated with your learner account.</p></div>{!editing ? <button type="button" className="btn btn-outline" onClick={() => setEditing(true)}>Edit profile</button> : null}</div>
             <p>Keep your contact details up to date. Your membership number and learner login ID remain protected.</p>
             {editing ? <form onSubmit={saveProfile}>
               <div className="profile-edit-grid">
