@@ -154,3 +154,17 @@ body:has(.learner-experience){background:radial-gradient(ellipse at 8% 0%,rgba(2
 .learner-dashboard-footer strong{color:#4c6b59;font-size:10px}
 @media(max-width:850px){.learner-welcome{align-items:flex-start;flex-direction:column}.learner-welcome-profile{min-width:min(100%,300px)}.learner-dashboard-columns{grid-template-columns:1fr}}
 @media(max-width:620px){.amg-learner-dashboard{gap:17px}.learner-welcome{min-height:0;padding:24px 20px;border-radius:21px}.learner-welcome h1{font-size:34px}.learner-welcome-copy>p{font-size:12px}.learner-welcome-actions{gap:13px}.learner-welcome-profile{width:100%;min-width:0}.learner-stat-grid{grid-template-columns:1fr;gap:9px}.learner-stat-card{grid-template-columns:auto 1fr auto;padding:13px}.learner-stat-card>small{grid-column:3;grid-row:1}.learner-stat-icon{width:38px;height:38px}.learner-stat-card strong{font-size:23px}.learner-section-heading h2,.learner-panel-heading h2{font-size:19px}.learner-dashboard-panel,.learner-updates-panel{padding:16px;border-radius:17px}.learner-recent-books{grid-template-columns:1fr}.learner-quick-links{grid-template-columns:1fr;gap:8px}.learner-quick-links>button{padding:12px}.learner-status-notice{align-items:flex-start;flex-wrap:wrap;padding:13px}.learner-status-notice>div{flex:1 1 calc(100% - 50px)}.learner-status-notice button{margin-left:42px}.learner-dashboard-footer{flex-wrap:wrap}.learner-dashboard-footer>span:last-child{width:100%}}
+
+
+/* Overview: actionable due-date guidance */
+.learner-due-notice{display:flex;align-items:center;gap:13px;padding:15px 18px;border:1px solid #ead6a6;border-radius:16px;background:linear-gradient(110deg,#fff9e9,#fffdf7);color:#73571d;box-shadow:0 7px 20px rgba(113,82,23,.045)}
+.learner-due-notice.is-overdue{border-color:#f0c8c1;background:linear-gradient(110deg,#fff1ee,#fffaf9);color:#923b31}
+.learner-due-indicator{width:10px;height:10px;flex:none;border-radius:50%;background:#d39a2f;box-shadow:0 0 0 5px rgba(211,154,47,.12)}
+.learner-due-notice.is-overdue .learner-due-indicator{background:#c64c3d;box-shadow:0 0 0 5px rgba(198,76,61,.11)}
+.learner-due-notice>div{min-width:0;flex:1}
+.learner-due-notice strong{font-size:12px;font-weight:900}
+.learner-due-notice p{margin:4px 0 0;color:#8b7546;font-size:10px;line-height:1.55}
+.learner-due-notice.is-overdue p{color:#a36b64}
+.learner-due-notice button{min-height:36px;padding:0 12px;border:1px solid rgba(145,102,31,.18);border-radius:10px;background:rgba(255,255,255,.75);color:inherit;font-size:10px;font-weight:850;white-space:nowrap}
+.learner-due-notice button:focus-visible{outline:3px solid rgba(8,127,91,.2);outline-offset:2px}
+@media(max-width:620px){.learner-due-notice{align-items:flex-start;flex-wrap:wrap;padding:13px}.learner-due-notice>div{flex:1 1 calc(100% - 28px)}.learner-due-notice button{margin-left:23px}}
