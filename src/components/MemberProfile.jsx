@@ -63,7 +63,8 @@ export function MemberProfile({ active }) {
           clonedDocument.documentElement.setAttribute("data-theme", "light");
           const exportStyles = clonedDocument.createElement("style");
           exportStyles.textContent = `
-            .amg-card-pair { display:grid!important; grid-template-columns:860px!important; gap:18px!important; width:860px!important; min-width:860px!important; max-width:860px!important; margin:0!important; padding:0!important; background:#fff!important; }
+            #profileSection .card-preview-wrapper>.amg-card-pair,.amg-card-pair { display:grid!important; grid-template-columns:860px!important; gap:18px!important; width:860px!important; min-width:860px!important; max-width:860px!important; margin:0!important; padding:0!important; background:#fff!important; }
+            #profileSection .card-preview-wrapper { width:860px!important; min-width:860px!important; max-width:860px!important; overflow:visible!important; }
             .amg-card-pair .amg-id-card { display:grid!important; width:860px!important; min-width:860px!important; max-width:860px!important; height:543px!important; min-height:543px!important; max-height:543px!important; aspect-ratio:auto!important; overflow:hidden!important; box-sizing:border-box!important; transform:none!important; break-inside:avoid!important; }
             .amg-card-pair .amg-id-front { grid-template-columns:minmax(0,1fr)!important; grid-template-rows:22% 1fr 23%!important; }
             .amg-card-pair .amg-front-top { display:grid!important; grid-template-columns:1fr 1.3fr auto!important; }
