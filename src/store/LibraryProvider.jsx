@@ -114,6 +114,10 @@ export function LibraryProvider({ children }) {
 
   const recordRecentRead = useCallback((book) => {
     if (!user?.uid || !book?.id) return;
+    let savedProgress = {};
+    try {
+      savedProgress = JSON.parse(localStorage.getItem("amg_reading_progress_" + user.uid) || "{}");
+    } catch (_) {}
     const entry = {
       id: book.id,
       title: book.title || "Untitled resource",
@@ -121,6 +125,7 @@ export function LibraryProvider({ children }) {
       coverUrl: book.coverUrl || "",
       fileName: book.fileName || "",
       fileType: book.fileType || "",
+      ...(savedProgress[String(book.id)] || {}),
       openedAt: new Date().toISOString()
     };
     setRecentReads(current => {
