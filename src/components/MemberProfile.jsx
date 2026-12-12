@@ -50,7 +50,7 @@ export function MemberProfile({ active }) {
 
       const canvas = await html2canvas(cardRef.current, {
         backgroundColor: "#ffffff",
-        scale: 2,
+        scale: 3,
         useCORS: true,
         allowTaint: false,
         logging: false,
@@ -71,7 +71,7 @@ export function MemberProfile({ active }) {
             .amg-card-pair .amg-front-bottom { display:grid!important; grid-template-columns:1.1fr 1fr auto!important; }
             .amg-card-pair .amg-id-back { display:grid!important; grid-template-columns:32% minmax(0,1fr)!important; }
             .amg-card-pair .amg-back-info { display:flex!important; flex-direction:column!important; justify-content:space-between!important; }
-            .amg-card-pair .amg-card-pair * { animation:none!important; transition:none!important; }
+            .amg-card-pair *, .amg-card-pair *::before, .amg-card-pair *::after { animation:none!important; transition:none!important; }
           `;
           clonedDocument.head.appendChild(exportStyles);
         }
