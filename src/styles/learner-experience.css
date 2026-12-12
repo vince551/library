@@ -89,7 +89,7 @@ body:has(.learner-experience){background:radial-gradient(ellipse at 8% 0%,rgba(2
 .learner-welcome-profile strong{overflow:hidden;color:#fff;font-size:12px;text-overflow:ellipsis;white-space:nowrap}
 .learner-welcome-profile>div:nth-child(2)>span{color:#d1eddd;font-size:10px}
 .learner-member-mark{margin-left:auto;padding:7px 8px;border:1px solid rgba(255,255,255,.3);border-radius:8px;color:#e5f6ec;font-size:8px;font-weight:900;letter-spacing:.1em;text-align:center}
-.learner-welcome-decoration{position:absolute;z-index:-1;right:28%;top:-105px;color:rgba(255,255,255,.055);font-size:410px;line-height:1}
+.learner-welcome-decoration{position:absolute;z-index:-1;right:9%;top:14%;width:250px;height:250px;border:1px solid rgba(255,255,255,.07);border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 68%);pointer-events:none}
 .learner-status-notice{display:flex;align-items:center;gap:13px;padding:16px 19px;border:1px solid #f0dca8;border-radius:16px;background:#fffaf0;color:#6d5217}
 .learner-status-icon{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#f8e9bd;font-weight:900}
 .learner-status-notice>div{flex:1}

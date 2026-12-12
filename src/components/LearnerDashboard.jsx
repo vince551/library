@@ -39,7 +39,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
           <div><strong>{profile?.fullName || user?.full_name || "AMG Learner"}</strong><span>{approved ? "Approved member" : "Membership pending"}</span></div>
           <span className="learner-member-mark">AMG<br/>MEMBER</span>
         </div>
-        <div className="learner-welcome-decoration" aria-hidden="true">✳</div>
+        <div className="learner-welcome-decoration" aria-hidden="true" />
       </div>
 
       {!approved && (

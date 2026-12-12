@@ -14,7 +14,7 @@ export function LearnerSidebar({ section, onNavigate }) {
   const [open, setOpen] = useState(false);
   const avatarInput = useRef(null);
   const name = profile?.fullName || user?.full_name || "AMG Learner";
-  const initials = name.trim().split(/\\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+  const initials = name.trim().split(/\s+/).filter(Boolean).filter(Boolean).length ? name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() : "AM";
   const navigate = id => { setOpen(false); onNavigate(id); };
   const changePhoto = async event => {
     const file = event.target.files?.[0];
@@ -28,7 +28,7 @@ export function LearnerSidebar({ section, onNavigate }) {
   return <>
     <aside className={"amg-learner-sidebar" + (open ? " is-open" : "")} aria-label="Learner navigation">
       <button type="button" className="amg-sidebar-brand" onClick={() => navigate("heroSection")}>
-        <span className="amg-sidebar-logo">AMG</span>
+        <img className="amg-sidebar-logo" src="/images/logo.jpg" alt="AMG Library" />
         <span><strong>AMG LIBRARY</strong><small>KIBRA · LEARNER SPACE</small></span>
       </button>
       <div className="amg-sidebar-label">YOUR WORKSPACE</div>
@@ -38,7 +38,7 @@ export function LearnerSidebar({ section, onNavigate }) {
         </button>)}
       </nav>
       <div className="amg-sidebar-bottom">
-        <div className="amg-sidebar-member"><span className="amg-sidebar-avatar">{avatar}</span><span><strong>{name}</strong><small>{profile?.isApproved ? "Approved member" : "Membership pending"}</small></span></div>
+        <div className="amg-sidebar-member"><button type="button" className="amg-sidebar-avatar" aria-label="Change profile photo" onClick={() => avatarInput.current?.click()}>{avatar}</button><span><strong>{name}</strong><small>{profile?.isApproved ? "Approved member" : "Membership pending"}</small></span></div>
         <button type="button" className="amg-sidebar-logout" onClick={() => void logout()}><span aria-hidden="true">↪</span> Sign out</button>
       </div>
     </aside>
@@ -46,7 +46,7 @@ export function LearnerSidebar({ section, onNavigate }) {
 
     <header className="amg-learner-mobilebar">
       <button type="button" className="amg-mobile-menu" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} onClick={() => setOpen(value => !value)}>{open ? "×" : "☰"}</button>
-      <button type="button" className="amg-mobile-brand" onClick={() => navigate("heroSection")}>AMG LIBRARY<span>LEARNER SPACE</span></button>
+      <button type="button" className="amg-mobile-brand" onClick={() => navigate("heroSection")}><img src="/images/logo.jpg" alt="AMG Library" /><span>LEARNER SPACE</span></button>
       <div className="amg-mobile-account">
         <NotificationBell onNavigate={navigate}/>
         <button type="button" className="amg-top-avatar" aria-label="Change profile photo" onClick={() => avatarInput.current?.click()}>{avatar}</button>

@@ -1,7 +1,7 @@
 /* AMG signed-in learner workspace */
 .amg-learner-sidebar{position:fixed;z-index:150;inset:0 auto 0 0;width:258px;display:flex;flex-direction:column;padding:25px 17px 18px;background:linear-gradient(180deg,#092b20,#0d3b2c 58%,#102f26);color:#f0fdf4;box-shadow:12px 0 35px rgba(12,49,34,.08)}
 .amg-sidebar-brand{display:flex;align-items:center;gap:12px;padding:5px 8px 26px;border:0;background:transparent;color:inherit;text-align:left}
-.amg-sidebar-logo{display:grid;place-items:center;width:43px;height:43px;border:1px solid rgba(255,255,255,.28);border-radius:14px;background:linear-gradient(135deg,#1aa477,#176da0);font-size:14px;font-weight:950;letter-spacing:-.05em}
+.amg-sidebar-logo{display:block;width:43px;height:43px;flex:none;object-fit:cover;border:1px solid rgba(255,255,255,.3);border-radius:13px;background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .amg-sidebar-brand>span:last-child,.amg-sidebar-member>span:last-child{display:grid;gap:4px;min-width:0}
 .amg-sidebar-brand strong{font-size:13px;letter-spacing:.08em}.amg-sidebar-brand small{color:#9dc7b1;font-size:8px;letter-spacing:.14em}
 .amg-sidebar-label{padding:15px 11px 9px;color:#8eb7a1;font-size:9px;font-weight:850;letter-spacing:.16em}
@@ -14,7 +14,7 @@
 .amg-sidebar-nav button i{width:5px;height:5px;margin-left:auto;border-radius:50%;background:#62d6a0}
 .amg-sidebar-bottom{display:grid;gap:13px;margin-top:auto;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
 .amg-sidebar-member{display:flex;align-items:center;gap:10px;padding:5px}
-.amg-sidebar-avatar{display:grid;place-items:center;overflow:hidden;width:38px;height:38px;flex:none;border:1px solid #75c8a0;border-radius:50%;background:#d7f1e2;color:#07543b;font-size:13px;font-weight:900}
+.amg-sidebar-avatar{position:relative;display:grid;place-items:center;overflow:hidden;width:39px;height:39px;flex:none;padding:0;border:1px solid #dce4ef;border-radius:50%;background:linear-gradient(145deg,#edf3ff,#e5edfb);color:#315b91;font:inherit;font-size:11px;font-weight:850;letter-spacing:.02em;cursor:pointer;box-shadow:0 2px 8px rgba(32,65,108,.08);transition:transform .18s ease,box-shadow .18s ease}.amg-sidebar-avatar:hover,.amg-top-avatar:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(32,65,108,.16)}
 .amg-sidebar-avatar img,.amg-top-avatar img{width:100%;height:100%;object-fit:cover}
 .amg-sidebar-member strong{overflow:hidden;color:#fff;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
 .amg-sidebar-member small{color:#9dc7b1;font-size:9px}
@@ -24,7 +24,7 @@
 .amg-learner-topbar>div:first-child{display:grid;gap:4px}.amg-learner-topbar>div:first-child span{color:#789184;font-size:8px;font-weight:900;letter-spacing:.15em}.amg-learner-topbar>div:first-child strong{color:#173d2e;font-size:16px}
 .amg-top-account{display:flex;align-items:center;gap:13px}.amg-top-profile{display:flex;align-items:center;gap:9px;padding:4px 9px 4px 4px;border:1px solid #dfebe3;border-radius:999px;background:#fff;color:#234b38;text-align:left;cursor:pointer}
 .amg-top-profile>span:nth-child(2){display:grid;gap:3px}.amg-top-profile strong{max-width:150px;overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.amg-top-profile small{color:#81958a;font-size:9px}.amg-top-profile>b{color:#789184;font-size:14px}
-.amg-top-avatar{display:grid;place-items:center;overflow:hidden;width:37px;height:37px;flex:none;border:2px solid #c7e7d3;border-radius:50%;background:#e1f3e7;color:#07543b;font-size:12px;font-weight:900;cursor:pointer}
+.amg-top-avatar{position:relative;display:grid;place-items:center;overflow:hidden;width:39px;height:39px;flex:none;padding:0;border:1px solid #dce4ef;border-radius:50%;background:linear-gradient(145deg,#edf3ff,#e5edfb);color:#315b91;font:inherit;font-size:11px;font-weight:850;letter-spacing:.02em;cursor:pointer;box-shadow:0 2px 8px rgba(32,65,108,.08);transition:transform .18s ease,box-shadow .18s ease}
 .amg-top-avatar img{width:100%;height:100%;object-fit:cover}
 .amg-learner-main{width:calc(100% - 258px);margin-left:258px}
 .amg-learner-main.learner-experience{width:min(1440px,100%);margin:0 0 0 258px;padding:28px clamp(18px,3vw,42px) 24px}
@@ -58,7 +58,7 @@
  .amg-learner-topbar{display:none}
  .amg-learner-mobilebar{position:sticky;z-index:180;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px;padding:8px 13px;border-bottom:1px solid #dfebe3;background:rgba(249,252,250,.94);backdrop-filter:blur(18px)}
  .amg-mobile-menu{display:grid;place-items:center;width:39px;height:39px;border:1px solid #dce9e1;border-radius:11px;background:#fff;color:#14543a;font-size:20px;cursor:pointer}
- .amg-mobile-brand{display:grid;gap:1px;border:0;background:transparent;color:#0d5b3f;font-size:14px;font-weight:950;text-align:left}
+ .amg-mobile-brand{display:flex;align-items:center;gap:9px;border:0;background:transparent;color:#0d5b3f;font-size:14px;font-weight:950;text-align:left}.amg-mobile-brand img{width:34px;height:34px;object-fit:cover;border-radius:10px}
  .amg-mobile-brand span{color:#83978b;font-size:7px;letter-spacing:.12em}
  .amg-mobile-account{display:flex;align-items:center;gap:9px}
  .amg-mobile-account .amg-notification-trigger{width:38px;height:38px}
@@ -80,3 +80,21 @@
  .amg-mobile-account .amg-notification-trigger>span:first-child{font-size:18px}
  .amg-mobile-account .amg-notification-trigger>span:nth-child(2){display:none}
 }
+
+/* Nexora-matched learner identity and refined dashboard cards */
+.amg-sidebar-avatar img,.amg-top-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.amg-sidebar-avatar:focus-visible,.amg-top-avatar:focus-visible{outline:3px solid rgba(94,151,220,.4);outline-offset:3px}
+.amg-notification-bell{display:grid;place-items:center;width:19px;height:19px}
+.amg-notification-bell svg{display:block;width:19px;height:19px}
+.learner-welcome{border:1px solid rgba(255,255,255,.24);background:radial-gradient(circle at 88% 12%,rgba(126,218,181,.22),transparent 27%),linear-gradient(118deg,#082d22 0%,#0a6548 58%,#185b83 100%);box-shadow:0 24px 58px rgba(8,54,36,.2)}
+.learner-welcome:after{content:"";position:absolute;inset:auto -7% -62% 48%;height:95%;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.07),transparent 68%);pointer-events:none}
+.learner-stat-card,.learner-dashboard-panel,.learner-updates-panel{border-color:rgba(209,226,215,.95);background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(247,251,248,.9));box-shadow:0 10px 30px rgba(20,67,45,.055),inset 0 1px rgba(255,255,255,.95);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.learner-stat-card:hover,.learner-dashboard-panel:hover,.learner-updates-panel:hover{border-color:#b8d8c4;box-shadow:0 17px 38px rgba(20,67,45,.095)}
+.learner-stat-card{min-height:112px;border-radius:20px}
+.learner-stat-icon,.quick-link-icon{width:46px;height:46px;border:1px solid rgba(8,116,81,.08);border-radius:14px}
+.learner-book-item{min-height:96px;border-color:#e3ede6;background:linear-gradient(145deg,#fff,#f7fbf8)}
+.learner-book-item:focus-visible,.learner-quick-links>button:focus-visible{outline:3px solid rgba(8,127,91,.2);outline-offset:2px}
+.learner-quick-links>button{min-height:76px;border-color:#dce9e1;background:linear-gradient(145deg,#fff,#f7fbf8);box-shadow:0 7px 22px rgba(20,67,45,.04);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.learner-quick-links>button:hover{transform:translateY(-3px);border-color:#b8d8c4;box-shadow:0 14px 28px rgba(20,67,45,.09)}
+@media(max-width:760px){.learner-stat-card:hover,.learner-dashboard-panel:hover,.learner-updates-panel:hover,.learner-quick-links>button:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.amg-sidebar-avatar,.amg-top-avatar,.learner-stat-card,.learner-dashboard-panel,.learner-updates-panel,.learner-quick-links>button{transition:none}}
