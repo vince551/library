@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { BOOK_CATEGORIES } from "../lib/format";
@@ -14,9 +14,100 @@ const formatSize = bytes => {
   return (bytes / (1024 * 1024)).toFixed(1) + " MB";
 };
 
+
+function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload }) {
+  const canvasRef = useRef(null);
+  const [pdf, setPdf] = useState(null);
+  const [page, setPage] = useState(initialPage);
+  const [totalPages, setTotalPages] = useState(0);
+  const [scale, setScale] = useState(1.15);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+    let loadedDocument;
+    const loadPdf = async () => {
+      try {
+        const pdfjs = await import(/* @vite-ignore */ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");
+        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+        loadedDocument = await pdfjs.getDocument({ url }).promise;
+        if (cancelled) { await loadedDocument.destroy(); return; }
+        setPdf(loadedDocument);
+        setTotalPages(loadedDocument.numPages);
+        setPage(Math.min(Math.max(1, Number(initialPage) || 1), loadedDocument.numPages));
+        setLoading(false);
+      } catch (_) {
+        if (!cancelled) {
+          setError("This PDF could not be opened in the reading view. Check your connection and try again.");
+          setLoading(false);
+        }
+      }
+    };
+    void loadPdf();
+    return () => {
+      cancelled = true;
+      if (loadedDocument) void loadedDocument.destroy();
+    };
+  }, [url]);
+
+  useEffect(() => {
+    if (!pdf || !canvasRef.current) return undefined;
+    let cancelled = false;
+    let renderTask;
+    const renderPage = async () => {
+      try {
+        const pdfPage = await pdf.getPage(page);
+        if (cancelled) return;
+        const viewport = pdfPage.getViewport({ scale });
+        const canvas = canvasRef.current;
+        const context = canvas.getContext("2d");
+        canvas.width = Math.ceil(viewport.width);
+        canvas.height = Math.ceil(viewport.height);
+        renderTask = pdfPage.render({ canvasContext: context, viewport });
+        await renderTask.promise;
+        if (!cancelled) onProgress?.(page, totalPages);
+      } catch (err) {
+        if (!cancelled && err?.name !== "RenderingCancelledException") setError("The selected page could not be rendered.");
+      }
+    };
+    void renderPage();
+    return () => {
+      cancelled = true;
+      renderTask?.cancel();
+    };
+  }, [pdf, page, scale, totalPages, onProgress]);
+
+  return (
+    <>
+      <div className="amg-pdf-toolbar">
+        <div className="amg-pdf-page-controls">
+          <button type="button" disabled={!pdf || page <= 1} onClick={() => setPage(value => Math.max(1, value - 1))}>Previous</button>
+          <label>Page <input aria-label="Current PDF page" type="number" min="1" max={totalPages || 1} value={page} disabled={!pdf} onChange={event => setPage(Math.min(totalPages || 1, Math.max(1, Number(event.target.value) || 1)))} /> of {totalPages || "—"}</label>
+          <button type="button" disabled={!pdf || page >= totalPages} onClick={() => setPage(value => Math.min(totalPages, value + 1))}>Next</button>
+        </div>
+        <div className="amg-pdf-zoom-controls">
+          <button type="button" disabled={!pdf || scale <= .75} onClick={() => setScale(value => Math.max(.75, +(value - .15).toFixed(2)))}>−</button>
+          <span>{Math.round(scale * 100)}%</span>
+          <button type="button" disabled={!pdf || scale >= 2} onClick={() => setScale(value => Math.min(2, +(value + .15).toFixed(2)))}>+</button>
+        </div>
+      </div>
+      <div className="amg-reader-frame-wrap amg-pdf-canvas-wrap">
+        {loading ? <div className="amg-pdf-state">Preparing your reading experience…</div> : null}
+        {error ? <div className="amg-pdf-state amg-pdf-error" role="alert">{error}</div> : null}
+        <canvas ref={canvasRef} className="amg-pdf-canvas" aria-label={"Page " + page + " of " + title} />
+      </div>
+      <footer className="amg-reader-footer">
+        <span>{pdf ? "Reading progress saved automatically · " + Math.round((page / totalPages) * 100) + "% complete" : "Your last page will be saved as you read."}</span>
+        <button type="button" onClick={onDownload}>Download PDF</button>
+      </footer>
+    </>
+  );
+}
+
 export function LibShelf({ active, onOpenAuth }) {
   const { user, profile } = useAuth();
-  const { books, ebooks, requestBook, resolveEbookUrl, downloadEbook, recordRecentRead } = useLibrary();
+  const { books, ebooks, requestBook, resolveEbookUrl, downloadEbook, recordRecentRead, getReadingProgress, saveReadingProgress } = useLibrary();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [format, setFormat] = useState("All");
@@ -100,8 +191,9 @@ export function LibShelf({ active, onOpenAuth }) {
     const url = await resolveEbookUrl(book);
     if (url) {
       recordRecentRead(book);
+      const progress = getReadingProgress(book.id);
       setSelected(null);
-      setReader({ book, url });
+      setReader({ book, url, initialPage: progress?.pageNumber || 1 });
     }
   };
 
@@ -252,13 +344,14 @@ export function LibShelf({ active, onOpenAuth }) {
                 <button type="button" className="amg-reader-close" aria-label="Close reader" onClick={closeReader}>×</button>
               </div>
             </header>
-            <div className="amg-reader-frame-wrap">
-              <iframe className="amg-reader-frame" src={reader.url + "#toolbar=1&navpanes=0&view=FitH"} title={"Reading " + reader.book.title} />
-            </div>
-            <footer className="amg-reader-footer">
-              <span>Use the document controls to navigate pages and search within this PDF.</span>
-              <button type="button" onClick={() => void downloadEbook(reader.book)}>Download PDF</button>
-            </footer>
+            <PdfDocumentReader
+              key={String(reader.book.id)}
+              url={reader.url}
+              title={reader.book.title}
+              initialPage={reader.initialPage}
+              onProgress={(pageNumber, totalPages) => saveReadingProgress(reader.book, pageNumber, totalPages)}
+              onDownload={() => void downloadEbook(reader.book)}
+            />
           </section>
         </div>
       ) : null}
