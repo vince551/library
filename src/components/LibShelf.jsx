@@ -105,6 +105,15 @@ export function LibShelf({ active, onOpenAuth }) {
     }
   };
 
+  useEffect(() => {
+    const resumeReading = event => {
+      const book = items.find(item => String(item.id) === String(event.detail?.id));
+      if (book) void openEbook(book);
+    };
+    window.addEventListener("amg:resume-reading", resumeReading);
+    return () => window.removeEventListener("amg:resume-reading", resumeReading);
+  }, [items, user, profile]);
+
   const requestPhysical = book => {
     if (!user) { onOpenAuth?.("login"); return; }
     if (!(profile?.isApproved ?? profile?.is_approved)) {
