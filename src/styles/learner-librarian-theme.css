@@ -1,0 +1,121 @@
+/* Learner workspace palette aligned with the librarian workspace. */
+.amg-learner-main {
+  color: #183d30;
+}
+.amg-learner-main .learner-welcome {
+  border-color: rgba(255,255,255,.12);
+  background:
+    radial-gradient(circle at 82% 20%,rgba(155,225,190,.2),transparent 28%),
+    radial-gradient(circle at 95% 100%,rgba(56,160,120,.28),transparent 35%),
+    linear-gradient(125deg,#092f28 0%,#0d5541 56%,#147354 100%);
+  box-shadow: 0 22px 55px rgba(10,64,47,.16);
+}
+.amg-learner-main .learner-welcome:after {
+  border-color: rgba(255,255,255,.14);
+  box-shadow: 0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);
+}
+.amg-learner-main .learner-welcome-decoration {
+  border-color: rgba(255,255,255,.1);
+}
+.amg-learner-main .learner-kicker { color: #176447; }
+.amg-learner-main .learner-welcome .learner-kicker { color: #b8e8d0; }
+.amg-learner-main .learner-stat-card,
+.amg-learner-main .learner-dashboard-panel,
+.amg-learner-main .learner-updates-panel {
+  border-color: #e5eee8;
+  background: linear-gradient(145deg,#fff,#fbfdfb);
+  box-shadow: 0 8px 24px rgba(22,62,43,.035);
+}
+.amg-learner-main .learner-stat-card:hover,
+.amg-learner-main .learner-dashboard-panel:hover,
+.amg-learner-main .learner-updates-panel:hover {
+  border-color: #b8d8c5;
+  box-shadow: 0 15px 30px rgba(22,75,51,.09);
+}
+.amg-learner-main .learner-stat-icon,
+.amg-learner-main .learner-stat-icon.green,
+.amg-learner-main .learner-stat-icon.blue,
+.amg-learner-main .learner-stat-icon.amber {
+  border: 1px solid rgba(23,100,71,.08);
+  background: #eaf5ee;
+  color: #176447;
+}
+.amg-learner-main .learner-stat-card strong { color: #123f31; }
+.amg-learner-main .learner-stat-card>div span { color: #526d60; }
+.amg-learner-main .learner-stat-card>small { color: #718078; }
+.amg-learner-main .learner-section-heading h2,
+.amg-learner-main .learner-panel-heading h2 { color: #173d30; }
+.amg-learner-main .learner-section-heading>button,
+.amg-learner-main .learner-panel-heading>button,
+.amg-learner-main .learner-status-notice button { color: #176447; }
+.amg-learner-main .learner-book-item,
+.amg-learner-main .learner-reading-item {
+  border-color: #e4ece6;
+  background: linear-gradient(145deg,#fff,#fbfdfb);
+}
+.amg-learner-main .learner-book-item:hover,
+.amg-learner-main .learner-reading-item:hover { border-color: #b8d8c5; }
+.amg-learner-main .learner-book-cover,
+.amg-learner-main .learner-reading-cover,
+.amg-learner-main .learner-loan-symbol,
+.amg-learner-main .learner-empty-state>span {
+  background: #eaf5ee;
+  color: #176447;
+}
+.amg-learner-main .learner-book-copy strong,
+.amg-learner-main .learner-reading-copy strong,
+.amg-learner-main .learner-loan-item strong { color: #183d30; }
+.amg-learner-main .learner-book-copy em,
+.amg-learner-main .learner-reading-copy em { color: #176447; }
+.amg-learner-main .learner-loan-item { border-color: #e8eee9; }
+.amg-learner-main .learner-reading-progress { background: #e6eee8; }
+.amg-learner-main .learner-reading-progress i {
+  background: linear-gradient(90deg,#176447,#55a77d);
+}
+.amg-learner-main .learner-quick-links>button {
+  border-color: #e4ece6;
+  background: linear-gradient(145deg,#fff,#fbfdfb);
+  box-shadow: 0 7px 22px rgba(22,62,43,.035);
+}
+.amg-learner-main .learner-quick-links>button:hover {
+  border-color: #b8d8c5;
+  box-shadow: 0 15px 30px rgba(22,75,51,.09);
+}
+.amg-learner-main .quick-link-icon,
+.amg-learner-main .quick-link-icon.green,
+.amg-learner-main .quick-link-icon.blue,
+.amg-learner-main .quick-link-icon.amber {
+  background: #eaf5ee;
+  color: #176447;
+}
+.amg-learner-main .learner-empty-state button,
+.amg-learner-main .learner-reading-empty button {
+  border-color: #dce9e0;
+  background: #f5faf6;
+  color: #176447;
+}
+.amg-learner-main .learner-status-notice {
+  border-color: #e5eee8;
+  background: linear-gradient(145deg,#fff,#f7fbf8);
+  color: #245b43;
+}
+.amg-learner-main .learner-status-icon {
+  background: #eaf5ee;
+  color: #176447;
+}
+.amg-learner-main .learner-status-notice p { color: #718078; }
+.amg-learner-main .learner-due-notice {
+  box-shadow: 0 7px 20px rgba(22,62,43,.035);
+}
+.amg-learner-main .learner-dashboard-footer {
+  border-color: #e5eee8;
+  color: #718078;
+}
+@media (prefers-reduced-motion: reduce) {
+  .amg-learner-main .learner-stat-card,
+  .amg-learner-main .learner-dashboard-panel,
+  .amg-learner-main .learner-updates-panel,
+  .amg-learner-main .learner-book-item,
+  .amg-learner-main .learner-reading-item,
+  .amg-learner-main .learner-quick-links>button { transition: none; }
+}
