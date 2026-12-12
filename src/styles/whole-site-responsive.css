@@ -152,3 +152,82 @@ table { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Exact component layouts verified against the current React markup. */
+#heroSection .home-purpose-grid,
+#heroSection .home-feature-grid,
+#heroSection .journey-grid,
+#heroSection .values-grid,
+#heroSection .level-chips,
+#profileSection .profile-layout,
+#profileSection .stats-grid,
+#newsSection .news-header-stats,
+#newsSection .news-list-heading,
+#librarianSection .workspace-metrics,
+#librarianSection .insight-summary-grid,
+#librarianSection .insight-chart-grid,
+#librarianSection .insight-donut-layout { min-width: 0; }
+#newsSection .news-header-stats { display: flex; flex-wrap: wrap; }
+#newsSection .news-stat { min-width: 0; }
+#librarianSection .insight-panel,
+#librarianSection .insight-wide-panel,
+#librarianSection .insight-chart-grid > *,
+#librarianSection .insight-summary-grid > * { min-width: 0; }
+#librarianSection .insight-trend-chart { width: 100%; max-width: 100%; overflow: hidden; }
+#librarianSection .insight-trend-chart svg { display: block; width: 100%; max-width: 100%; }
+#librarianSection .amg-profile-dialog { width: min(560px, calc(100vw - 24px)); min-width: 0; }
+#librarianSection .amg-profile-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#librarianSection .amg-profile-fields label,
+#librarianSection .amg-profile-fields input { min-width: 0; }
+#librarianSection .amg-admin-topbar-actions { min-width: 0; }
+#librarianSection .amg-admin-breadcrumb { min-width: 0; overflow: hidden; }
+#librarianSection .amg-admin-breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#libShelfSection .catalogue-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#libShelfSection .catalogue-detail-modal { width: min(760px, calc(100vw - 32px)); min-width: 0; }
+#libShelfSection .catalogue-detail-modal > * { min-width: 0; }
+.learner-stat-grid { min-width: 0; }
+.learner-dashboard-columns { min-width: 0; }
+.learner-dashboard-columns > * { min-width: 0; }
+
+@media (max-width: 900px) {
+  #libShelfSection .catalogue-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #librarianSection .insight-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #librarianSection .insight-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #heroSection .home-purpose-grid,
+  #heroSection .home-feature-grid,
+  #heroSection .journey-grid,
+  #heroSection .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  #newsSection .news-page-header { padding: 22px 18px; }
+  #newsSection .news-header-stats { gap: 9px; }
+  #newsSection .news-stat { flex: 1 1 105px; }
+  #newsSection .news-list-heading { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
+  #librarianSection .insight-chart-grid { grid-template-columns: minmax(0, 1fr); }
+  #librarianSection .insight-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #librarianSection .insight-donut-layout { grid-template-columns: minmax(0, 1fr); }
+  #librarianSection .amg-profile-fields { grid-template-columns: minmax(0, 1fr); }
+  #librarianSection .amg-profile-actions { flex-wrap: wrap; }
+  #libShelfSection .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #libShelfSection .catalogue-detail-modal { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  #heroSection .home-purpose-grid,
+  #heroSection .home-feature-grid,
+  #heroSection .journey-grid,
+  #heroSection .values-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  #newsSection .news-page-header { padding: 18px 14px; }
+  #newsSection .news-header-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #newsSection .news-stat { min-width: 0; }
+  #librarianSection .insight-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #librarianSection .insight-summary-card { min-width: 0; padding: 12px; }
+  #libShelfSection .catalogue-grid { gap: 9px; }
+  #libShelfSection .catalogue-detail-modal { width: calc(100vw - 16px); }
+  #profileSection .profile-layout { grid-template-columns: minmax(0, 1fr); }
+  #profileSection .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  #libShelfSection .catalogue-grid { grid-template-columns: minmax(0, 1fr); }
+  #librarianSection .insight-summary-grid { grid-template-columns: minmax(0, 1fr); }
+  #profileSection .stats-grid { grid-template-columns: minmax(0, 1fr); }
+}
