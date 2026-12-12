@@ -105,11 +105,11 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
         {recentReads.length ? <div className="learner-reading-list">{recentReads.slice(0, 4).map(item => (
           <button className="learner-reading-item" key={item.id} type="button" onClick={() => { window.dispatchEvent(new CustomEvent("amg:resume-reading", { detail: { id: item.id } })); onNavigate("libShelfSection"); }}>
             <span className="learner-reading-cover">{item.coverUrl ? <img src={item.coverUrl} alt="" loading="lazy"/> : <span>AMG</span>}</span>
-            <span className="learner-reading-copy"><strong>{item.title}</strong><small>{item.author || "Digital reading resource"}</small><em>Last opened {formatDate(item.openedAt)}</em></span>
+            <span className="learner-reading-copy"><strong>{item.title}</strong><small>{item.author || "Digital reading resource"}</small><em>{item.totalPages ? `Page ${item.pageNumber} of ${item.totalPages} · ${item.progressPercent}% complete` : `Last opened ${formatDate(item.openedAt)}`}</em>{item.totalPages ? <span className="learner-reading-progress"><i style={{ width: item.progressPercent + "%" }} /></span> : null}</span>
             <span className="learner-reading-arrow" aria-hidden="true">→</span>
           </button>
         ))}</div> : <div className="learner-reading-empty"><strong>Your reading journey starts here</strong><p>Open a PDF or download an EPUB from the Lib Shelf and it will appear here for quick access.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Explore digital books</button></div>}
-        <p className="learner-reading-note">Recently opened digital titles are saved on this device for your account. Page-by-page progress is not currently available in the browser PDF viewer.</p>
+        <p className="learner-reading-note">Your last PDF page and reading percentage are saved automatically on this device for your account.</p>
       </section>
 
       <section className="learner-quick-links">
