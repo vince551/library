@@ -14,7 +14,7 @@ const dueTimestamp = item => {
 
 export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks = [], posts = [] }) {
   const { user, profile } = useAuth();
-  const { myLoans = [], myRequests = [], refreshMember } = useLibrary();
+  const { myLoans = [], myRequests = [], recentReads = [], refreshMember } = useLibrary();
 
   useEffect(() => { void refreshMember(); }, [refreshMember]);
 
@@ -99,6 +99,18 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
           ))}</div> : <div className="learner-empty-state compact"><span>◷</span><strong>No active loans</strong><p>When you borrow a book, its due date and status will appear here.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Find a book</button></div>}
         </section>
       </div>
+
+      <section className="learner-dashboard-panel learner-reading-panel">
+        <div className="learner-panel-heading"><div><span className="learner-kicker">PICK UP WHERE YOU LEFT OFF</span><h2>Recently opened</h2></div><button type="button" onClick={() => onNavigate("libShelfSection")}>Open Lib Shelf <span aria-hidden="true">→</span></button></div>
+        {recentReads.length ? <div className="learner-reading-list">{recentReads.slice(0, 4).map(item => (
+          <button className="learner-reading-item" key={item.id} type="button" onClick={() => onNavigate("libShelfSection")}>
+            <span className="learner-reading-cover">{item.coverUrl ? <img src={item.coverUrl} alt="" loading="lazy"/> : <span>AMG</span>}</span>
+            <span className="learner-reading-copy"><strong>{item.title}</strong><small>{item.author || "Digital reading resource"}</small><em>Last opened {formatDate(item.openedAt)}</em></span>
+            <span className="learner-reading-arrow" aria-hidden="true">→</span>
+          </button>
+        ))}</div> : <div className="learner-reading-empty"><strong>Your reading journey starts here</strong><p>Open a PDF or download an EPUB from the Lib Shelf and it will appear here for quick access.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Explore digital books</button></div>}
+        <p className="learner-reading-note">Recently opened digital titles are saved on this device for your account. Page-by-page progress is not currently available in the browser PDF viewer.</p>
+      </section>
 
       <section className="learner-quick-links">
         <button type="button" onClick={() => onNavigate("libShelfSection")}><span className="quick-link-icon green">⌕</span><span><strong>Find a book</strong><small>Search print and digital titles</small></span><b>→</b></button>
