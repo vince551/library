@@ -687,7 +687,7 @@ export function LibraryProvider({ children }) {
     publishNews, deletePost
   }), [
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
-    myRequests, myLoans, recentReads, recordRecentRead, publicPosts, scanMemberCode,
+    myRequests, myLoans, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
