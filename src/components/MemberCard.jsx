@@ -32,7 +32,7 @@ export const MemberCard = forwardRef(function MemberCard({ profile, className = 
       <article className="amg-id-card amg-id-front">
         <header className="amg-front-top">
           <div className="amg-front-brand">
-            <span className="amg-logo-frame"><img src="/images/logo.png" alt="AMG Library" crossOrigin="anonymous" /></span>
+            <span className="amg-logo-frame"><img src="/images/logo.jpg" alt="AMG Library" crossOrigin="anonymous" /></span>
             <span className="amg-brand-copy"><strong>AMG LIBRARY</strong><small>LEARN · DISCOVER · GROW</small></span>
           </div>
           <div className="amg-front-title"><small>OFFICIAL IDENTIFICATION</small><strong>{isStaff ? "STAFF MEMBERSHIP CARD" : "LIBRARY MEMBERSHIP CARD"}</strong></div>
@@ -64,7 +64,7 @@ export const MemberCard = forwardRef(function MemberCard({ profile, className = 
 
       <article className="amg-id-card amg-id-back">
         <section className="amg-back-art">
-          <div className="amg-back-art-logo"><img src="/images/logo.png" alt="AMG Library logo" crossOrigin="anonymous" /></div>
+          <div className="amg-back-art-logo"><img src="/images/logo.jpg" alt="AMG Library logo" crossOrigin="anonymous" /></div>
           <div className="amg-back-art-name">AMG<br />LIBRARY</div>
           <div className="amg-book-shelf" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></div>
           <strong>LEARN · DISCOVER · GROW</strong>
