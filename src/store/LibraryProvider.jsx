@@ -80,6 +80,38 @@ export function LibraryProvider({ children }) {
     }
   }, [user?.uid]);
 
+  const getReadingProgress = useCallback((bookId) => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("amg_reading_progress_" + user.uid) || "{}");
+      return saved[String(bookId)] || null;
+    } catch {
+      return null;
+    }
+  }, [user?.uid]);
+
+  const saveReadingProgress = useCallback((book, pageNumber, totalPages) => {
+    if (!user?.uid || !book?.id) return;
+    const progress = {
+      pageNumber: Math.max(1, Number(pageNumber) || 1),
+      totalPages: Math.max(1, Number(totalPages) || 1),
+      progressPercent: Math.min(100, Math.round((Math.max(1, Number(pageNumber) || 1) / Math.max(1, Number(totalPages) || 1)) * 100)),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      const key = "amg_reading_progress_" + user.uid;
+      const saved = JSON.parse(localStorage.getItem(key) || "{}");
+      saved[String(book.id)] = progress;
+      localStorage.setItem(key, JSON.stringify(saved));
+    } catch (_) {}
+    setRecentReads(current => {
+      const next = current.map(item => String(item.id) === String(book.id)
+        ? { ...item, ...progress, openedAt: progress.updatedAt }
+        : item);
+      try { localStorage.setItem("amg_recent_reads_" + user.uid, JSON.stringify(next)); } catch (_) {}
+      return next;
+    });
+  }, [user?.uid]);
+
   const recordRecentRead = useCallback((book) => {
     if (!user?.uid || !book?.id) return;
     const entry = {
@@ -643,7 +675,7 @@ export function LibraryProvider({ children }) {
 
   const value = useMemo(() => ({
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
-    myRequests, myLoans, recentReads, recordRecentRead, publicPosts, scanMemberCode,
+    myRequests, myLoans, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
