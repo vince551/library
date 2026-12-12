@@ -31,8 +31,8 @@ function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload
     let loadedDocument;
     const loadPdf = async () => {
       try {
-        const pdfjs = await import(/* @vite-ignore */ "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");
-        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";
+        const pdfjs = await import(/* @vite-ignore */ "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
         loadedDocument = await pdfjs.getDocument({ url }).promise;
         if (cancelled) { await loadedDocument.destroy(); return; }
         setPdf(loadedDocument);
