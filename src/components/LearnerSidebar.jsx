@@ -60,7 +60,7 @@ export function LearnerSidebar({ section, onNavigate }) {
         <NotificationBell onNavigate={navigate}/>
         <div className="amg-top-profile">
           <button type="button" className="amg-top-avatar" aria-label="Change profile photo" onClick={() => avatarInput.current?.click()}>{avatar}</button>
-          <button type="button" className="amg-top-profile-copy" onClick={() => navigate("profileSection")}><strong>{name}</strong><small>My profile</small></button>
+
         </div>
       </div>
     </header>
