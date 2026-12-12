@@ -16,6 +16,11 @@ export function LearnerSidebar({ section, onNavigate }) {
   const name = profile?.fullName || user?.full_name || "AMG Learner";
   const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
   const navigate = id => { setOpen(false); onNavigate(id); };
+  const openProfileEditor = () => {
+    setOpen(false);
+    window.dispatchEvent(new CustomEvent("amg:edit-profile"));
+    onNavigate("profileSection");
+  };
   const changePhoto = async event => {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -38,7 +43,7 @@ export function LearnerSidebar({ section, onNavigate }) {
         </button>)}
       </nav>
       <div className="amg-sidebar-bottom">
-        <div className="amg-sidebar-member"><button type="button" className="amg-sidebar-avatar" aria-label="Change profile photo" onClick={() => avatarInput.current?.click()}>{avatar}</button><span><strong>{name}</strong><small>{profile?.isApproved ? "Approved member" : "Membership pending"}</small></span></div>
+        <div className="amg-sidebar-member"><button type="button" className="amg-sidebar-avatar" aria-label="Edit your profile" onClick={openProfileEditor}>{avatar}</button><span><strong>{name}</strong><small>{profile?.isApproved ? "Approved member" : "Membership pending"}</small></span></div>
         <button type="button" className="amg-sidebar-logout" onClick={() => void logout()}><span aria-hidden="true">↪</span> Sign out</button>
       </div>
     </aside>
