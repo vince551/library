@@ -57,6 +57,15 @@ export function Navbar({ section, onNavigate, onOpenAuth }) {
   }, [section, user, profile, librarian, mobileOpen]);
 
   useEffect(() => {
+    if (mobileOpen) {
+      const firstLink = navRef.current?.querySelector(".nav-btn");
+      firstLink?.focus();
+    } else if (window.matchMedia("(max-width: 680px)").matches) {
+      toggleRef.current?.focus();
+    }
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const onDocumentClick = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setDropdownOpen(false);
       if (navRef.current?.contains(event.target) || toggleRef.current?.contains(event.target)) return;
@@ -102,6 +111,7 @@ export function Navbar({ section, onNavigate, onOpenAuth }) {
         className="mobile-nav-toggle"
         type="button"
         aria-expanded={mobileOpen}
+        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
         aria-controls="mainNavLinks"
         onClick={() => setMobileOpen(open => !open)}
       >
