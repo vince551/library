@@ -360,20 +360,61 @@ export function LibShelf({ active, onOpenAuth }) {
         <div className="catalogue-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}>
           <section className="catalogue-detail-modal" role="dialog" aria-modal="true" aria-labelledby="catalogueDetailTitle">
             <button ref={detailCloseRef} className="catalogue-modal-close" type="button" aria-label="Close details" onClick={() => setSelected(null)}>×</button>
-            <p className="eyebrow">{selected.catalogueType === "ebook" ? "DIGITAL RESOURCE" : "PHYSICAL COLLECTION"}</p>
-            <h2 id="catalogueDetailTitle">{selected.title}</h2>
-            <p className="catalogue-detail-author">{selected.author ? "by " + selected.author : selected.fileName || "AMG Library resource"}</p>
-            <p>{selected.description || "A resource selected for the AMG Library community."}</p>
-            <dl>
-              <div><dt>Category</dt><dd>{selected.category || "General"}</dd></div>
-              <div><dt>Format</dt><dd>{selected.catalogueType === "ebook" ? "E-book" : "Physical book"}</dd></div>
+            <div className="catalogue-detail-layout">
+              <div className="catalogue-detail-cover">
+                {selected.coverUrl ? <img src={selected.coverUrl} alt={"Cover of " + selected.title} /> : (
+                  <div className="catalogue-detail-cover-placeholder"><span>{selected.catalogueType === "ebook" ? "DIGITAL EDITION" : "AMG LIBRARY"}</span><strong>{selected.title}</strong></div>
+                )}
+                <span className="catalogue-detail-format">{selected.catalogueType === "ebook" ? "E-BOOK" : "PRINT BOOK"}</span>
+              </div>
+              <div className="catalogue-detail-content">
+                <p className="eyebrow">{selected.catalogueType === "ebook" ? "DIGITAL RESOURCE" : "PHYSICAL COLLECTION"}</p>
+                <h2 id="catalogueDetailTitle">{selected.title}</h2>
+                <p className="catalogue-detail-author">{selected.author ? "by " + selected.author : selected.fileName || "AMG Library resource"}</p>
+                <p className="catalogue-detail-description">{selected.description || "A resource selected for the AMG Library community."}</p>
+                {selected.catalogueType === "ebook" ? (
+                  <div className="catalogue-detail-status is-digital"><span className="catalogue-status-dot" />Available as a digital resource</div>
+                ) : (
+                  <div className={"catalogue-detail-status " + (Number(selected.available) < 1 ? "is-unavailable" : Number(selected.available) <= 2 ? "is-limited" : "is-available")}>
+                    <span className="catalogue-status-dot" />
+                    {Number(selected.available) < 1 ? "Currently unavailable" : Number(selected.available) <= 2 ? "Limited copies available" : "Available to request"}
+                  </div>
+                )}
+              </div>
+            </div>
+            <dl className="catalogue-detail-facts">
+              <div><dt>Category</dt><dd>{selected.category || "General reading"}</dd></div>
+              <div><dt>Format</dt><dd>{selected.catalogueType === "ebook" ? "Digital · " + (isEpub(selected) ? "EPUB" : "PDF") : "Physical book"}</dd></div>
               {selected.isbn ? <div><dt>ISBN</dt><dd>{selected.isbn}</dd></div> : null}
-              {selected.catalogueType === "ebook" ? <div><dt>Age restriction</dt><dd>{Number(selected.minimumAge) > 0 ? Number(selected.minimumAge) + " and above" : "All ages"}</dd></div> : null}
-              {selected.catalogueType === "physical" ? <div><dt>Available copies</dt><dd>{selected.available} / {selected.quantity}</dd></div> : <div><dt>File</dt><dd>{selected.fileName || "Digital resource"}</dd></div>}
+              {selected.catalogueType === "ebook" ? (
+                <>
+                  <div><dt>Age guidance</dt><dd>{Number(selected.minimumAge) > 0 ? Number(selected.minimumAge) + "+ years" : "No minimum age specified"}</dd></div>
+                  <div><dt>File size</dt><dd>{formatSize(selected.fileSize)}</dd></div>
+                </>
+              ) : (
+                <>
+                  <div><dt>Copies available</dt><dd>{Math.max(0, Number(selected.available || 0))} of {Number(selected.quantity || 0)}</dd></div>
+                  <div><dt>Availability</dt><dd>{Number(selected.available) > 0 ? "Request subject to approval" : "Wait until a copy is returned"}</dd></div>
+                </>
+              )}
             </dl>
-            <div className="book-actions">
-              {selected.catalogueType === "ebook" ? <button className="btn btn-primary" type="button" onClick={() => void openEbook(selected)}>{isEpub(selected) ? "Download EPUB" : "Read PDF"}</button> : <button className="btn btn-primary" type="button" disabled={Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>Request book</button>}
-              <button className="btn btn-outline" type="button" onClick={() => setSelected(null)}>Close</button>
+            {selected.catalogueType === "physical" ? (
+              <p className="catalogue-detail-guidance">
+                {!user ? "Sign in with your learner or member account to request this book." : !(profile?.isApproved ?? profile?.is_approved) ? "Your account is awaiting librarian approval. You can request physical books after your membership is approved." : Number(selected.available) < 1 ? "There are no copies available right now. Please check again later." : "Submit a request and the librarian will confirm collection details."}
+              </p>
+            ) : (
+              <p className="catalogue-detail-guidance">
+                {Number(selected.minimumAge) > 0 ? "Age guidance: this resource is intended for readers aged " + Number(selected.minimumAge) + " and above. " : ""}
+                {user ? "Open the resource to continue reading." : "Sign in to access this digital resource."}
+              </p>
+            )}
+            <div className="book-actions catalogue-detail-actions">
+              {selected.catalogueType === "ebook" ? (
+                <button className="btn btn-primary" type="button" onClick={() => void openEbook(selected)}>{user ? (isEpub(selected) ? "Download EPUB" : "Read PDF") : "Sign in to read"}</button>
+              ) : (
+                <button className="btn btn-primary" type="button" disabled={!user || !(profile?.isApproved ?? profile?.is_approved) || Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>Request book</button>
+              )}
+              <button className="btn btn-outline" type="button" onClick={() => setSelected(null)}>Close details</button>
             </div>
           </section>
         </div>
