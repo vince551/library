@@ -1,0 +1,34 @@
+.library-moments-page { padding: clamp(22px, 4vw, 52px) 0 64px; }
+.moments-header { position: relative; overflow: hidden; padding: clamp(30px, 6vw, 68px); border-radius: 26px; background: linear-gradient(125deg, #0a1f16, #17432f 72%, #1e5b40); color: #f0fdf4; }
+.moments-header::after { content: ""; position: absolute; width: 260px; height: 260px; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; right: -55px; top: -100px; box-shadow: 0 0 0 32px rgba(255,255,255,.035), 0 0 0 66px rgba(255,255,255,.025); }
+.moments-header .eyebrow { color: #86efac; letter-spacing: .16em; font-size: .72rem; font-weight: 800; }
+.moments-header h2 { margin: 12px 0; color: #f0fdf4; font-size: clamp(2rem, 5vw, 3.7rem); line-height: 1.05; }
+.moments-header p:last-child { max-width: 620px; color: #d1fae5; line-height: 1.7; margin-bottom: 0; }
+.moments-filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0; }
+.moments-filter { border: 1px solid var(--border, #d7e5dc); border-radius: 999px; padding: 10px 16px; background: var(--card, #fff); color: inherit; cursor: pointer; font: inherit; font-size: .9rem; }
+.moments-filter.active { background: #0f5132; border-color: #0f5132; color: #fff; }
+.moments-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.moment-card { position: relative; display: block; overflow: hidden; min-width: 0; padding: 0; border: 1px solid rgba(16,185,129,.16); border-radius: 20px; background: var(--card, #fff); color: inherit; text-align: left; cursor: zoom-in; box-shadow: 0 12px 34px rgba(5,35,20,.08); }
+.moment-card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .45s ease; }
+.moment-card:hover img { transform: scale(1.045); }
+.moment-card-caption { display: grid; grid-template-columns: 1fr auto; gap: 5px 12px; padding: 15px 17px; }
+.moment-card-caption small { grid-column: 1 / -1; color: #15945c; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.moment-card-caption strong { font-size: 1rem; }
+.moment-card-caption > span { grid-column: 2; grid-row: 2; font-size: 1.2rem; color: #10b981; }
+.moment-lightbox { position: fixed; z-index: 10000; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 64px 24px 28px; background: rgba(2,12,8,.94); }
+.moment-lightbox figure { max-width: min(100%, 1100px); max-height: 100%; margin: 0; display: grid; justify-items: center; gap: 12px; }
+.moment-lightbox figure img { display: block; max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 12px; }
+.moment-lightbox figcaption { display: flex; flex-direction: column; gap: 4px; color: #f0fdf4; text-align: center; }
+.moment-lightbox figcaption small { color: #86efac; text-transform: uppercase; letter-spacing: .1em; }
+.moment-close, .moment-arrow { position: absolute; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.25); border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+.moment-close { top: 18px; right: 22px; width: 44px; height: 44px; font-size: 30px; }
+.moment-arrow { top: 50%; width: 46px; height: 46px; font-size: 34px; transform: translateY(-50%); }
+.moment-prev { left: 18px; } .moment-next { right: 18px; }
+.about-photo-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 24px; }
+.about-photo-card { overflow: hidden; border-radius: 18px; background: rgba(16,185,129,.07); }
+.about-photo-card img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.about-photo-card div { padding: 14px 16px; }
+.about-photo-card strong { display: block; margin-bottom: 4px; }
+.about-photo-card p { margin: 0; font-size: .9rem; }
+@media (max-width: 760px) { .moments-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .moment-card-caption { padding: 12px; } .about-photo-row { grid-template-columns: 1fr; } .about-photo-card img { height: 210px; } .moment-lightbox { padding-inline: 12px; } .moment-arrow { width: 38px; height: 38px; } .moment-prev { left: 8px; } .moment-next { right: 8px; } }
+@media (max-width: 430px) { .moments-grid { grid-template-columns: 1fr; } .moments-header { border-radius: 18px; } }
