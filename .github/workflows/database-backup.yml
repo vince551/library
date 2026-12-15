@@ -58,6 +58,9 @@ jobs:
           set -euo pipefail
           mkdir -p backup
           FILE="amg-library-$(date -u +'%Y-%m-%dT%H-%M-%SZ').dump.age"
+# GitHub secrets may retain accidental surrounding whitespace from copy/paste.
+BACKUP_AGE_RECIPIENT="$(printf '%s' "$BACKUP_AGE_RECIPIENT" | tr -d '[:space:]')"
+test -n "$BACKUP_AGE_RECIPIENT"
           docker run --rm -e DATABASE_URL="$DATABASE_URL" postgres:18-alpine \
             sh -ec 'pg_dump "$DATABASE_URL" --format=custom --no-owner --no-acl' \
             | age -r "$BACKUP_AGE_RECIPIENT" -o "backup/$FILE"
