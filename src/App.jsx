@@ -8,6 +8,7 @@ import { Hero } from "./components/Hero";
 import { LibShelf } from "./components/LibShelf";
 import { MemberProfile } from "./components/MemberProfile";
 import { NewsSection } from "./components/NewsSection";
+import { GallerySection } from "./components/GallerySection";
 import { AuthModal } from "./components/AuthModal";
 import { Desk } from "./components/librarian/Desk";
 import { FloatingThemeToggle } from "./components/FloatingThemeToggle";
@@ -35,6 +36,7 @@ const MemoHero = memo(Hero);
 const MemoLibShelf = memo(LibShelf);
 const MemoMemberProfile = memo(MemberProfile);
 const MemoNewsSection = memo(NewsSection);
+const MemoGallerySection = memo(GallerySection);
 const MemoDesk = memo(Desk);
 
 const VALID_SECTIONS = new Set([
@@ -42,6 +44,7 @@ const VALID_SECTIONS = new Set([
   "libShelfSection",
   "profileSection",
   "newsSection",
+  "momentsSection",
   "librarianSection"
 ]);
 
@@ -115,6 +118,7 @@ function Shell() {
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
       <MemoNewsSection active={section === "newsSection"} posts={publicPosts} />
+      <MemoGallerySection active={section === "momentsSection"} />
     </main> : null}
     <MemoDesk active={section === "librarianSection" && librarian} />
     {section !== "librarianSection" ? <footer className="site-footer">
