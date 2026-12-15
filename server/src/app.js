@@ -15,6 +15,7 @@ import requestRoutes from "./routes/request.routes.js";
 import contentRoutes from "./routes/content.routes.js";
 import settingsRoutes from "./routes/settings.routes.js";
 import notificationRoutes from "./routes/notification.routes.js";
+import securityRoutes from "./routes/security.routes.js";
 import { pool } from "./config/database.js";
 
 const app = express();
@@ -118,6 +119,7 @@ app.use("/api/attendance", attendanceRoutes);
 app.use("/api/content", contentRoutes);
 app.use("/api/settings", settingsRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/security", securityRoutes);
 
 app.use((err, req, res, next) => {
   // Avoid logging full error objects: database/provider errors can carry SQL details or personal data.
