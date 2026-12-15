@@ -119,9 +119,37 @@ export function LibShelf({ active, onOpenAuth }) {
   const [reader, setReader] = useState(null);
   const [page, setPage] = useState(1);
   const pageSize = 12;
+  const detailCloseRef = useRef(null);
+  const lastDetailFocusRef = useRef(null);
+  const previousPageRef = useRef(1);
 
-  useEffect(() => setPage(1), [search, category, format]);
+  useEffect(() => setPage(1), [search, category, format, sortBy]);
   useEffect(() => setStars(readStars(user?.uid)), [user?.uid]);
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    lastDetailFocusRef.current = document.activeElement;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    detailCloseRef.current?.focus();
+    const onKeyDown = event => {
+      if (event.key === "Escape") { event.preventDefault(); setSelected(null); }
+      if (event.key === "Tab") {
+        const dialog = document.querySelector(".catalogue-detail-modal");
+        const controls = dialog ? Array.from(dialog.querySelectorAll("button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])")) : [];
+        if (!controls.length) return;
+        const first = controls[0], last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      if (lastDetailFocusRef.current?.isConnected) lastDetailFocusRef.current.focus();
+    };
+  }, [selected]);
 
   useEffect(() => {
     if (!reader) return undefined;
@@ -331,7 +359,7 @@ export function LibShelf({ active, onOpenAuth }) {
       {selected ? (
         <div className="catalogue-modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelected(null); }}>
           <section className="catalogue-detail-modal" role="dialog" aria-modal="true" aria-labelledby="catalogueDetailTitle">
-            <button className="catalogue-modal-close" type="button" aria-label="Close details" onClick={() => setSelected(null)}>×</button>
+            <button ref={detailCloseRef} className="catalogue-modal-close" type="button" aria-label="Close details" onClick={() => setSelected(null)}>×</button>
             <p className="eyebrow">{selected.catalogueType === "ebook" ? "DIGITAL RESOURCE" : "PHYSICAL COLLECTION"}</p>
             <h2 id="catalogueDetailTitle">{selected.title}</h2>
             <p className="catalogue-detail-author">{selected.author ? "by " + selected.author : selected.fileName || "AMG Library resource"}</p>
