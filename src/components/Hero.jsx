@@ -92,11 +92,16 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
           <div>
             <p className="eyebrow">FIND YOUR NEXT READ</p>
             <h2 id="featuredBooksTitle">Stories, ideas and knowledge await.</h2>
-            <p>Explore books from the AMG Library catalogue.</p>
+            <p>Explore {books.length + ebooks.length} published library resources, including physical books and digital reading materials.</p>
           </div>
-          <button className="text-link-button" type="button" onClick={browse}>
-            Browse all books <span aria-hidden="true">↗</span>
-          </button>
+          <div className="featured-heading-actions">
+            <button className="text-link-button" type="button" onClick={browse}>
+              Browse all books <span aria-hidden="true">↗</span>
+            </button>
+            <button className="featured-join-button" type="button" onClick={() => onOpenAuth("register")}>
+              Become a member <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
         <FeaturedBooks books={books} ebooks={ebooks} onBrowse={browse} />
       </section>
