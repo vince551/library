@@ -1,0 +1,103 @@
+/* AMG catalogue — premium card hierarchy and availability states. */
+#libShelfSection .catalogue-grid { gap:clamp(14px,1.8vw,22px); }
+#libShelfSection .catalogue-card {
+  position:relative;
+  border:1px solid #dfeae3;
+  border-radius:20px;
+  background:linear-gradient(160deg,#fff 0%,#fff 72%,#f7fbf8 100%);
+  box-shadow:0 8px 24px rgba(19,57,39,.055);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+#libShelfSection .catalogue-card:hover {
+  transform:translateY(-4px);
+  border-color:#b9d8c5;
+  box-shadow:0 18px 38px rgba(19,57,39,.12);
+}
+#libShelfSection .catalogue-cover {
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.92),transparent 28%),linear-gradient(145deg,#edf6f0,#e0eee5);
+}
+#libShelfSection .catalogue-cover::after {
+  position:absolute;inset:auto 0 0;height:30%;
+  background:linear-gradient(transparent,rgba(18,48,33,.045));
+  content:"";pointer-events:none;
+}
+#libShelfSection .catalogue-cover img { transition:transform .35s ease; }
+#libShelfSection .catalogue-card:hover .catalogue-cover img { transform:scale(1.035); }
+#libShelfSection .catalogue-cover-placeholder {
+  position:relative;
+  background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.95),transparent 30%),linear-gradient(145deg,#eaf4ed,#dcebe1);
+}
+#libShelfSection .catalogue-card .star-btn {
+  position:absolute;right:11px;top:10px;
+  display:grid;place-items:center;width:36px;height:36px;
+  border:1px solid rgba(255,255,255,.8);border-radius:50%;
+  background:rgba(255,255,255,.94);color:#27724f;
+  box-shadow:0 4px 14px rgba(15,50,33,.12);
+  font-size:20px;cursor:pointer;backdrop-filter:blur(8px);
+}
+#libShelfSection .catalogue-card .star-btn[aria-pressed="true"] { color:#b77924;background:#fff8e9; }
+#libShelfSection .catalogue-card .book-details { gap:10px; }
+#libShelfSection .catalogue-card .book-category {
+  align-self:flex-start;display:inline-flex;align-items:center;
+  min-height:23px;padding:4px 9px;border:1px solid #deebe2;
+  border-radius:999px;background:#f1f7f3;color:#397454;
+  font-size:9px;font-weight:850;letter-spacing:.035em;
+}
+#libShelfSection .catalogue-card .book-title {
+  display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  color:#1c3c2f;font-size:16px;font-weight:850;line-height:1.35;letter-spacing:-.025em;
+}
+#libShelfSection .catalogue-card .book-author { color:#718078;font-size:11px;font-weight:650; }
+#libShelfSection .catalogue-card .book-description {
+  display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;
+  color:#6d7d74;font-size:11px;line-height:1.6;
+}
+#libShelfSection .catalogue-card-meta {
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  margin-top:auto;padding-top:3px;
+}
+#libShelfSection .catalogue-availability {
+  display:inline-flex;align-items:center;gap:7px;min-height:25px;
+  padding:5px 9px;border:1px solid transparent;border-radius:999px;
+  font-size:9px;font-weight:850;letter-spacing:.025em;
+}
+#libShelfSection .catalogue-availability i {
+  width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:currentColor;
+}
+#libShelfSection .catalogue-availability.is-available,
+#libShelfSection .catalogue-availability.is-digital {
+  border-color:#d5eadc;background:#eff8f1;color:#28734e;
+}
+#libShelfSection .catalogue-availability.is-limited {
+  border-color:#f1e2c7;background:#fff8eb;color:#9a6a27;
+}
+#libShelfSection .catalogue-availability.is-unavailable {
+  border-color:#f0d9d9;background:#fff3f2;color:#a64c47;
+}
+#libShelfSection .catalogue-card .book-stock {
+  margin:0;color:#84938b;font-size:10px;line-height:1.45;
+}
+#libShelfSection .catalogue-card .book-actions { gap:8px;padding-top:7px; }
+#libShelfSection .catalogue-card .book-actions .btn {
+  min-height:42px;border-radius:11px;font-size:10px;font-weight:800;
+}
+#libShelfSection .catalogue-card .book-actions .btn:focus-visible,
+#libShelfSection .catalogue-card .star-btn:focus-visible {
+  outline:3px solid rgba(8,127,91,.28);outline-offset:3px;
+}
+#libShelfSection .catalogue-sort select { border-color:#d5e5da;background-color:#fbfdfb; }
+@media(max-width:680px) {
+  #libShelfSection .catalogue-card { border-radius:15px; }
+  #libShelfSection .catalogue-card .book-details { gap:8px; }
+  #libShelfSection .catalogue-card .book-title { font-size:14px; }
+  #libShelfSection .catalogue-card .book-description { -webkit-line-clamp:2;font-size:10px; }
+  #libShelfSection .catalogue-availability { min-height:22px;padding:4px 7px;font-size:8px; }
+  #libShelfSection .catalogue-card .book-actions .btn { min-height:40px;font-size:10px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #libShelfSection .catalogue-card,#libShelfSection .catalogue-cover img { transition:none; }
+  #libShelfSection .catalogue-card:hover,#libShelfSection .catalogue-card:hover .catalogue-cover img { transform:none; }
+}
