@@ -582,6 +582,7 @@ export async function requestPasswordReset(req, res, next) {
 
   const email = parsed.data.email.toLowerCase();
   let resetRecord = null;
+  let client = null;
   try {
     // Fail consistently before looking up the address if delivery is not configured.
     if (!process.env.RESEND_API_KEY || !process.env.RESEND_FROM_EMAIL) {
@@ -590,8 +591,13 @@ export async function requestPasswordReset(req, res, next) {
         message: "Password recovery is temporarily unavailable. Please contact the library administrator."
       });
     }
-    const found = await pool.query(
-      "SELECT id, full_name, email FROM users WHERE LOWER(email) = $1 LIMIT 1",
+
+    // Serialize reset requests for the same account. Without the row lock,
+    // concurrent requests could both create usable reset links.
+    client = await pool.connect();
+    await client.query("BEGIN");
+    const found = await client.query(
+      "SELECT id, full_name, email FROM users WHERE LOWER(email) = $1 LIMIT 1 FOR UPDATE",
       [email]
     );
 
@@ -601,19 +607,26 @@ export async function requestPasswordReset(req, res, next) {
       const tokenHash = hashResetToken(rawToken);
       const expiresAt = new Date(Date.now() + 30 * 60 * 1000);
 
-      await pool.query(
+      await client.query(
         "UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = $1 AND used_at IS NULL",
         [user.id]
       );
-      await pool.query(
+      await client.query(
         `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
          VALUES ($1, $2, $3)`,
         [user.id, tokenHash, expiresAt]
       );
       resetRecord = { user, rawToken };
-      await sendPasswordResetEmail({ ...user, token: rawToken });
+    }
+
+    await client.query("COMMIT");
+    client.release();
+    client = null;
+
+    if (resetRecord) {
+      await sendPasswordResetEmail({ ...resetRecord.user, token: resetRecord.rawToken });
       await recordSecurityEvent({
-        userId: user.id, eventType: "PASSWORD_RESET_REQUESTED", req,
+        userId: resetRecord.user.id, eventType: "PASSWORD_RESET_REQUESTED", req,
         details: { delivery: "email" }
       });
     }
@@ -623,6 +636,7 @@ export async function requestPasswordReset(req, res, next) {
       message: "If an account matches that email, password reset instructions will be sent shortly."
     });
   } catch (error) {
+    if (client) await client.query("ROLLBACK").catch(() => {});
     if (resetRecord) {
       await pool.query(
         "UPDATE password_reset_tokens SET used_at = NOW() WHERE user_id = $1 AND token_hash = $2",
@@ -636,6 +650,8 @@ export async function requestPasswordReset(req, res, next) {
       });
     }
     return next(error);
+  } finally {
+    client?.release();
   }
 }
 
