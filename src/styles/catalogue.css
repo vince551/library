@@ -379,3 +379,31 @@
 .catalogue-detail-modal{box-shadow:0 30px 90px rgba(0,0,0,.28)}
 @media(max-width:680px){#libShelfSection .catalogue-toolbar{padding:9px;border-radius:14px}#libShelfSection .catalogue-card{border-radius:15px}#libShelfSection .catalogue-card:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){#libShelfSection .catalogue-card,#libShelfSection .catalogue-cover>img,#libShelfSection .catalogue-format-filter button{transition:none}}
+
+/* Homepage featured section: clear dual actions and precise stock messaging. */
+.home-featured-section .featured-heading-actions {
+  display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px;flex:0 0 auto;
+}
+.home-featured-section .featured-join-button {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:43px;padding:0 16px;border:1px solid #087f5b;border-radius:999px;
+  background:linear-gradient(135deg,#0b805d,#07583f);color:#fff;
+  font-size:11px;font-weight:850;box-shadow:0 7px 17px rgba(8,127,91,.17);
+  cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.home-featured-section .featured-join-button:hover { transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 10px 22px rgba(8,127,91,.23); }
+.home-featured-section .featured-join-button:focus-visible { outline:3px solid rgba(8,127,91,.25);outline-offset:3px; }
+#homeFeaturedBooks .featured-availability.is-limited { color:#9a6a27; }
+#homeFeaturedBooks .featured-availability.is-limited::before { background:#d69a4e;box-shadow:0 0 0 3px rgba(214,154,78,.13); }
+#homeFeaturedBooks .featured-book-cover img[hidden] { display:none; }
+@media(max-width:600px) {
+  .home-featured-section .featured-heading-actions { width:100%;display:grid;grid-template-columns:1fr 1fr; }
+  .home-featured-section .featured-heading-actions > button { width:100%;min-width:0;padding-inline:9px;font-size:10px; }
+}
+@media(max-width:360px) {
+  .home-featured-section .featured-heading-actions { grid-template-columns:1fr; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-featured-section .featured-join-button { transition:none; }
+  .home-featured-section .featured-join-button:hover { transform:none; }
+}
