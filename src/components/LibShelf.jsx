@@ -295,7 +295,7 @@ export function LibShelf({ active, onOpenAuth }) {
 
       <div className="catalogue-results-line">
         <span>{visible.length} {visible.length === 1 ? "resource" : "resources"} found</span>
-        {(search || category !== "All" || format !== "All") ? (
+        {(search || category !== "All" || format !== "All" || sortBy !== "featured") ? (
           <button type="button" onClick={() => { setSearch(""); setCategory("All"); setFormat("All"); setSortBy("featured"); }}>Clear filters</button>
         ) : <span>Updated by the librarian</span>}
       </div>
