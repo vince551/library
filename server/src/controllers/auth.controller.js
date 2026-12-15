@@ -699,6 +699,16 @@ export async function completePasswordReset(req, res, next) {
     await recordSecurityEvent({
       userId: reset.user_id, eventType: "PASSWORD_RESET_COMPLETED", req
     });
+    // Remove any browser-held session cookie after the password change.
+    // session_version above already revokes it server-side; clearing it avoids
+    // sending a known-stale credential on subsequent requests.
+    const production = process.env.NODE_ENV === "production";
+    res.clearCookie("amg_session", {
+      httpOnly: true,
+      secure: production,
+      sameSite: "lax",
+      path: "/"
+    });
     return res.status(200).json({
       success: true,
       message: "Your password has been changed. Sign in with your new password."
