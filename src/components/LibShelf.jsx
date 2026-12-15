@@ -283,6 +283,8 @@ export function LibShelf({ active, onOpenAuth }) {
         ) : pageItems.map(item => {
           const isEbook = item.catalogueType === "ebook";
           const available = Math.max(0, Number(item.available || 0));
+          const stockState = isEbook ? "digital" : available < 1 ? "unavailable" : available <= 2 ? "limited" : "available";
+          const stockLabel = isEbook ? "Ready to read" : available < 1 ? "Currently unavailable" : available <= 2 ? "Limited copies" : "Available now";
           const starred = stars.includes(item.id);
           const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
           return (
@@ -300,7 +302,10 @@ export function LibShelf({ active, onOpenAuth }) {
                 <h3 className="book-title">{item.title}</h3>
                 <p className="book-author">{isEbook ? "Digital edition" : "by " + (item.author || "Unknown author")}</p>
                 <p className="book-description">{item.description || (isEbook ? "A digital reading resource from AMG Library." : "A physical title in the AMG Library collection.")}</p>
-                <p className="book-stock">{isEbook ? "PDF / EPUB · " + formatSize(item.fileSize) : available + " of " + Number(item.quantity || 0) + " copies available"}</p>
+                <div className="catalogue-card-meta">
+                  <span className={"catalogue-availability is-" + stockState}><i aria-hidden="true" />{stockLabel}</span>
+                  <p className="book-stock">{isEbook ? "PDF / EPUB · " + formatSize(item.fileSize) : available + " of " + Number(item.quantity || 0) + " copies available"}</p>
+                </div>
                 <div className="book-actions">
                   <button className="btn btn-primary" type="button" onClick={() => setSelected(item)}>Details</button>
                   {isEbook ? (
