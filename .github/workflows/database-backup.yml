@@ -21,9 +21,11 @@ jobs:
       R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
       R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
       R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
       R2_BUCKET: ${{ secrets.R2_BUCKET }}
       BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
-      AWS_DEFAULT_REGION: auto
     steps:
       - name: Validate required secrets
         shell: bash
@@ -67,14 +69,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          CUTOFF="$(date -u -d '30 days ago' +'%Y-%m-%dT%H:%M:%S')"
+          CUTOFF_EPOCH="$(date -u -d '30 days ago' +%s)"
           ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix "amg-library/" \
-            --endpoint-url "$ENDPOINT" \
-            --query "Contents[?LastModified<='$CUTOFF'].Key" --output text \
-            | tr '\t' '\n' | while IFS= read -r key; do
-                if [ -z "$key" ] || [ "$key" = "None" ]; then
-                  continue
-                fi
-                aws s3api delete-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT"
-              done
+          while read -r object_date object_time object_size object_key; do
+            [ -z "${object_key:-}" ] && continue
+            OBJECT_EPOCH="$(date -u -d "$object_date $object_time" +%s)"
+            if [ "$OBJECT_EPOCH" -lt "$CUTOFF_EPOCH" ]; then
+              aws s3 rm "s3://$R2_BUCKET/$object_key" --endpoint-url "$ENDPOINT" --only-show-errors
+            fi
+          done < <(aws s3 ls "s3://$R2_BUCKET/amg-library/" --recursive --endpoint-url "$ENDPOINT")
