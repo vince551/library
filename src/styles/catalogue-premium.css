@@ -101,3 +101,22 @@
   #libShelfSection .catalogue-card,#libShelfSection .catalogue-cover img { transition:none; }
   #libShelfSection .catalogue-card:hover,#libShelfSection .catalogue-card:hover .catalogue-cover img { transform:none; }
 }
+
+
+/* Search reset and accessible detail dialog refinements. */
+#libShelfSection .catalogue-clear-search {
+  min-height:42px;padding:0 13px;border:1px solid #d5e5da;border-radius:12px;
+  background:#f5faf6;color:#286447;font-size:12px;font-weight:800;cursor:pointer;
+}
+#libShelfSection .catalogue-clear-search:hover { background:#eaf5ed;border-color:#b9d8c5; }
+#libShelfSection .catalogue-clear-search:focus-visible,
+#libShelfSection .catalogue-pagination button:focus-visible {
+  outline:3px solid rgba(8,127,91,.28);outline-offset:3px;
+}
+#libShelfSection .catalogue-detail-modal:focus { outline:none; }
+@media(max-width:680px) {
+  #libShelfSection .catalogue-clear-search { min-height:40px; }
+  #libShelfSection .catalogue-results-line { align-items:flex-start;gap:10px; }
+  #libShelfSection .catalogue-pagination { gap:9px!important;font-size:11px; }
+  #libShelfSection .catalogue-pagination .btn { min-height:40px;padding-inline:12px; }
+}
