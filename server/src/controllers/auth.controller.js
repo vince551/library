@@ -53,8 +53,8 @@ async function profileStorageRequest(path, options = {}) {
     }
   });
   if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    console.error("Profile photo storage rejected request:", { status: response.status, detail: detail.slice(0, 500) });
+    // Provider response bodies may contain internal identifiers or sensitive diagnostics.
+    console.error("Profile photo storage rejected request:", { status: response.status });
     const error = new Error("Profile photo storage is temporarily unavailable.");
     error.status = response.status === 413 ? 413 : 502;
     throw error;
@@ -566,8 +566,8 @@ async function sendPasswordResetEmail({ email, fullName, token }) {
   });
 
   if (!response.ok) {
-    const detail = await response.text().catch(() => "");
-    console.error("Password reset email delivery failed:", response.status, detail.slice(0, 300));
+    // Do not persist email-provider response bodies in application logs.
+    console.error("Password reset email delivery failed:", { status: response.status });
     const error = new Error("Password recovery email could not be delivered.");
     error.status = 502;
     throw error;
