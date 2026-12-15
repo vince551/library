@@ -236,15 +236,21 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
         </div>
       </section>
 
-      <section className="panel" aria-labelledby="announcementsTitle">
-        <div className="section-header">
-          <h2 id="announcementsTitle">Library announcements</h2>
-          <p>Latest news and notices from AMG Library.</p>
+      <section className="panel home-announcements-panel" aria-labelledby="announcementsTitle">
+        <div className="section-header home-announcements-heading">
+          <div>
+            <p className="eyebrow">FROM THE LIBRARY</p>
+            <h2 id="announcementsTitle">What’s happening at AMG</h2>
+            <p>Updates, activities and important notices from our library community.</p>
+          </div>
+          <button className="text-link-button" type="button" onClick={() => onNavigate("newsSection")}>
+            View all news &amp; events <span aria-hidden="true">↗</span>
+          </button>
         </div>
         <AnnouncementCards
           id="homeAnnouncements"
-          items={posts}
-          emptyText="Announcements will appear here once the librarian publishes them."
+          items={posts.slice(0, 3)}
+          emptyText="New announcements and events will appear here as soon as the library publishes them."
         />
       </section>
     </section>
