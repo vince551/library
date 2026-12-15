@@ -16,6 +16,7 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   const { showToast } = useToast();
 
   const [mode, setMode] = useState("check-in");
+  const [handoffRequestId, setHandoffRequestId] = useState(null);
   const [code, setCode] = useState("");
   const [scanning, setScanning] = useState(false);
   const [hint, setHint] = useState("");
@@ -38,6 +39,7 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   useEffect(() => {
     if (!active || !handoffRequest) return;
     setMode("issue-book");
+    setHandoffRequestId(handoffRequest.id);
     setScanning(false);
     setCode("");
     setHint("Approved request: " + (handoffRequest.book_title || handoffRequest.bookTitle || "requested book") + " for " + (handoffRequest.user_name || handoffRequest.userName || "the member") + ". Verify the request, scan the member card, then scan the matching copy barcode.");
@@ -59,12 +61,13 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
     busyRef.current = true;
     const hadMember = Boolean(memberRef.current);
     try {
-      const processed = await processUnifiedCode(value, currentMode);
+      const processed = await processUnifiedCode(value, currentMode, currentMode === "issue-book" ? handoffRequestId : null);
+      if (processed && currentMode === "issue-book" && hadMember) setHandoffRequestId(null);
       if (processed && (currentMode !== "issue-book" || hadMember)) setScanning(false);
     } finally {
       busyRef.current = false;
     }
-  }, [processUnifiedCode]);
+  }, [processUnifiedCode, handoffRequestId]);
 
   const handlerRef = useRef(scanHandler);
   useEffect(() => { handlerRef.current = scanHandler; }, [scanHandler]);
@@ -180,7 +183,9 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
     event.preventDefault();
     const value = code.trim();
     if (!value) return;
-    await processUnifiedCode(value, mode);
+    const hadMember = Boolean(scanMemberCode);
+    const processed = await processUnifiedCode(value, mode, mode === "issue-book" ? handoffRequestId : null);
+    if (processed && mode === "issue-book" && hadMember) setHandoffRequestId(null);
     setCode("");
     codeRef.current?.focus();
   };
@@ -219,7 +224,7 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
           <span><b>Phone camera</b><small>Allow camera access and hold the barcode or QR code inside the frame.</small></span>
         </div>
         <form id="attendanceForm" className="inline-form attendance-scan-form" onSubmit={submitCode}>
-          <label>Scanner mode<select name="action" value={mode} onChange={event => setMode(event.target.value)}>{SCAN_MODES.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
+          <label>Scanner mode<select name="action" value={mode} onChange={event => { setMode(event.target.value); setHandoffRequestId(null); }}>{SCAN_MODES.map(item => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>
           <label className="attendance-code-field">Scan / enter barcode<input id="attendanceCodeInput" ref={codeRef} name="libraryNumber" type="text" required autoComplete="off" autoCapitalize="off" spellCheck={false} placeholder="Click here, then scan CODE-128 or QR code" value={code} onFocus={() => setScannerStatus("ready")} onBlur={() => { if (scannerStatus === "ready") setScannerStatus("idle"); }} onKeyDown={handleScannerKeyDown} onChange={event => setCode(event.target.value)} /></label>
           <button className="btn btn-primary" type="submit">Process scan</button>
         </form>
