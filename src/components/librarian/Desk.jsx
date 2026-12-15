@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { apiRequest } from "../../lib/api";
 import { useAuth } from "../../store/AuthProvider";
 import { useLibrary } from "../../store/LibraryProvider";
@@ -58,6 +58,8 @@ export function Desk({active}) {
   const [notifications,setNotifications]=useState([]);
   const [notificationsOpen,setNotificationsOpen]=useState(false);
   const [profileForm,setProfileForm]=useState({fullName:profile?.fullName||"",email:profile?.email||"",phone:profile?.phone||"",address:profile?.address||""});
+  const handleOpenIssueDesk=useCallback(request=>{setCirculationHandoff(request);setTab("attendanceTab");},[]);
+  const handleHandoffHandled=useCallback(()=>setCirculationHandoff(null),[]);
   const refreshNotifications=async()=>{
     try{const result=await apiRequest("/notifications");setNotifications(result.notifications||[]);}
     catch(error){console.error("Could not load database notifications:",error.message);}
@@ -91,12 +93,12 @@ export function Desk({active}) {
         </div>
         <StatisticsTab active compact/>
       </div>;
-      case "borrowRequestsTab":return <BorrowRequestsTab active onOpenIssueDesk={request=>{setCirculationHandoff(request);setTab("attendanceTab");}}/>;
+      case "borrowRequestsTab":return <BorrowRequestsTab active onOpenIssueDesk={handleOpenIssueDesk}/>;
       case "pendingLearnersTab":return <PendingLearnersTab active/>;
       case "allLearnersTab":return <AllLearnersTab active onViewCard={setCardMember}/>;
       case "cardsAdminTab":return <CardsTab members={members} onViewCard={setCardMember}/>;
       case "booksAdminTab":return <BooksTab active/>;
-      case "attendanceTab":return <AttendanceTab active handoffRequest={circulationHandoff} onHandoffHandled={()=>setCirculationHandoff(null)}/>;
+      case "attendanceTab":return <AttendanceTab active handoffRequest={circulationHandoff} onHandoffHandled={handleHandoffHandled}/>;
       case "ebooksTab":return <EbooksTab active/>;
       case "newsAdminTab":return <NewsAdminTab active/>;
       case "statisticsTab":return <StatisticsTab active/>;
