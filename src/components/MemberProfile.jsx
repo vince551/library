@@ -166,9 +166,10 @@ export function MemberProfile({ active }) {
             ) : items.map(item => (
               <div key={item.id} className="stack-item">
                 <h4>{item.book_title ?? item.bookTitle ?? "Library book"}</h4>
-                <p>{item.kind} · {String(item.status || "pending").replace(/^./, value => value.toUpperCase())}</p>
+                <span className={"member-circulation-status is-" + String(item.status || "pending").toLowerCase()}>{item.kind === "Request" ? (String(item.status).toLowerCase() === "approved" ? "Approved · Awaiting issue" : String(item.status).toLowerCase() === "fulfilled" ? "Issued" : String(item.status || "pending").replace(/^./, value => value.toUpperCase())) : (String(item.status).toLowerCase() === "overdue" ? "Overdue · Please return" : String(item.status).toLowerCase() === "returned" ? "Returned" : "On loan")}</span>
                 <small>{item.request_number || item.loan_number || "Reference pending"}</small>
-                {(item.due_at ?? item.dueAt) ? <p>Due: {formatDate(item.due_at ?? item.dueAt)}</p> : null}
+                {(item.created_at ?? item.createdAt) ? <small>Recorded: {formatDate(item.created_at ?? item.createdAt)}</small> : null}
+                {(item.due_at ?? item.dueAt) ? <p>Due date: {formatDate(item.due_at ?? item.dueAt)}</p> : null}
               </div>
             ))}
           </div>
