@@ -2,6 +2,11 @@ import jwt from "jsonwebtoken";
 import { pool } from "../config/database.js";
 
 export async function authenticate(req, res, next) {
+  // Authenticated responses can contain learner and guardian personal data.
+  // Prevent browsers and intermediary caches from retaining those responses.
+  res.set("Cache-Control", "no-store, private, max-age=0");
+  res.set("Pragma", "no-cache");
+  res.set("Expires", "0");
   try {
     const cookieToken = req.headers.cookie
       ?.split(";")
