@@ -5,6 +5,7 @@ import { AnimatedCounter } from "./AnimatedCounter";
 import { AnnouncementCards } from "./AnnouncementCards";
 import { FeaturedBooks } from "./FeaturedBooks";
 import { useHeroParallax, useRevealTargets } from "../hooks/useHeroEffects";
+import "../styles/homepage-story.css";
 
 const LEVELS = [
   "PP & Pre-Primary", "Primary", "Junior Secondary", "Senior Secondary",
@@ -132,6 +133,33 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
           <p>To nurture curious, informed and empowered learners who use knowledge, creativity and lifelong reading to build brighter futures for themselves and their communities.</p>
         </article>
       </div>
+
+
+      <section className="home-story-section" aria-labelledby="homeStoryTitle">
+        <div className="home-story-heading">
+          <div>
+            <p className="eyebrow">THE AMG LIBRARY EXPERIENCE</p>
+            <h2 id="homeStoryTitle">A place where learning becomes part of life.</h2>
+            <p>More than access to books, a library experience should encourage curiosity, recognise progress and bring people together around knowledge.</p>
+          </div>
+          <span className="home-story-mark" aria-hidden="true">AMG<span>✳</span></span>
+        </div>
+        <div className="home-story-grid">
+          <article className="home-story-card">
+            <img src="https://raw.githubusercontent.com/vince551/library/main/images/activity1.jpg.jpeg" alt="Learners taking part in an AMG Library learning activity" loading="lazy" />
+            <div className="home-story-card-copy"><span>01 / DISCOVER</span><h3>Make room for curiosity</h3><p>Every new topic, question and book can become the beginning of a wider learning journey.</p></div>
+          </article>
+          <article className="home-story-card">
+            <img src="https://raw.githubusercontent.com/vince551/library/main/images/award1.jpg.jpeg" alt="AMG Library celebrating learner achievement" loading="lazy" />
+            <div className="home-story-card-copy"><span>02 / CELEBRATE</span><h3>Recognise every milestone</h3><p>Progress deserves encouragement. We value the effort, commitment and achievements that keep learners moving forward.</p></div>
+          </article>
+          <article className="home-story-card">
+            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team1.jpg.jpeg" alt="AMG Library community coming together" loading="lazy" />
+            <div className="home-story-card-copy"><span>03 / CONNECT</span><h3>Grow through community</h3><p>Reading is strengthened when learners, families and the wider community share a commitment to learning.</p></div>
+          </article>
+        </div>
+        <button className="home-story-link" type="button" onClick={() => onNavigate("momentsSection")}>Explore Library Moments <span aria-hidden="true">↗</span></button>
+      </section>
 
       <section className="home-services panel" aria-labelledby="servicesTitle">
         <div className="section-header">
