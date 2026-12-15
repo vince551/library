@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { ToastProvider, useToast } from "./store/ToastProvider";
 import { AuthProvider, useAuth } from "./store/AuthProvider";
 import { LibraryProvider, useLibrary } from "./store/LibraryProvider";
@@ -64,6 +64,7 @@ function Shell() {
   const [section, setSection] = useState(getInitialSection);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState("login");
+  const previousSection = useRef(section);
 
   useEffect(() => {
     if (INITIAL_RESET_TOKEN) {
@@ -71,6 +72,20 @@ function Shell() {
       setAuthOpen(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (previousSection.current === section) return;
+    previousSection.current = section;
+    const frame = window.requestAnimationFrame(() => {
+      const target = document.getElementById(section);
+      if (!target) return;
+      const heading = target.querySelector("h1, h2, h3") || target;
+      if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+      heading.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [section]);
 
   useEffect(() => {
     try {
@@ -90,6 +105,7 @@ function Shell() {
   }, [ready, user, librarian, section]);
 
   const showSection = useCallback((id) => {
+    if (!VALID_SECTIONS.has(id)) return;
     if (id === "profileSection" && !user) {
       setAuthMode("login");
       setAuthOpen(true);
@@ -103,7 +119,6 @@ function Shell() {
       return;
     }
     setSection(id);
-    window.scrollTo({ top:0, behavior:"smooth" });
   }, [user, librarian, showToast]);
 
   const openAuth = useCallback((mode) => {
