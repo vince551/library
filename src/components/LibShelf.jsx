@@ -412,7 +412,7 @@ export function LibShelf({ active, onOpenAuth }) {
               {selected.catalogueType === "ebook" ? (
                 <button className="btn btn-primary" type="button" onClick={() => void openEbook(selected)}>{user ? (isEpub(selected) ? "Download EPUB" : "Read PDF") : "Sign in to read"}</button>
               ) : (
-                <button className="btn btn-primary" type="button" disabled={!user || !(profile?.isApproved ?? profile?.is_approved) || Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>Request book</button>
+                <button className="btn btn-primary" type="button" disabled={(user && !(profile?.isApproved ?? profile?.is_approved)) || Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>{!user ? "Sign in to request" : "Request book"}</button>
               )}
               <button className="btn btn-outline" type="button" onClick={() => setSelected(null)}>Close details</button>
             </div>
