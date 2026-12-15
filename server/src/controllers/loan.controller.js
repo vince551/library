@@ -7,7 +7,8 @@ import { createNotification } from "../services/notification.service.js";
 const issueSchema = z.object({
   barcode: z.string().trim().min(3).max(100),
   memberId: z.string().uuid(),
-  dueDays: z.number().int().min(1).max(30).default(14)
+  dueDays: z.number().int().min(1).max(30).default(14),
+  requestId: z.string().uuid().optional()
 });
 
 const returnSchema = z.object({
@@ -68,7 +69,7 @@ export async function issueBook(req, res, next) {
     });
   }
 
-  const { barcode, memberId, dueDays } = parsed.data;
+  const { barcode, memberId, dueDays, requestId } = parsed.data;
   const client = await pool.connect();
 
   try {
@@ -116,9 +117,10 @@ export async function issueBook(req, res, next) {
     const requestResult = await client.query(
       `SELECT id FROM borrow_requests
        WHERE member_id = $1 AND book_id = $2 AND status = 'approved'
+         AND ($3::uuid IS NULL OR id = $3)
        ORDER BY created_at ASC
        LIMIT 1 FOR UPDATE`,
-      [memberId, copy.book_id]
+      [memberId, copy.book_id, requestId || null]
     );
     if (!requestResult.rowCount) {
       await client.query("ROLLBACK");
