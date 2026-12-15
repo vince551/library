@@ -6,6 +6,7 @@ const SECTIONS = [
   { id: "heroSection", label: "Home" },
   { id: "libShelfSection", label: "Lib Shelf" },
   { id: "newsSection", label: "News & Events" },
+  { id: "momentsSection", label: "Library Moments" },
   { id: "profileSection", label: "My Profile", learnerOnly: true },
   { id: "librarianSection", label: "Librarian Desk", librarianOnly: true }
 ];
