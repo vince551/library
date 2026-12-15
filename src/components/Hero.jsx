@@ -110,8 +110,12 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
             <div><strong>Guidance, mentorship & learning</strong><p>Encouraging learners as they explore ideas, build confidence and grow.</p></div>
           </article>
           <article className="about-photo-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team.jpg.jpeg" alt="People who support the AMG Library community" loading="lazy" />
+            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team.jpg.jpeg" alt="AMG Library team working together" loading="lazy" />
             <div><strong>The people behind the library</strong><p>A community effort built around access, reading and lifelong learning.</p></div>
+          </article>
+          <article className="about-photo-card">
+            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team1.jpg.jpeg" alt="AMG Library team and community" loading="lazy" />
+            <div><strong>Our wider community</strong><p>People whose participation helps make the library a welcoming place to learn.</p></div>
           </article>
         </div>
       </section>
