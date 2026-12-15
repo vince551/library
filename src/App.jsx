@@ -11,7 +11,6 @@ import { NewsSection } from "./components/NewsSection";
 import { GallerySection } from "./components/GallerySection";
 import { AuthModal } from "./components/AuthModal";
 import { Desk } from "./components/librarian/Desk";
-import { FloatingThemeToggle } from "./components/FloatingThemeToggle";
 import "./styles/institutional-footer.css";
 
 // Capture and immediately remove password-reset credentials from the address bar.
@@ -163,7 +162,16 @@ function Shell() {
       </div>
     </footer> : null}
     <AuthModal initialResetToken={INITIAL_RESET_TOKEN} open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onModeChange={setAuthMode} />
-    <FloatingThemeToggle />
+    <div className="amg-floating-contact" aria-label="Contact AMG Library">
+      <a className="amg-floating-contact-link amg-floating-email" href="mailto:edwinmuga99@gmail.com" aria-label="Email AMG Library">
+        <span className="amg-floating-contact-icon" aria-hidden="true">✉</span>
+        <span className="amg-floating-contact-label">Email us</span>
+      </a>
+      <a className="amg-floating-contact-link amg-floating-phone" href="tel:+254726908936" aria-label="Call AMG Library">
+        <span className="amg-floating-contact-icon" aria-hidden="true">☎</span>
+        <span className="amg-floating-contact-label">Call us</span>
+      </a>
+    </div>
   </>;
 }
 
