@@ -131,6 +131,10 @@ function Shell() {
           </button>
           <p>A welcoming place to read, discover knowledge and grow — supporting learners from PP to university and beyond.</p>
           <span className="footer-location"><span aria-hidden="true">⌖</span> Kibra, Nairobi, Kenya</span>
+          <div className="footer-contact">
+            <a href="mailto:edwinmuga99@gmail.com"><span aria-hidden="true">✉</span> edwinmuga99@gmail.com</a>
+            <a href="tel:+254726908936"><span aria-hidden="true">☎</span> +254 726 908936</a>
+          </div>
         </div>
         <div className="footer-link-column">
           <h2>Explore</h2>
