@@ -407,3 +407,18 @@
   .home-featured-section .featured-join-button { transition:none; }
   .home-featured-section .featured-join-button:hover { transform:none; }
 }
+
+/* Homepage latest updates: compact editorial heading with a clear route to the full feed. */
+.home-announcements-panel { overflow:hidden; }
+.home-announcements-heading {
+  display:flex;align-items:flex-end;justify-content:space-between;gap:18px;
+}
+.home-announcements-heading > div { min-width:0; }
+.home-announcements-heading .eyebrow { margin-bottom:7px; }
+.home-announcements-heading h2 { margin:0 0 7px; }
+.home-announcements-heading p:not(.eyebrow) { margin:0; }
+.home-announcements-heading .text-link-button { flex:0 0 auto; }
+@media(max-width:600px) {
+  .home-announcements-heading { align-items:flex-start;flex-direction:column;gap:12px; }
+  .home-announcements-heading .text-link-button { width:100%; }
+}
