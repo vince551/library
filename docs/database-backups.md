@@ -30,11 +30,10 @@ bucket only.
 Generate an age key pair on a trusted computer with the age utility:
 
 ```sh
-age-keygen -o amg-library-backup-key.txt
+age-keygen -pq -o amg-library-backup-key.txt
 ```
 
-The generated file contains a private key beginning with `AGE-SECRET-KEY-`
-and a public recipient beginning with `age1`. Store only the public recipient
+Use age v1.4.0 or later. The `-pq` flag generates a post-quantum key pair: the private key begins with `AGE-SECRET-KEY-PQ-1` and the public recipient begins with `age1pq1`. The backup workflow installs age v1.4.0, which supports these recipients natively. Store only the public recipient
 in the GitHub secret `BACKUP_AGE_RECIPIENT`. Keep the private key offline in
 at least two secure locations. Never commit or upload the private key to GitHub
 or R2. Without it, encrypted backups cannot be restored.
