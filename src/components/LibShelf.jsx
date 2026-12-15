@@ -113,6 +113,7 @@ export function LibShelf({ active, onOpenAuth }) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [format, setFormat] = useState("All");
+  const [sortBy, setSortBy] = useState("featured");
   const [stars, setStars] = useState(() => readStars(user?.uid));
   const [selected, setSelected] = useState(null);
   const [reader, setReader] = useState(null);
@@ -165,7 +166,7 @@ export function LibShelf({ active, onOpenAuth }) {
 
   const visible = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return items.filter(item => {
+    const filtered = items.filter(item => {
       const text = [item.title, item.author, item.category, item.description, item.isbn].join(" ").toLowerCase();
       const matchesSearch = !needle || text.includes(needle);
       const matchesCategory = category === "All" || category === "Starred" || item.category === category;
@@ -173,7 +174,11 @@ export function LibShelf({ active, onOpenAuth }) {
       const matchesFormat = format === "All" || item.catalogueType === format;
       return matchesSearch && matchesCategory && matchesStar && matchesFormat;
     });
-  }, [items, search, category, stars, format]);
+    if (sortBy === "title") filtered.sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")));
+    if (sortBy === "author") filtered.sort((a, b) => String(a.author || "").localeCompare(String(b.author || "")));
+    if (sortBy === "available") filtered.sort((a, b) => Number(b.available || 0) - Number(a.available || 0));
+    return filtered;
+  }, [items, search, category, stars, format, sortBy]);
 
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const currentPage = Math.min(page, pageCount);
@@ -244,6 +249,15 @@ export function LibShelf({ active, onOpenAuth }) {
             {categoryOptions.map(name => <option key={name} value={name}>{name}</option>)}
           </select>
         </label>
+        <label className="catalogue-filter catalogue-sort">
+          <span className="sr-only">Sort catalogue results</span>
+          <select id="catalogueSort" value={sortBy} onChange={event => setSortBy(event.target.value)}>
+            <option value="featured">Featured order</option>
+            <option value="title">Title: A–Z</option>
+            <option value="author">Author: A–Z</option>
+            <option value="available">Most available</option>
+          </select>
+        </label>
         <div className="catalogue-format-filter" role="group" aria-label="Filter by format">
           {[["All", "All resources"], ["physical", "Print books"], ["ebook", "E-books"]].map(([value, label]) => (
             <button key={value} type="button" className={format === value ? "active" : ""} aria-pressed={format === value} onClick={() => setFormat(value)}>{label}</button>
@@ -254,7 +268,7 @@ export function LibShelf({ active, onOpenAuth }) {
       <div className="catalogue-results-line">
         <span>{visible.length} {visible.length === 1 ? "resource" : "resources"} found</span>
         {(search || category !== "All" || format !== "All") ? (
-          <button type="button" onClick={() => { setSearch(""); setCategory("All"); setFormat("All"); }}>Clear filters</button>
+          <button type="button" onClick={() => { setSearch(""); setCategory("All"); setFormat("All"); setSortBy("featured"); }}>Clear filters</button>
         ) : <span>Updated by the librarian</span>}
       </div>
 
@@ -264,7 +278,7 @@ export function LibShelf({ active, onOpenAuth }) {
             <span className="catalogue-empty-mark" aria-hidden="true">AMG</span>
             <h3>{items.length ? "No matching resources" : "Your next read is on its way"}</h3>
             <p>{items.length ? "Try another title, author, category or format." : "The librarian has not published any books or e-books yet. Once resources are added to the catalogue, they will appear here."}</p>
-            {(search || category !== "All" || format !== "All") ? <button className="btn btn-outline" type="button" onClick={() => { setSearch(""); setCategory("All"); setFormat("All"); }}>Reset filters</button> : null}
+            {(search || category !== "All" || format !== "All") ? <button className="btn btn-outline" type="button" onClick={() => { setSearch(""); setCategory("All"); setFormat("All"); setSortBy("featured"); }}>Reset filters</button> : null}
           </div>
         ) : pageItems.map(item => {
           const isEbook = item.catalogueType === "ebook";
