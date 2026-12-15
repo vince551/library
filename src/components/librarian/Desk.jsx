@@ -50,6 +50,7 @@ export function Desk({active}) {
   const {profile,user,logout,updateProfile,updatePhoto}=useAuth();
   const {members,books,ebooks,requests,attendanceSummary,refreshAdmin}=useLibrary();
   const [tab,setTab]=useState("overview");
+  const [circulationHandoff,setCirculationHandoff]=useState(null);
   const [cardMember,setCardMember]=useState(null);
   const [mobileMenu,setMobileMenu]=useState(false);
   const [profileOpen,setProfileOpen]=useState(false);
@@ -90,12 +91,12 @@ export function Desk({active}) {
         </div>
         <StatisticsTab active compact/>
       </div>;
-      case "borrowRequestsTab":return <BorrowRequestsTab active/>;
+      case "borrowRequestsTab":return <BorrowRequestsTab active onOpenIssueDesk={request=>{setCirculationHandoff(request);setTab("attendanceTab");}}/>;
       case "pendingLearnersTab":return <PendingLearnersTab active/>;
       case "allLearnersTab":return <AllLearnersTab active onViewCard={setCardMember}/>;
       case "cardsAdminTab":return <CardsTab members={members} onViewCard={setCardMember}/>;
       case "booksAdminTab":return <BooksTab active/>;
-      case "attendanceTab":return <AttendanceTab active/>;
+      case "attendanceTab":return <AttendanceTab active handoffRequest={circulationHandoff} onHandoffHandled={()=>setCirculationHandoff(null)}/>;
       case "ebooksTab":return <EbooksTab active/>;
       case "newsAdminTab":return <NewsAdminTab active/>;
       case "statisticsTab":return <StatisticsTab active/>;
