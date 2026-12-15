@@ -57,13 +57,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          aws s3 cp "backup/$BACKUP_FILE" \
-            "s3://$R2_BUCKET/amg-library/$BACKUP_FILE" \
-            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com" \
-            --only-show-errors
-          "$HOME/.local/bin/aws" s3api head-object \
-            --bucket "$R2_BUCKET" --key "amg-library/$BACKUP_FILE" \
-            --endpoint-url "https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
+          aws s3 cp "backup/$BACKUP_FILE" "s3://$R2_BUCKET/amg-library/$BACKUP_FILE" \
+            --endpoint-url "$ENDPOINT" --only-show-errors
+          aws s3api head-object --bucket "$R2_BUCKET" --key "amg-library/$BACKUP_FILE" \
+            --endpoint-url "$ENDPOINT"
 
       - name: Prune backups older than 30 days
         shell: bash
@@ -71,12 +69,12 @@ jobs:
           set -euo pipefail
           CUTOFF="$(date -u -d '30 days ago' +'%Y-%m-%dT%H:%M:%S')"
           ENDPOINT="https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com"
-          "$HOME/.local/bin/aws" s3api list-objects-v2 \
-            --bucket "$R2_BUCKET" --prefix "amg-library/" \
+          aws s3api list-objects-v2 --bucket "$R2_BUCKET" --prefix "amg-library/" \
             --endpoint-url "$ENDPOINT" \
             --query "Contents[?LastModified<='$CUTOFF'].Key" --output text \
             | tr '\t' '\n' | while IFS= read -r key; do
-                [ -z "$key" ] || [ "$key" = "None" ] && continue
-                "$HOME/.local/bin/aws" s3api delete-object \
-                  --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT"
+                if [ -z "$key" ] || [ "$key" = "None" ]; then
+                  continue
+                fi
+                aws s3api delete-object --bucket "$R2_BUCKET" --key "$key" --endpoint-url "$ENDPOINT"
               done
