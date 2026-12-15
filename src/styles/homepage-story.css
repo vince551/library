@@ -1,0 +1,46 @@
+/* AMG Library homepage — institutional storytelling and photographic feature. */
+.home-story-section {
+  position: relative; overflow: hidden; margin: 28px 0; padding: clamp(22px, 4vw, 46px);
+  border: 1px solid rgba(255,255,255,.84); border-radius: 26px;
+  background: radial-gradient(circle at 92% 5%, rgba(16,185,129,.09), transparent 30%), linear-gradient(145deg, rgba(239,249,242,.94), rgba(255,255,255,.78));
+  box-shadow: 0 18px 46px rgba(23,55,45,.07), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.home-story-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:28px; }
+.home-story-heading > div { max-width:690px; }
+.home-story-heading h2 { margin:8px 0 10px; color:#17372d; font-size:clamp(27px,3.4vw,43px); line-height:1.08; letter-spacing:-.055em; text-wrap:balance; }
+.home-story-heading p:not(.eyebrow) { max-width:620px; margin:0; color:#62796d; font-size:14px; line-height:1.8; }
+.home-story-mark { display:grid; place-items:center; flex:0 0 78px; width:78px; height:78px; border:1px solid rgba(8,127,91,.14); border-radius:23px; background:linear-gradient(145deg,#fff,#e7f4eb); color:#075b43; font-size:21px; font-weight:950; letter-spacing:-.08em; box-shadow:0 12px 28px rgba(7,91,67,.09),inset 0 1px 0 #fff; }
+.home-story-mark span { margin-left:2px; color:#10a875; }
+.home-story-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.home-story-card { min-width:0; overflow:hidden; border:1px solid rgba(208,226,215,.9); border-radius:19px; background:rgba(255,255,255,.76); box-shadow:0 10px 26px rgba(23,55,45,.055); transition:transform .22s ease,box-shadow .22s ease; }
+.home-story-card:hover { transform:translateY(-4px); box-shadow:0 18px 34px rgba(23,55,45,.11); }
+.home-story-card img { display:block; width:100%; height:190px; object-fit:cover; background:#e4eee7; }
+.home-story-card-copy { padding:19px 19px 21px; }
+.home-story-card-copy > span { color:#087f5b; font-size:9px; font-weight:850; letter-spacing:.15em; }
+.home-story-card h3 { margin:9px 0 7px; color:#17372d; font-size:19px; line-height:1.2; letter-spacing:-.035em; }
+.home-story-card p { margin:0; color:#687d73; font-size:12px; line-height:1.75; }
+.home-story-link { display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:11px 15px; border:1px solid rgba(8,127,91,.18); border-radius:12px; background:rgba(255,255,255,.72); color:#075b43; font-size:12px; font-weight:800; cursor:pointer; transition:background .18s ease,transform .18s ease; }
+.home-story-link:hover { transform:translateY(-2px); background:#fff; }
+.home-story-link:focus-visible { outline:3px solid rgba(8,127,91,.25); outline-offset:3px; }
+@media(max-width:900px) {
+  .home-story-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-story-card:last-child { grid-column:1/-1; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1fr); }
+  .home-story-card:last-child img { height:100%; min-height:190px; }
+}
+@media(max-width:600px) {
+  .home-story-section { margin:18px 0; padding:19px 15px; border-radius:19px; }
+  .home-story-heading { gap:12px; margin-bottom:19px; }
+  .home-story-heading h2 { font-size:clamp(25px,7.5vw,34px); }
+  .home-story-heading p:not(.eyebrow) { font-size:12px; line-height:1.7; }
+  .home-story-mark { flex-basis:48px; width:48px; height:48px; border-radius:15px; font-size:15px; }
+  .home-story-grid { grid-template-columns:1fr; gap:12px; }
+  .home-story-card:last-child { display:block; grid-column:auto; }
+  .home-story-card img,.home-story-card:last-child img { height:175px; min-height:0; }
+  .home-story-card-copy { padding:16px; }
+  .home-story-card h3 { font-size:18px; }
+  .home-story-link { width:100%; justify-content:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .home-story-card,.home-story-link { transition:none; }
+  .home-story-card:hover,.home-story-link:hover { transform:none; }
+}
