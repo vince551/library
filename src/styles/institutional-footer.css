@@ -62,3 +62,9 @@
 @media(prefers-reduced-motion:reduce) {
   .amg-institutional-footer .footer-link-column button,.amg-institutional-footer .footer-back-top { transition:none; }
 }
+
+.amg-institutional-footer .footer-contact { display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:14px; }
+.amg-institutional-footer .footer-contact a { display:inline-flex; align-items:center; gap:9px; color:#b5cbbd; font-size:11px; text-decoration:none; overflow-wrap:anywhere; transition:color .18s ease; }
+.amg-institutional-footer .footer-contact a > span { width:15px; color:#6ee7b7; text-align:center; }
+.amg-institutional-footer .footer-contact a:hover { color:#6ee7b7; }
+.amg-institutional-footer .footer-contact a:focus-visible { outline:2px solid #6ee7b7; outline-offset:4px; border-radius:4px; }
