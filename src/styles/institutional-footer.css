@@ -68,3 +68,26 @@
 .amg-institutional-footer .footer-contact a > span { width:15px; color:#6ee7b7; text-align:center; }
 .amg-institutional-footer .footer-contact a:hover { color:#6ee7b7; }
 .amg-institutional-footer .footer-contact a:focus-visible { outline:2px solid #6ee7b7; outline-offset:4px; border-radius:4px; }
+
+/* Floating quick-contact actions */
+.amg-floating-contact {
+  position:fixed; right:22px; bottom:24px; z-index:1000;
+  display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+}
+.amg-floating-contact-link {
+  display:inline-flex; align-items:center; justify-content:flex-start; gap:11px;
+  min-height:48px; padding:0 17px 0 13px; border:1px solid rgba(255,255,255,.2);
+  border-radius:999px; color:#f0fdf4; text-decoration:none;
+  background:rgba(8,42,29,.9); box-shadow:0 12px 32px rgba(0,0,0,.24);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.amg-floating-contact-link:hover { transform:translateY(-3px); background:#115c3d; border-color:rgba(110,231,183,.65); }
+.amg-floating-contact-icon { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; background:rgba(110,231,183,.15); color:#6ee7b7; font-size:15px; }
+.amg-floating-contact-label { font-size:12px; font-weight:800; letter-spacing:.01em; }
+.amg-floating-contact-link:focus-visible { outline:3px solid #6ee7b7; outline-offset:4px; }
+@media(max-width:600px) {
+  .amg-floating-contact { right:14px; bottom:16px; gap:8px; }
+  .amg-floating-contact-link { min-height:46px; padding:0 14px 0 11px; }
+}
+@media(prefers-reduced-motion:reduce) { .amg-floating-contact-link { transition:none; } }
