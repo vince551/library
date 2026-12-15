@@ -428,7 +428,7 @@ export function LibraryProvider({ children }) {
     }
   }, [token, refreshPublic, refreshAdmin, showToast]);
 
-  const processUnifiedCode = useCallback(async (rawCode, mode) => {
+  const processUnifiedCode = useCallback(async (rawCode, mode, requestId = null) => {
     const code = String(rawCode || "").trim();
     if (!code) return false;
 
@@ -451,7 +451,7 @@ export function LibraryProvider({ children }) {
         const result = await apiRequest("/loans/issue", {
           token,
           method: "POST",
-          body: { barcode: code, memberId: scanMemberId, dueDays: 14 }
+          body: { barcode: code, memberId: scanMemberId, dueDays: 14, ...(requestId ? { requestId } : {}) }
         });
         resetScanMember();
         await refreshAdmin();
