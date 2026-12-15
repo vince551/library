@@ -677,6 +677,11 @@ export async function completePasswordReset(req, res, next) {
 
     if (!result.rowCount) {
       await client.query("ROLLBACK");
+      await recordSecurityEvent({
+        eventType: "PASSWORD_RESET_REJECTED",
+        req,
+        details: { reason: "invalid_expired_or_used_token" }
+      });
       return res.status(400).json({
         success: false,
         message: "This password reset link is invalid, expired or already used. Request a new link."
