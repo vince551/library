@@ -120,7 +120,13 @@ app.use("/api/settings", settingsRoutes);
 app.use("/api/notifications", notificationRoutes);
 
 app.use((err, req, res, next) => {
-  console.error("API error:", err);
+  // Avoid logging full error objects: database/provider errors can carry SQL details or personal data.
+  console.error("API request failed:", {
+    name: err.name || "Error",
+    code: err.code || null,
+    method: req.method,
+    path: req.path
+  });
 
   if (err.message?.includes("CORS")) {
     return res.status(403).json({
