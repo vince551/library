@@ -11,7 +11,7 @@ const SCAN_MODES = [
   { value: "return-book", label: "Return book (scan copy)" }
 ];
 
-export function AttendanceTab({ active }) {
+export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   const { attendance, attendanceSummary, capacity, scanMemberCode, processUnifiedCode, updateCapacity, resetScanMember } = useLibrary();
   const { showToast } = useToast();
 
@@ -34,6 +34,16 @@ export function AttendanceTab({ active }) {
   useEffect(() => { modeRef.current = mode; }, [mode]);
   useEffect(() => { memberRef.current = scanMemberCode; }, [scanMemberCode]);
   useEffect(() => { setCapacityInput(String(capacity)); }, [capacity]);
+
+  useEffect(() => {
+    if (!active || !handoffRequest) return;
+    setMode("issue-book");
+    setScanning(false);
+    setCode("");
+    setHint("Approved request: " + (handoffRequest.book_title || handoffRequest.bookTitle || "requested book") + " for " + (handoffRequest.user_name || handoffRequest.userName || "the member") + ". Verify the request, scan the member card, then scan the matching copy barcode.");
+    window.requestAnimationFrame(() => codeRef.current?.focus());
+    onHandoffHandled?.();
+  }, [active, handoffRequest, onHandoffHandled]);
 
   // A scanned code is only processed once, even if the detector reports the
   // same value on several consecutive frames.
