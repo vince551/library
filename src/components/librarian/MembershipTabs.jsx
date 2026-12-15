@@ -16,8 +16,8 @@ export function BorrowRequestsTab({active}) {
   return <div id="borrowRequestsTab" className={tabClass(active)}>
     <div className="admin-page-intro"><div><span className="eyebrow">CIRCULATION</span><h3>Borrowing requests</h3><p className="muted">Review member requests and track their processing status.</p></div><span className="admin-result-count">{requests.length} requests</span></div>
     <div className="table-responsive"><table className="data-table">
-      <thead><tr><th>Request #</th><th>Learner</th><th>Book</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
-      <tbody>{requests.length===0?<tr><td colSpan="6">No borrowing requests are available.</td></tr>:requests.map(request=><tr key={request.id}>
+      <thead><tr><th>Request #</th><th>Learner</th><th>Book</th><th>Category</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody>{requests.length===0?<tr><td colSpan="7">No borrowing requests are available.</td></tr>:requests.map(request=><tr key={request.id}>
         <td data-label="Request #"><strong>{request.request_number||"—"}</strong></td><td data-label="Learner">{request.user_name??request.userName??"—"}</td>
         <td data-label="Book">{request.book_title??request.bookTitle??"—"}</td><td data-label="Category">{request.book_category??request.bookCategory??"—"}</td>
         <td data-label="Status">{request.status}</td><td data-label="Actions">{String(request.status).toLowerCase()==="pending"?<><button className="btn btn-sm btn-success" type="button" onClick={()=>processRequest(request.id,"Approved")}>Accept</button><button className="btn btn-sm btn-danger" type="button" onClick={()=>processRequest(request.id,"Declined")}>Decline</button></>:String(request.status).toLowerCase()==="approved"?<span>Approved · Awaiting physical issue</span>:String(request.status).toLowerCase()==="fulfilled"?<span>Issued</span>:String(request.status).toLowerCase()==="declined"?<span>Declined</span>:<span>Processed</span>}</td>
