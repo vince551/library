@@ -8,6 +8,7 @@ import { BooksTab } from "./BooksTab";
 import { AttendanceTab } from "./AttendanceTab";
 import { EbooksTab, NewsAdminTab } from "./ContentTabs";
 import { StatisticsTab } from "./StatisticsTab";
+import { SecurityCenterTab } from "./SecurityCenterTab";
 
 const MODULES = [
   { id:"overview",title:"Dashboard",icon:"grid",group:"workspace" },
@@ -19,14 +20,15 @@ const MODULES = [
   { id:"ebooksTab",title:"E-Library",icon:"library",group:"collection",countKey:"ebooks" },
   { id:"attendanceTab",title:"Attendance",icon:"calendar-check",group:"operations",countKey:"inside" },
   { id:"newsAdminTab",title:"News & events",icon:"newspaper",group:"operations" },
-  { id:"statisticsTab",title:"Insights & Reports",icon:"chart",group:"operations" }
+  { id:"statisticsTab",title:"Insights & Reports",icon:"chart",group:"operations" },
+  { id:"securityCenterTab",title:"Security & Audit",icon:"shield",group:"operations" }
 ];
 const MODULE_TITLES=Object.fromEntries(MODULES.map(item=>[item.id,item.title]));
 const GROUPS=[{id:"workspace",label:"LIBRARY"},{id:"collection",label:"COLLECTION"},{id:"operations",label:"MANAGEMENT"}];
 const formatToday=()=>new Intl.DateTimeFormat("en-KE",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
 
 function NavIcon({name}) {
-  const paths={grid:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,users:<><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,book:<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></>,card:<><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.7-1.5 3.3-1.5 4 0M13 10h5M13 14h5"/></>,check:<><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 11 2 2 5-5M8 17h8"/></>,swap:<><path d="m16 3 4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></>,calendar:<><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-13 5 2 2 4-4"/></>,news:<><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></>,chart:<><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-7"/></>,library:<><path d="M4 5.5 8 3l4 2.5L8 8 4 5.5ZM4 12l4-2.5 4 2.5L8 14.5 4 12ZM4 18.5 8 16l4 2.5L8 21l-4-2.5ZM14 5h6M14 12h6M14 19h6"/></>};
+  const paths={grid:<><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></>,users:<><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>,book:<><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></>,card:<><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M6 16c.7-1.5 3.3-1.5 4 0M13 10h5M13 14h5"/></>,check:<><rect x="4" y="3" width="16" height="18" rx="2"/><path d="m8 11 2 2 5-5M8 17h8"/></>,swap:<><path d="m16 3 4 4-4 4M4 7h16M8 21l-4-4 4-4M20 17H4"/></>,calendar:<><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-13 5 2 2 4-4"/></>,news:<><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></>,chart:<><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-7"/></>,shield:<><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,library:<><path d="M4 5.5 8 3l4 2.5L8 8 4 5.5ZM4 12l4-2.5 4 2.5L8 14.5 4 12ZM4 18.5 8 16l4 2.5L8 21l-4-2.5ZM14 5h6M14 12h6M14 19h6"/></>};
   const key=name==="book-open"?"book":name==="id-card"?"card":name==="clipboard-check"?"check":name==="arrow-left-right"?"swap":name==="calendar-check"?"calendar":name==="newspaper"?"news":name;
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[key]||paths.grid}</g></svg>;
 }
@@ -102,6 +104,7 @@ export function Desk({active}) {
       case "ebooksTab":return <EbooksTab active/>;
       case "newsAdminTab":return <NewsAdminTab active/>;
       case "statisticsTab":return <StatisticsTab active/>;
+      case "securityCenterTab":return <SecurityCenterTab active/>;
       default:return null;
     }
   };
