@@ -12,6 +12,7 @@ import { GallerySection } from "./components/GallerySection";
 import { AuthModal } from "./components/AuthModal";
 import { Desk } from "./components/librarian/Desk";
 import { FloatingThemeToggle } from "./components/FloatingThemeToggle";
+import "./styles/institutional-footer.css";
 
 // Capture and immediately remove password-reset credentials from the address bar.
 // New reset links use the URL fragment; legacy query-string links are scrubbed too.
