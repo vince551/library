@@ -39,9 +39,18 @@ jobs:
           done
 
       - name: Install backup tools
+        shell: bash
         run: |
+          set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y age awscli
+          sudo apt-get install -y awscli curl
+          AGE_VERSION="1.4.0"
+          AGE_ARCHIVE="age-v${AGE_VERSION}-linux-amd64.tar.gz"
+          AGE_SHA256="63d2f666efd5456eff86c956449ecb322f2b6eb6c5a5af4714ebb318650867cd"
+          curl -fsSLo "/tmp/$AGE_ARCHIVE" "https://github.com/FiloSottile/age/releases/download/v${AGE_VERSION}/${AGE_ARCHIVE}"
+          echo "${AGE_SHA256}  /tmp/${AGE_ARCHIVE}" | sha256sum --check
+          sudo tar -xzf "/tmp/$AGE_ARCHIVE" -C /usr/local/bin --strip-components=1 age/age age/age-keygen age/age-inspect
+          age --version
 
       - name: Create encrypted PostgreSQL dump
         shell: bash
