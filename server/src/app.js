@@ -40,6 +40,7 @@ const allowedOrigins = new Set([
   "https://amg.free.je",
   "https://libra-dusky.vercel.app",
   "https://amg-library-frontend.vercel.app",
+  "https://amg-library-frontend-6veam61gh-v667225s-projects.vercel.app",
   "https://amg-library-frontend-6xsrkpkns-v667225s-projects.vercel.app",
   "https://amg-library-frontend-r6egscyd3-v667225s-projects.vercel.app",
   "https://amg-library-frontend-m221wcgcs-v667225s-projects.vercel.app",
@@ -51,15 +52,9 @@ const allowedOrigins = new Set([
 
 function isAllowedOrigin(origin) {
   if (!origin) return false;
-  if (allowedOrigins.has(origin)) return true;
-  try {
-    const parsed = new URL(origin);
-    return parsed.protocol === "https:" &&
-      parsed.hostname.startsWith("amg-library-frontend-") &&
-      parsed.hostname.endsWith("-v667225s-projects.vercel.app");
-  } catch {
-    return false;
-  }
+  // Trust only explicitly configured origins. Do not trust every Vercel
+  // preview deployment for this project: preview code is not production code.
+  return allowedOrigins.has(origin);
 }
 
 app.use(cors({
