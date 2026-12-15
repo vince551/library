@@ -13,7 +13,15 @@ export async function authenticate(req, res, next) {
       .map(part => part.trim())
       .find(part => part.startsWith("amg_session="))
       ?.slice("amg_session=".length);
-    const token = cookieToken ? decodeURIComponent(cookieToken) : "";
+    let token = "";
+    try {
+      token = cookieToken ? decodeURIComponent(cookieToken) : "";
+    } catch {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired session."
+      });
+    }
 
     if (!token) {
       return res.status(401).json({
