@@ -11,16 +11,20 @@ const memberStatus=member=>{
   return "Unknown";
 };
 
-export function BorrowRequestsTab({active}) {
+export function BorrowRequestsTab({active,onOpenIssueDesk}) {
   const {requests,processRequest}=useLibrary();
   return <div id="borrowRequestsTab" className={tabClass(active)}>
-    <div className="admin-page-intro"><div><span className="eyebrow">CIRCULATION</span><h3>Borrowing requests</h3><p className="muted">Review member requests and track their processing status.</p></div><span className="admin-result-count">{requests.length} requests</span></div>
+    <div className="admin-page-intro"><div><span className="eyebrow">CIRCULATION</span><h3>Borrowing requests</h3><p className="muted">Review member requests, approve eligible loans and send approved requests to the issue desk.</p></div><span className="admin-result-count">{requests.length} requests</span></div>
     <div className="table-responsive"><table className="data-table">
       <thead><tr><th>Request #</th><th>Learner</th><th>Book</th><th>Category</th><th>Requested</th><th>Status</th><th>Actions</th></tr></thead>
       <tbody>{requests.length===0?<tr><td colSpan="7">No borrowing requests are available.</td></tr>:requests.map(request=><tr key={request.id}>
-        <td data-label="Request #"><strong>{request.request_number||"—"}</strong></td><td data-label="Learner">{request.user_name??request.userName??"—"}</td>
-        <td data-label="Book">{request.book_title??request.bookTitle??"—"}</td><td data-label="Category">{request.book_category??request.bookCategory??"—"}</td>
-        <td data-label="Status">{request.status}</td><td data-label="Actions">{String(request.status).toLowerCase()==="pending"?<><button className="btn btn-sm btn-success" type="button" onClick={()=>processRequest(request.id,"Approved")}>Accept</button><button className="btn btn-sm btn-danger" type="button" onClick={()=>processRequest(request.id,"Declined")}>Decline</button></>:String(request.status).toLowerCase()==="approved"?<span>Approved · Awaiting physical issue</span>:String(request.status).toLowerCase()==="fulfilled"?<span>Issued</span>:String(request.status).toLowerCase()==="declined"?<span>Declined</span>:<span>Processed</span>}</td>
+        <td data-label="Request #"><strong>{request.request_number||"—"}</strong></td>
+        <td data-label="Learner">{request.user_name??request.userName??"—"}</td>
+        <td data-label="Book">{request.book_title??request.bookTitle??"—"}</td>
+        <td data-label="Category">{request.book_category??request.bookCategory??"—"}</td>
+        <td data-label="Requested">{request.created_at?new Date(request.created_at).toLocaleDateString("en-KE"):"—"}</td>
+        <td data-label="Status"><span className={"circulation-status is-"+String(request.status||"pending").toLowerCase()}>{String(request.status||"pending").replace(/^./,value=>value.toUpperCase())}</span></td>
+        <td data-label="Actions">{String(request.status).toLowerCase()==="pending"?<div className="circulation-request-actions"><button className="btn btn-sm btn-success" type="button" onClick={()=>processRequest(request.id,"Approved")}>Approve</button><button className="btn btn-sm btn-danger" type="button" onClick={()=>processRequest(request.id,"Declined")}>Decline</button></div>:String(request.status).toLowerCase()==="approved"?<div className="circulation-request-actions"><span>Awaiting issue</span><button className="btn btn-sm btn-primary" type="button" onClick={()=>onOpenIssueDesk?.(request)}>Open issue desk</button></div>:String(request.status).toLowerCase()==="fulfilled"?<span>Issued to member</span>:String(request.status).toLowerCase()==="declined"?<span>Request declined</span>:<span>Processed</span>}</td>
       </tr>)}</tbody>
     </table></div>
   </div>;
