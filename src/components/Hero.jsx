@@ -66,8 +66,8 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
 
         <div className="hero-gallery" ref={galleryRef} aria-label="Learning at AMG Library">
           <img src="/images/learn.jpg" alt="Learners discovering new knowledge" fetchPriority="high" onError={event => { event.currentTarget.style.display = "none"; }} />
-          <img src="/images/soma.jpg" alt="Reading and study resources" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
-          <img src="/images/toto.jpg" alt="Learning for young readers" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
+          <img src="https://raw.githubusercontent.com/vince551/library/main/images/library.jpg.jpeg" alt="Learners reading and studying inside the AMG Library" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
+          <img src="https://raw.githubusercontent.com/vince551/library/main/images/toto.jpg.jpeg" alt="AMG Library learners taking part in a study session" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
           <div className="hero-image-note">
             <span className="hero-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></svg></span>
             <span><strong>Every page opens a possibility.</strong><small>Learn · Discover · Grow</small></span>
