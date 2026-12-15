@@ -121,9 +121,41 @@ function Shell() {
       <MemoGallerySection active={section === "momentsSection"} />
     </main> : null}
     <MemoDesk active={section === "librarianSection" && librarian} />
-    {section !== "librarianSection" ? <footer className="site-footer">
-      <span>© {new Date().getFullYear()} AMG Library</span>
-      <span>Learn. Discover. Grow.</span>
+    {section !== "librarianSection" ? <footer className="site-footer amg-institutional-footer">
+      <div className="footer-main">
+        <div className="footer-brand-column">
+          <button className="footer-brand" type="button" onClick={() => showSection("heroSection")} aria-label="AMG Library home">
+            <img src="/images/logo.jpg" alt="" onError={event => { event.currentTarget.style.display = "none"; }} />
+            <span>AMG <b>LIBRARY KIBRA</b></span>
+          </button>
+          <p>A welcoming place to read, discover knowledge and grow — supporting learners from PP to university and beyond.</p>
+          <span className="footer-location"><span aria-hidden="true">⌖</span> Kibra, Nairobi, Kenya</span>
+        </div>
+        <div className="footer-link-column">
+          <h2>Explore</h2>
+          <button type="button" onClick={() => showSection("heroSection")}>Home</button>
+          <button type="button" onClick={() => showSection("libShelfSection")}>Library catalogue</button>
+          <button type="button" onClick={() => showSection("newsSection")}>News &amp; Events</button>
+          <button type="button" onClick={() => showSection("momentsSection")}>Library Moments</button>
+        </div>
+        <div className="footer-link-column">
+          <h2>Our community</h2>
+          <button type="button" onClick={() => showSection("heroSection")}>About AMG Library</button>
+          <button type="button" onClick={() => showSection("momentsSection")}>Activities &amp; achievements</button>
+          <button type="button" onClick={() => openAuth("register")}>Become a member</button>
+          <button type="button" onClick={() => openAuth("login")}>Learner sign in</button>
+        </div>
+        <div className="footer-note-column">
+          <span className="footer-note-mark" aria-hidden="true">AMG</span>
+          <h2>Learn. Discover. Grow.</h2>
+          <p>Every learner deserves the opportunity to discover what knowledge can make possible.</p>
+          <button type="button" className="footer-back-top" onClick={() => { showSection("heroSection"); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top ↑</button>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} AMG Library. All rights reserved.</span>
+        <span>Knowledge for every learner.</span>
+      </div>
     </footer> : null}
     <AuthModal initialResetToken={INITIAL_RESET_TOKEN} open={authOpen} mode={authMode} onClose={() => setAuthOpen(false)} onModeChange={setAuthMode} />
     <FloatingThemeToggle />
