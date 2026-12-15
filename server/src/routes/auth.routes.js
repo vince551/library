@@ -16,6 +16,15 @@ import { authenticate } from "../middleware/auth.middleware.js";
 
 const router = Router();
 
+// Authentication endpoints return account and recovery information.
+// Do not allow those responses to be stored by browsers or shared caches.
+router.use((req, res, next) => {
+  res.set("Cache-Control", "no-store, private, max-age=0");
+  res.set("Pragma", "no-cache");
+  res.set("Expires", "0");
+  next();
+});
+
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
