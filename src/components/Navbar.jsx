@@ -20,6 +20,7 @@ export function Navbar({ section, onNavigate, onOpenAuth }) {
   const indicatorRef = useRef(null);
   const dropdownRef = useRef(null);
   const toggleRef = useRef(null);
+  const wasMobileOpen = useRef(false);
   const buttonRefs = useRef({});
 
   useEffect(() => {
@@ -60,9 +61,10 @@ export function Navbar({ section, onNavigate, onOpenAuth }) {
     if (mobileOpen) {
       const firstLink = navRef.current?.querySelector(".nav-btn");
       firstLink?.focus();
-    } else if (window.matchMedia("(max-width: 680px)").matches) {
+    } else if (wasMobileOpen.current && window.matchMedia("(max-width: 680px)").matches) {
       toggleRef.current?.focus();
     }
+    wasMobileOpen.current = mobileOpen;
   }, [mobileOpen]);
 
   useEffect(() => {
