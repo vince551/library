@@ -82,7 +82,7 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
       </div>
 
       <div className="amg-counter-strip" aria-label="AMG Library at a glance">
-        <AnimatedCounter value={books.length} label="Books in catalogue" />
+        <AnimatedCounter value={books.length + ebooks.length} label="Library resources" />
         <AnimatedCounter value={LEVELS.length} label="Learning stages" />
         <AnimatedCounter value={JOURNEY.length} label="Steps to get started" />
       </div>
