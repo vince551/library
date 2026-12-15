@@ -15,6 +15,7 @@ import "./styles/learner-sidebar.css";
 import "./styles/learner-librarian-theme.css";
 import "./styles/ebook-reader.css";
 import "./styles/whole-site-responsive.css";
+import "./styles/catalogue-premium.css";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(<App />);
