@@ -24,7 +24,7 @@
 .moment-close { top: 18px; right: 22px; width: 44px; height: 44px; font-size: 30px; }
 .moment-arrow { top: 50%; width: 46px; height: 46px; font-size: 34px; transform: translateY(-50%); }
 .moment-prev { left: 18px; } .moment-next { right: 18px; }
-.about-photo-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 24px; }
+.about-photo-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
 .about-photo-card { overflow: hidden; border-radius: 18px; background: rgba(16,185,129,.07); }
 .about-photo-card img { display: block; width: 100%; height: 220px; object-fit: cover; }
 .about-photo-card div { padding: 14px 16px; }
