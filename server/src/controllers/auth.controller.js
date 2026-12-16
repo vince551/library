@@ -4,6 +4,7 @@ import { randomUUID, randomBytes, createHash } from "node:crypto";
 import { z } from "zod";
 import { pool } from "../config/database.js";
 import { nextAmgNumber } from "../domain/amg-numbering.js";
+import { membershipVerificationUrl } from "../domain/membership-verification.js";
 import { notifyActiveLibrarians } from "../services/notification.service.js";
 
 
@@ -348,7 +349,8 @@ export async function login(req, res, next) {
         guardian_relation: user.guardian_relation,
         guardian_phone: user.guardian_phone,
         avatar_choice: user.avatar_choice,
-        photoURL: await signedProfilePhoto(user.photo_storage_key).catch(() => "")
+        photoURL: await signedProfilePhoto(user.photo_storage_key).catch(() => ""),
+        verificationUrl: membershipVerificationUrl(user.membership_number)
       }
     });
   } catch (error) {
@@ -433,7 +435,8 @@ export async function getMe(req, res) {
       guardian_relation: req.user.guardian_relation,
       guardian_phone: req.user.guardian_phone,
       avatar_choice: req.user.avatar_choice,
-      photoURL: await signedProfilePhoto(req.user.photo_storage_key).catch(() => "")
+      photoURL: await signedProfilePhoto(req.user.photo_storage_key).catch(() => ""),
+      verificationUrl: membershipVerificationUrl(req.user.membership_number)
     }
   });
 }
