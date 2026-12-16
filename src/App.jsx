@@ -11,6 +11,7 @@ import { NewsSection } from "./components/NewsSection";
 import { GallerySection } from "./components/GallerySection";
 import { AuthModal } from "./components/AuthModal";
 import { Desk } from "./components/librarian/Desk";
+import { MembershipVerificationPage } from "./components/MembershipVerificationPage";
 import "./styles/institutional-footer.css";
 
 // Capture and immediately remove password-reset credentials from the address bar.
