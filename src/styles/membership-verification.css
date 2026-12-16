@@ -1,0 +1,32 @@
+.amg-verification-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+  background: radial-gradient(circle at 15% 10%, rgba(16,185,129,.12), transparent 34%), #f3f8f5;
+  color: #183b2d;
+}
+.amg-verification-card {
+  width: min(100%, 540px);
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid rgba(31,91,66,.13);
+  border-radius: 24px;
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 24px 70px rgba(20,58,42,.12);
+}
+.amg-verification-logo { display:block; width:64px; height:64px; object-fit:contain; border-radius:14px; margin-bottom:18px; }
+.amg-verification-eyebrow { color:#16835a; font-size:10px; font-weight:850; letter-spacing:.16em; }
+.amg-verification-card h1 { margin:8px 0 20px; color:#164b35; font-size:clamp(25px,5vw,34px); line-height:1.12; }
+.amg-verification-message { color:#60766a; }
+.amg-verification-result { padding:16px 18px; border-radius:14px; margin:18px 0; }
+.amg-verification-result strong { display:block; font-size:15px; }
+.amg-verification-result p { margin:6px 0 0; font-size:13px; line-height:1.5; }
+.amg-verification-result.is-active { background:#e8f7ef; color:#11633e; border:1px solid #bce8cf; }
+.amg-verification-result.is-inactive,.amg-verification-result.is-invalid { background:#fff1ed; color:#9a3412; border:1px solid #fed7c8; }
+.amg-verification-details { margin:22px 0; }
+.amg-verification-details div { display:flex; justify-content:space-between; gap:18px; padding:12px 0; border-bottom:1px solid #e7eee9; }
+.amg-verification-details dt { color:#718378; font-size:12px; }
+.amg-verification-details dd { margin:0; color:#244a38; font-size:13px; font-weight:750; text-align:right; overflow-wrap:anywhere; }
+.amg-verification-footnote { color:#718378; font-size:11px; line-height:1.6; }
+.amg-verification-home { display:inline-flex; margin-top:14px; color:#08764c; font-size:13px; font-weight:800; text-decoration:none; }
+.amg-verification-home:hover { text-decoration:underline; }
