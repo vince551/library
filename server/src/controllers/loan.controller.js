@@ -428,6 +428,7 @@ export async function getMyLoans(req, res, next) {
     const result = await pool.query(
       `SELECT l.id, l.loan_number, l.issued_at, l.issued_at AS created_at, l.due_at, l.returned_at,
               l.status,
+              l.renewals_used,
               b.title, b.title AS book_title, b.author, bc.barcode
        FROM loans l
        JOIN book_copies bc ON bc.id = l.copy_id
@@ -507,5 +508,76 @@ export async function getActiveLoanByBarcode(req, res, next) {
     return res.json({ success: true, loan: withEffectiveLoanStatus(result.rows[0]) });
   } catch (error) {
     next(error);
+  }
+}
+
+
+// Allow a member to renew their own active loan, up to two times.
+export async function renewMyLoan(req, res, next) {
+  const parsed = z.string().uuid().safeParse(req.params.loanId);
+  if (!parsed.success) return res.status(400).json({ success: false, message: "Invalid loan reference." });
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await client.query(
+      `SELECT l.*, bc.book_id, b.title
+       FROM loans l
+       JOIN book_copies bc ON bc.id = l.copy_id
+       JOIN books b ON b.id = bc.book_id
+       WHERE l.id = $1 AND l.member_id = $2
+       FOR UPDATE OF l, bc`,
+      [parsed.data, req.user.id]
+    );
+    if (!result.rowCount) {
+      await client.query("ROLLBACK");
+      return res.status(404).json({ success: false, message: "This loan was not found in your account." });
+    }
+    const loan = result.rows[0];
+    if (loan.status !== "active" || new Date(loan.due_at).getTime() < Date.now()) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ success: false, message: "Only loans that are still within their due date can be renewed. Please contact the librarian about overdue books." });
+    }
+    if (Number(loan.renewals_used || 0) >= 2) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ success: false, message: "This loan has reached its two-renewal limit." });
+    }
+    const waiting = await client.query(
+      "SELECT 1 FROM reservations WHERE book_id = $1 AND status = 'pending' AND member_id <> $2 LIMIT 1",
+      [loan.book_id, req.user.id]
+    );
+    if (waiting.rowCount) {
+      await client.query("ROLLBACK");
+      return res.status(409).json({ success: false, message: "Another learner is waiting for this title, so it cannot be renewed." });
+    }
+    const updated = await client.query(
+      `UPDATE loans
+       SET due_at = due_at + INTERVAL '14 days',
+           renewals_used = renewals_used + 1,
+           renewed_at = NOW()
+       WHERE id = $1
+       RETURNING id, loan_number, due_at, renewals_used, renewed_at, status`,
+      [loan.id]
+    );
+    await client.query(
+      `INSERT INTO audit_logs (user_id, action, entity_type, entity_id, details)
+       VALUES ($1, 'LOAN_RENEWED', 'loan', $2, $3::jsonb)`,
+      [req.user.id, loan.id, JSON.stringify({ title: loan.title, dueAt: updated.rows[0].due_at, renewalsUsed: updated.rows[0].renewals_used })]
+    );
+    await client.query("COMMIT");
+    try {
+      await createNotification(pool, {
+        userId: req.user.id, type: "loan_renewed", title: "Loan renewed",
+        message: `“${loan.title}” is now due on ${new Date(updated.rows[0].due_at).toLocaleDateString("en-KE")}.`,
+        link: "profileSection", entityType: "loan", entityId: loan.id
+      });
+    } catch (notificationError) {
+      console.error("Could not create loan-renewal notification:", notificationError.message);
+    }
+    return res.json({ success: true, message: "Your loan has been renewed for 14 days.", loan: updated.rows[0] });
+  } catch (error) {
+    await client.query("ROLLBACK").catch(() => {});
+    return next(error);
+  } finally {
+    client.release();
   }
 }
