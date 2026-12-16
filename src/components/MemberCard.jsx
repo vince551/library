@@ -50,7 +50,7 @@ export const MemberCard = forwardRef(function MemberCard({ profile, className = 
           </div>
           <div className="amg-front-qr">
             <span>SCAN MEMBER ID</span>
-            {libraryNumber ? <QrCode value={libraryNumber} size={92} /> : <div className="amg-qr-pending">ID PENDING</div>}
+            {libraryNumber ? <QrCode value={!isStaff && profile?.verificationUrl ? profile.verificationUrl : libraryNumber} size={92} /> : <div className="amg-qr-pending">ID PENDING</div>}
             <small>AMG · {libraryNumber || "MEMBER"}</small>
           </div>
         </div>
