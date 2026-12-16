@@ -25,6 +25,7 @@ function toProfile(user) {
     email: user.email || "",
     loginCode: user.login_code || user.loginCode || "",
     libraryNumber: user.membership_number || user.membershipNumber || "",
+    verificationUrl: user.verificationUrl || "",
     eduLevel: user.edu_level || user.eduLevel || "Member",
     studyLevel: user.study_level || user.studyLevel || "Library member",
     school: user.school || "",
