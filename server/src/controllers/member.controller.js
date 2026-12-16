@@ -3,6 +3,62 @@ import { z } from "zod";
 import { pool } from "../config/database.js";
 import { nextAmgNumber } from "../domain/amg-numbering.js";
 import { createNotification } from "../services/notification.service.js";
+import { isValidMembershipSignature } from "../domain/membership-verification.js";
+
+
+/**
+ * Public, read-only membership check. The signed QR prevents callers from
+ * enumerating sequential membership numbers. Only card-safe fields are returned.
+ */
+export async function verifyMembership(req, res, next) {
+  const membershipNumber = String(req.query.membership || "").trim();
+  const signature = String(req.query.signature || "").trim();
+
+  res.set("Cache-Control", "no-store, private, max-age=0");
+  res.set("Pragma", "no-cache");
+
+  if (!/^AMG-M-[A-Z0-9-]{1,32}$/i.test(membershipNumber) ||
+      !isValidMembershipSignature(membershipNumber, signature)) {
+    return res.status(404).json({ success: false, message: "This membership card could not be verified." });
+  }
+
+  try {
+    const result = await pool.query(
+      `SELECT u.full_name, u.status, mp.membership_number, mp.approved_at
+       FROM users u
+       JOIN member_profiles mp ON mp.user_id = u.id
+       WHERE mp.membership_number = $1 AND u.role = 'member'
+       LIMIT 1`,
+      [membershipNumber]
+    );
+
+    if (!result.rowCount) {
+      return res.status(404).json({ success: false, message: "This membership card could not be verified." });
+    }
+
+    const member = result.rows[0];
+    const status = String(member.status || "unknown").toLowerCase();
+    return res.json({
+      success: true,
+      verified: status === "active",
+      membership: {
+        fullName: member.full_name,
+        membershipNumber: member.membership_number,
+        status,
+        issuedAt: member.approved_at
+      },
+      message: status === "active"
+        ? "This is a valid, active AMG Library membership."
+        : status === "suspended"
+          ? "This membership is suspended. Please contact the librarian."
+          : status === "expired"
+            ? "This membership has expired."
+            : "This membership is not currently active."
+    });
+  } catch (error) {
+    next(error);
+  }
+}
 
 // List and search members.
 export async function getMembers(req, res, next) {
