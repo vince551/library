@@ -63,7 +63,7 @@ const FILTERS = ["All moments", "Activities & Events", "Awards & Achievements"];
 
 export function GallerySection({ active, posts = [] }) {
   const publishedMoments = useMemo(() => posts.filter(post => post.type === "moment").map((post, index) => ({
-    id: post.id, src: post.imageUrl || "", category: post.category || "Library Moments",
+    id: post.id, src: post.imageUrl || MOMENTS[index % MOMENTS.length].src, category: post.category || "Library Moments",
     label: post.featured ? "FEATURED LIBRARY STORY" : "FROM THE AMG COMMUNITY",
     title: post.title, cardTitle: post.title, story: post.body, excerpt: post.excerpt || "",
     alt: post.title, number: String(index + 1).padStart(2, "0"), featured: post.featured
