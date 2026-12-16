@@ -371,3 +371,18 @@
     transform: none;
   }
 }
+
+/* Editorial media treatment for photo-led library updates. */
+#newsSection .announcement-card-image {
+  display:block;
+  width:100%;
+  max-height:230px;
+  margin:0 0 18px;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:13px;
+  background:#e8f1eb;
+}
+@media(max-width:760px) {
+  #newsSection .announcement-card-image { max-height:190px; margin-bottom:14px; border-radius:11px; }
+}
