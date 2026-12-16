@@ -3,10 +3,10 @@ import { useAuth } from "../store/AuthProvider";
 import { NotificationBell } from "./NotificationBell";
 
 const ITEMS = [
-  { id: "heroSection", label: "Overview", icon: "⌂" },
-  { id: "libShelfSection", label: "Lib Shelf", icon: "▤" },
-  { id: "profileSection", label: "My Borrowing & Card", icon: "▣" },
-  { id: "newsSection", label: "News & Events", icon: "◷" }
+  { id: "heroSection", label: "Overview" },
+  { id: "libShelfSection", label: "Library Catalogue" },
+  { id: "profileSection", label: "Membership & Loans" },
+  { id: "newsSection", label: "News & Events" }
 ];
 
 export function LearnerSidebar({ section, onNavigate }) {
@@ -14,7 +14,7 @@ export function LearnerSidebar({ section, onNavigate }) {
   const [open, setOpen] = useState(false);
   const avatarInput = useRef(null);
   const name = profile?.fullName || user?.full_name || "AMG Learner";
-  const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
+  const initials = name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
   const navigate = id => { setOpen(false); onNavigate(id); };
   const openProfileEditor = () => {
     setOpen(false);
@@ -36,15 +36,15 @@ export function LearnerSidebar({ section, onNavigate }) {
         <img className="amg-sidebar-logo" src="/images/logo.jpg" alt="AMG Library" />
         <span><strong>AMG LIBRARY</strong><small>KIBRA · LEARNER SPACE</small></span>
       </button>
-      <div className="amg-sidebar-label">YOUR WORKSPACE</div>
-      <nav className="amg-sidebar-nav">
+      <div className="amg-sidebar-label">LEARNER MENU</div>
+      <nav className="amg-sidebar-nav" aria-label="Learner menu">
         {ITEMS.map(item => <button key={item.id} type="button" className={section === item.id ? "active" : ""} aria-current={section === item.id ? "page" : undefined} onClick={() => navigate(item.id)}>
-          <span className="amg-sidebar-icon" aria-hidden="true">{item.icon}</span><span>{item.label}</span>{section === item.id ? <i aria-hidden="true"/> : null}
+          <span>{item.label}</span>{section === item.id ? <i aria-hidden="true"/> : null}
         </button>)}
       </nav>
       <div className="amg-sidebar-bottom">
         <div className="amg-sidebar-member"><button type="button" className="amg-sidebar-avatar" aria-label="Edit your profile" onClick={openProfileEditor}>{avatar}</button><span><strong>{name}</strong><small>{profile?.isApproved ? "Approved member" : "Membership pending"}</small></span></div>
-        <button type="button" className="amg-sidebar-logout" onClick={() => void logout()}><span aria-hidden="true">↪</span> Sign out</button>
+        <button type="button" className="amg-sidebar-logout" onClick={() => void logout()}>Sign out</button>
       </div>
     </aside>
     {open ? <button type="button" className="amg-sidebar-scrim" aria-label="Close navigation" onClick={() => setOpen(false)}/> : null}
@@ -65,7 +65,6 @@ export function LearnerSidebar({ section, onNavigate }) {
         <NotificationBell onNavigate={navigate}/>
         <div className="amg-top-profile">
           <button type="button" className="amg-top-avatar" aria-label="Change profile photo" onClick={() => avatarInput.current?.click()}>{avatar}</button>
-
         </div>
       </div>
     </header>
