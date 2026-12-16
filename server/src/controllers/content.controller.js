@@ -13,7 +13,7 @@ const postSchema = z.object({
   date: z.union([validDate, z.null()]).optional(),
   category: z.string().trim().max(80).optional(),
   excerpt: z.string().trim().max(280).optional(),
-  imageUrl: z.union([z.string().url().max(2000), z.literal("")]).optional(),
+  imageUrl: z.union([z.string().url().max(2000).refine(value => { try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; } }), z.literal("")]).optional(),
   featured: z.boolean().optional()
 });
 
