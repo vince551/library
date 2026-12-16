@@ -699,14 +699,14 @@ export function LibraryProvider({ children }) {
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
-    publishNews, deletePost
+    publishNews, updatePost, deletePost
   }), [
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
     myRequests, myLoans, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
-    publishNews, deletePost
+    publishNews, updatePost, deletePost
   ]);
 
   return <LibraryContext.Provider value={value}>{children}</LibraryContext.Provider>;
