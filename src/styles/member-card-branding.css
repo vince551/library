@@ -291,3 +291,43 @@
 @media(max-width:380px){
   #profileSection .card-actions{grid-template-columns:1fr}
 }
+
+
+/* Final card refinements: prevent header collisions and protect field legibility. */
+#profileSection .amg-card-pair .amg-front-top {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.25fr) auto;
+  gap: clamp(6px,1.1vw,14px);
+  min-width: 0;
+}
+#profileSection .amg-card-pair .amg-front-brand,
+#profileSection .amg-card-pair .amg-front-title,
+#profileSection .amg-card-pair .amg-front-details { min-width: 0; }
+#profileSection .amg-card-pair .amg-brand-copy { min-width: 0; }
+#profileSection .amg-card-pair .amg-brand-copy strong,
+#profileSection .amg-card-pair .amg-brand-copy small { overflow: hidden; text-overflow: ellipsis; }
+#profileSection .amg-card-pair .amg-front-title strong {
+  white-space: normal;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#profileSection .amg-card-pair .amg-front-title small { line-height: 1.2; }
+#profileSection .amg-card-pair .amg-id-status { white-space: nowrap; }
+#profileSection .amg-card-pair .amg-front-main {
+  grid-template-columns: minmax(88px,19%) minmax(0,1fr) minmax(94px,18%);
+}
+#profileSection .amg-card-pair .amg-front-portrait { min-height: 0; }
+#profileSection .amg-card-pair .amg-front-qr .qr-holder { max-width: 100%; }
+#profileSection .amg-card-pair .amg-front-dates { min-width: 0; }
+#profileSection .amg-card-pair .amg-front-dates strong { overflow-wrap: anywhere; }
+#profileSection .amg-card-pair .amg-back-info { gap: clamp(6px,1vw,12px); }
+#profileSection .amg-card-pair .amg-back-guidelines { min-width: 0; }
+#profileSection .amg-card-pair .amg-back-guidelines li { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  #profileSection .amg-card-pair .amg-front-top {
+    grid-template-columns: minmax(0,1fr) minmax(0,1.1fr) auto;
+    gap: 4px;
+  }
+  #profileSection .amg-card-pair .amg-front-main {
+    grid-template-columns: minmax(72px,19%) minmax(0,1fr) minmax(78px,17%);
+  }
+}
