@@ -19,7 +19,7 @@ export function isValidMembershipSignature(number, signature) {
 
 export function membershipVerificationUrl(number) {
   if (!number) return "";
-  const frontend = (process.env.FRONTEND_URL || "https://amg-library-frontend.vercel.app").split(",")[0].trim().replace(/\\/+$/, "");
+  const frontend = (process.env.FRONTEND_URL || "https://amg-library-frontend.vercel.app").split(",")[0].trim().replace(/\/+$/, "");
   const params = new URLSearchParams({ membership: String(number), signature: signMembershipNumber(number) });
   return frontend + "/verify-membership?" + params.toString();
 }
