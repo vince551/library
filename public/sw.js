@@ -1,7 +1,7 @@
 const CACHE_PREFIX = "amg-library-pwa";
 // Bump cache versions to retire stale app-shell and asset entries after releases.
-const APP_CACHE = `${CACHE_PREFIX}-shell-v2`;
-const ASSET_CACHE = `${CACHE_PREFIX}-assets-v2`;
+const APP_CACHE = `${CACHE_PREFIX}-shell-v3`;
+const ASSET_CACHE = `${CACHE_PREFIX}-assets-v3`;
 const APP_SHELL = ["/", "/images/logo.png"];
 
 self.addEventListener("install", (event) => {
