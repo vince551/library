@@ -331,3 +331,20 @@
     grid-template-columns: minmax(72px,19%) minmax(0,1fr) minmax(78px,17%);
   }
 }
+
+
+/* QR generation state: keep the card intentional while the code is prepared. */
+.amg-card-pair .amg-front-qr .qr-holder {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.amg-card-pair .amg-front-qr .qr-status {
+  display: block;
+  max-width: 100%;
+  color: #668198;
+  font-size: 6px;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+}
