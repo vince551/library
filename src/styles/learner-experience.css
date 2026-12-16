@@ -192,3 +192,12 @@ body:has(.learner-experience){background:radial-gradient(ellipse at 8% 0%,rgba(2
 
 .learner-reading-progress{display:block;overflow:hidden;width:100%;height:4px;margin-top:2px;border-radius:20px;background:#e5eee7}
 .learner-reading-progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#087451,#34d399);transition:width .25s ease}
+
+/* Four-point learner overview remains compact across device sizes. */
+.learner-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 980px) {
+  .learner-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .learner-stat-grid { grid-template-columns: 1fr; }
+}
