@@ -38,7 +38,7 @@ export function NewsSection({ active, posts = [] }) {
 
       <AnnouncementCards
         id="announcementsList"
-        items={posts}
+        items={newsPosts}
         emptyText="There are no updates just yet. Check back soon for library news, events and learning opportunities."
       />
     </section>
