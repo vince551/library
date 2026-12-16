@@ -72,11 +72,12 @@ export function GallerySection({ active, posts = [] }) {
   const [selected, setSelected] = useState(null);
   const closeButtonRef = useRef(null);
   const lastFocusedRef = useRef(null);
+  const allMoments = publishedMoments.length ? publishedMoments : MOMENTS;
   const visibleMoments = useMemo(
-    () => filter === "All moments" ? MOMENTS : MOMENTS.filter(moment => moment.category === filter),
-    [filter]
+    () => filter === "All moments" ? allMoments : allMoments.filter(moment => moment.category === filter),
+    [filter, allMoments]
   );
-  const featured = MOMENTS[0];
+  const featured = publishedMoments.find(moment => moment.featured && moment.src) || allMoments.find(moment => moment.src) || MOMENTS[0];
 
   useEffect(() => {
     if (!selected) return undefined;
