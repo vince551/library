@@ -29,7 +29,7 @@ function mapPhysicalBook(book) {
 
 function mapPost(post) {
   const type = String(post.type || "announcement").toLowerCase();
-  return { ...post, type, announcementKind: type === "event" ? "Event" : "Announcement", date: post.date || post.event_date || post.published_at || post.publishedAt || post.created_at || post.createdAt, createdAt: post.createdAt || post.created_at || post.published_at || post.publishedAt };
+  return { ...post, type, category: post.category || "General", excerpt: post.excerpt || "", imageUrl: post.imageUrl || post.image_url || "", featured: Boolean(post.featured ?? post.is_featured), announcementKind: type === "event" ? "Event" : type === "moment" ? "Library Moment" : "Announcement", date: post.date || post.event_date || post.published_at || post.publishedAt || post.created_at || post.createdAt, createdAt: post.createdAt || post.created_at || post.published_at || post.publishedAt };
 }
 
 function mapEbook(book) {
@@ -573,10 +573,10 @@ export function LibraryProvider({ children }) {
     }
   }, [token, showToast]);
 
-  const publishNews = useCallback(async ({ type, title, body, date }) => {
+  const publishNews = useCallback(async ({ type, title, body, date, category, excerpt, imageUrl, featured }) => {
     if (!token) { showToast("Sign in with a librarian account to publish updates.", "error"); return false; }
     try {
-      const result = await apiRequest("/content", { token, method: "POST", body: { type, title: String(title || "").trim(), body: String(body || "").trim(), date: date || null } });
+      const result = await apiRequest("/content", { token, method: "POST", body: { type, title: String(title || "").trim(), body: String(body || "").trim(), date: date || null, category: category || "", excerpt: excerpt || "", imageUrl: imageUrl || "", featured: Boolean(featured) } });
       if (!result.post?.id) throw new Error("The server did not confirm that the update was saved.");
       setPosts(current => [mapPost(result.post), ...current.filter(item => item.id !== result.post.id)]);
       showToast(result.message || "Update published.");
@@ -585,6 +585,21 @@ export function LibraryProvider({ children }) {
       showToast(error.message || "Could not publish this update.", "error");
       return false;
     }
+  }, [token, showToast]);
+
+  const updatePost = useCallback(async (id, data) => {
+    if (!token) { showToast("Sign in with a librarian account to edit content.", "error"); return false; }
+    try {
+      const result = await apiRequest("/content/" + encodeURIComponent(id), { token, method: "PATCH", body: {
+        type: data.type, title: String(data.title || "").trim(), body: String(data.body || "").trim(),
+        date: data.date || null, category: data.category || "", excerpt: data.excerpt || "",
+        imageUrl: data.imageUrl || "", featured: Boolean(data.featured)
+      }});
+      if (!result.post?.id) throw new Error("The server did not confirm the saved content.");
+      setPosts(current => current.map(item => item.id === id ? mapPost(result.post) : item));
+      showToast(result.message || "Content updated.");
+      return true;
+    } catch (error) { showToast(error.message || "Could not update this content.", "error"); return false; }
   }, [token, showToast]);
 
   const deletePost = useCallback(async (_type, id) => {
