@@ -4,12 +4,14 @@ import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { useToast } from "../store/ToastProvider";
 import { MemberCard } from "./MemberCard";
+import { apiRequest } from "../lib/api";
 import { dateMillis, formatDate } from "../lib/format";
 
 export function MemberProfile({ active }) {
   const { user, profile, updatePhoto, updateProfile } = useAuth();
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [renewingId, setRenewingId] = useState("");
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", address: "" });
 
   useEffect(() => {
@@ -21,6 +23,18 @@ export function MemberProfile({ active }) {
   useEffect(() => {
     setForm({ fullName: profile?.fullName || "", email: profile?.email || "", phone: profile?.phone || "", address: profile?.address || "" });
   }, [profile?.fullName, profile?.email, profile?.phone, profile?.address]);
+
+  const renewLoan = async loan => {
+    if (renewingId) return;
+    setRenewingId(loan.id);
+    try {
+      const result = await apiRequest(`/loans/${encodeURIComponent(loan.id)}/renew`, { method: "POST" });
+      showToast(result.message || "Loan renewed successfully.");
+      await refreshMember();
+    } catch (error) {
+      showToast(error.message || "Could not renew this loan.", "error");
+    } finally { setRenewingId(""); }
+  };
 
   const saveProfile = async event => {
     event.preventDefault();
@@ -178,6 +192,7 @@ export function MemberProfile({ active }) {
                 <small>{item.request_number || item.loan_number || "Reference pending"}</small>
                 {(item.created_at ?? item.createdAt) ? <small>Recorded: {formatDate(item.created_at ?? item.createdAt)}</small> : null}
                 {(item.due_at ?? item.dueAt) ? <p>Due date: {formatDate(item.due_at ?? item.dueAt)}</p> : null}
+                {item.kind === "Loan" && String(item.status).toLowerCase() === "active" && Number(item.renewals_used || 0) < 2 && new Date(item.due_at).getTime() >= Date.now() ? <button className="btn btn-outline btn-sm" type="button" disabled={renewingId === item.id} onClick={() => void renewLoan(item)}>{renewingId === item.id ? "Renewing…" : `Renew loan (${2 - Number(item.renewals_used || 0)} left)`}</button> : null}
               </div>
             ))}
           </div>
