@@ -1,8 +1,10 @@
 
 import { Router } from "express";
+import rateLimit from "express-rate-limit";
 
 import {
   getMembers,
+  verifyMembership,
   updateMemberDateOfBirth,
   approveMember,
   rejectMember,
@@ -16,6 +18,17 @@ import {
 } from "../middleware/auth.middleware.js";
 
 const router = Router();
+
+const verificationLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 40,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: { success: false, message: "Too many verification attempts. Please try again later." }
+});
+
+// Public QR destination; signed tokens prevent membership-number enumeration.
+router.get("/verify", verificationLimiter, verifyMembership);
 
 router.use(
   authenticate,
