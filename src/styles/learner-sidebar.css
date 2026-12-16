@@ -98,3 +98,82 @@
 .learner-quick-links>button:hover{transform:translateY(-3px);border-color:#b8d8c4;box-shadow:0 14px 28px rgba(20,67,45,.09)}
 @media(max-width:760px){.learner-stat-card:hover,.learner-dashboard-panel:hover,.learner-updates-panel:hover,.learner-quick-links>button:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.amg-sidebar-avatar,.amg-top-avatar,.learner-stat-card,.learner-dashboard-panel,.learner-updates-panel,.learner-quick-links>button{transition:none}}
+
+
+/* Refined learner navigation: compact white glass rail with a softly blurred AMG identity. */
+@media (min-width: 761px) {
+  .amg-learner-sidebar {
+    width: 226px;
+    padding: 22px 14px 16px;
+    overflow: hidden;
+    isolation: isolate;
+    color: #173d30;
+    background: rgba(255,255,255,.88);
+    border-right: 1px solid rgba(221,233,225,.9);
+    box-shadow: 10px 0 34px rgba(20,55,39,.055);
+    backdrop-filter: blur(22px) saturate(145%);
+    -webkit-backdrop-filter: blur(22px) saturate(145%);
+  }
+  .amg-learner-sidebar::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: -18px;
+    background: url("/images/logo.jpg") center 42% / cover no-repeat;
+    filter: blur(13px);
+    opacity: .13;
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+  .amg-learner-sidebar::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.94));
+    pointer-events: none;
+  }
+  .amg-learner-sidebar > * { position: relative; z-index: 1; }
+  .amg-sidebar-brand { gap: 10px; padding: 4px 6px 22px; }
+  .amg-sidebar-logo { width: 39px; height: 39px; border-color: rgba(20,90,58,.14); }
+  .amg-sidebar-brand strong { color: #153e2e; font-size: 12px; }
+  .amg-sidebar-brand small { color: #7b9185; font-size: 7px; }
+  .amg-sidebar-label { color: #82958a; padding: 13px 9px 8px; }
+  .amg-sidebar-nav { gap: 5px; }
+  .amg-sidebar-nav button {
+    min-height: 43px;
+    padding: 0 10px;
+    border-radius: 11px;
+    color: #526b5d;
+    font-size: 11px;
+  }
+  .amg-sidebar-nav button:hover { background: rgba(17,112,73,.07); color: #14583b; }
+  .amg-sidebar-nav button.active {
+    border-color: rgba(21,119,77,.12);
+    background: linear-gradient(100deg,rgba(20,133,84,.12),rgba(38,104,168,.07));
+    color: #14583b;
+  }
+  .amg-sidebar-icon { background: rgba(20,100,65,.07); color: #2c7653; }
+  .amg-sidebar-nav button.active .amg-sidebar-icon { background: #e0f1e7; color: #176443; }
+  .amg-sidebar-nav button i { background: #29966a; }
+  .amg-sidebar-bottom { border-top-color: rgba(29,83,55,.12); }
+  .amg-sidebar-member strong { color: #1d4634; }
+  .amg-sidebar-member small { color: #82958a; }
+  .amg-sidebar-logout {
+    border-color: rgba(29,83,55,.13);
+    background: rgba(255,255,255,.72);
+    color: #456454;
+  }
+  .amg-sidebar-logout:hover { background: rgba(20,133,84,.08); }
+  .amg-learner-topbar {
+    margin-left: 226px;
+    background: rgba(255,255,255,.9);
+    border-bottom-color: rgba(224,234,227,.9);
+  }
+  .amg-learner-main { width: calc(100% - 226px); margin-left: 226px; }
+  .amg-learner-main.learner-experience {
+    width: min(1440px,100%);
+    margin: 0 0 0 226px;
+  }
+  .amg-learner-main .site-footer { margin-left: 226px; }
+}
