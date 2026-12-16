@@ -134,7 +134,7 @@ function Shell() {
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
       <MemoNewsSection active={section === "newsSection"} posts={publicPosts} />
-      <MemoGallerySection active={section === "momentsSection"} />
+      <MemoGallerySection active={section === "momentsSection"} posts={publicPosts} />
     </main> : null}
     <MemoDesk active={section === "librarianSection" && librarian} />
     {section !== "librarianSection" ? <footer className="site-footer amg-institutional-footer">
