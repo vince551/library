@@ -61,7 +61,13 @@ const MOMENTS = [
 
 const FILTERS = ["All moments", "Activities & Events", "Awards & Achievements"];
 
-export function GallerySection({ active }) {
+export function GallerySection({ active, posts = [] }) {
+  const publishedMoments = useMemo(() => posts.filter(post => post.type === "moment").map((post, index) => ({
+    id: post.id, src: post.imageUrl || "", category: post.category || "Library Moments",
+    label: post.featured ? "FEATURED LIBRARY STORY" : "FROM THE AMG COMMUNITY",
+    title: post.title, cardTitle: post.title, story: post.body, excerpt: post.excerpt || "",
+    alt: post.title, number: String(index + 1).padStart(2, "0"), featured: post.featured
+  })), [posts]);
   const [filter, setFilter] = useState("All moments");
   const [selected, setSelected] = useState(null);
   const closeButtonRef = useRef(null);
@@ -131,7 +137,7 @@ export function GallerySection({ active }) {
           <div className="moments-intro-meta"><span>REAL PEOPLE</span><i /> <span>SHARED EXPERIENCES</span><i /> <span>GROWING TOGETHER</span></div>
         </div>
         <div className="moments-intro-art" aria-label="Featured AMG Library moment">
-          <img src={featured.src} alt={featured.alt} />
+          <img src={featured.src} alt={featured.alt} loading="lazy" decoding="async" />
           <div className="moments-art-shade" />
           <div className="moments-art-caption">
             <span>THE AMG STORYBOOK · 001</span>
@@ -163,7 +169,7 @@ export function GallerySection({ active }) {
         {visibleMoments.map((moment, index) => (
           <article className={"moment-story-card" + (index === 0 && filter === "All moments" ? " moment-story-card-featured" : "")} key={moment.id}>
             <button className="moment-story-image" type="button" onClick={() => setSelected(moment)} aria-label={"Read " + moment.cardTitle}>
-              <img src={moment.src} alt={moment.alt} loading="lazy" />
+              <img src={moment.src} alt={moment.alt} loading="lazy" decoding="async" />
               <span className="moment-image-copy" aria-hidden="true">
                 <small>{moment.label}</small>
                 <strong>{moment.cardTitle}</strong>
@@ -174,7 +180,7 @@ export function GallerySection({ active }) {
             <div className="moment-story-copy">
               <div className="moment-story-meta"><span>{moment.category}</span><span>{moment.label}</span></div>
               <h4>{moment.title}</h4>
-              <p>{moment.story}</p>
+              <p>{moment.excerpt || moment.story}</p>
               <button className="moment-read-link" type="button" onClick={() => setSelected(moment)}>Explore this moment <span aria-hidden="true">→</span></button>
             </div>
           </article>
