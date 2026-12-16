@@ -40,6 +40,14 @@ export function MemberProfile({ active }) {
   const downloadCard = async () => {
     if (!cardRef.current) return;
     try {
+      // Wait briefly for the asynchronous QR generator before exporting both card sides.
+      for (let attempt = 0; attempt < 25; attempt += 1) {
+        const qrImage = cardRef.current.querySelector(".amg-front-qr .qr-holder img");
+        if (qrImage?.complete && qrImage.naturalWidth > 0) break;
+        if (cardRef.current.querySelector(".amg-front-qr .qr-status")?.textContent === "QR unavailable") break;
+        await new Promise(resolve => window.setTimeout(resolve, 80));
+      }
+
       // Wait for fonts and profile photos before taking the export snapshot.
       if (document.fonts?.ready) await document.fonts.ready;
       await Promise.all(
