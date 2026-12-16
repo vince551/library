@@ -164,7 +164,11 @@ export function GallerySection({ active }) {
           <article className={"moment-story-card" + (index === 0 && filter === "All moments" ? " moment-story-card-featured" : "")} key={moment.id}>
             <button className="moment-story-image" type="button" onClick={() => setSelected(moment)} aria-label={"Read " + moment.cardTitle}>
               <img src={moment.src} alt={moment.alt} loading="lazy" />
-              <span className="moment-image-number">MOMENT {moment.number}</span>
+              <span className="moment-image-copy" aria-hidden="true">
+                <small>{moment.label}</small>
+                <strong>{moment.cardTitle}</strong>
+              </span>
+              <span className="moment-image-number">AMG MOMENT {moment.number}</span>
               <span className="moment-image-open" aria-hidden="true">↗</span>
             </button>
             <div className="moment-story-copy">
