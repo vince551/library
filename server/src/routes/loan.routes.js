@@ -8,7 +8,8 @@ import {
   returnBook,
   getMemberLoans,
   getMyLoans,
-  getActiveLoanByBarcode
+  getActiveLoanByBarcode,
+  renewMyLoan
 } from "../controllers/loan.controller.js";
 
 
@@ -20,6 +21,7 @@ import {
 const router = Router();
 
 router.get("/mine", authenticate, authorize("member"), getMyLoans);
+router.post("/:loanId/renew", authenticate, authorize("member"), renewMyLoan);
 
 const librarianAccess = [
   authenticate,
