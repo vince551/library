@@ -110,53 +110,75 @@ export function EbooksTab({ active }) {
 }
 
 export function NewsAdminTab({ active }) {
-  const { announcements, events, publishNews, deletePost } = useLibrary();
+  const { announcements, events, publishNews, updatePost, deletePost, publicPosts = [] } = useLibrary();
   const formRef = useRef(null);
   const [busy, setBusy] = useState(false);
-
-  const posts = [
-    ...announcements.map(item => ({ ...item, source:"announcements" })),
-    ...events.map(item => ({ ...item, source:"events" }))
-  ].sort((a, b) => dateMillis(b.createdAt) - dateMillis(a.createdAt));
+  const [editing, setEditing] = useState(null);
+  const posts = publicPosts.filter(post => ["announcement", "event", "moment"].includes(post.type))
+    .sort((a, b) => dateMillis(b.createdAt) - dateMillis(a.createdAt));
 
   const submit = async event => {
     event.preventDefault();
     if (busy) return;
     const form = new FormData(event.currentTarget);
+    const data = {
+      type: String(form.get("type") || "announcement"),
+      title: String(form.get("title") || "").trim(),
+      body: String(form.get("body") || "").trim(),
+      date: String(form.get("date") || ""),
+      category: String(form.get("category") || "").trim(),
+      excerpt: String(form.get("excerpt") || "").trim(),
+      imageUrl: String(form.get("imageUrl") || "").trim(),
+      featured: form.get("featured") === "on"
+    };
     setBusy(true);
-    const ok = await publishNews({
-      type:String(form.get("type") || "announcement"),
-      title:String(form.get("title") || "").trim(),
-      body:String(form.get("body") || "").trim(),
-      date:String(form.get("date") || "")
-    });
+    const ok = editing ? await updatePost(editing.id, data) : await publishNews(data);
     setBusy(false);
-    if (ok) formRef.current?.reset();
+    if (ok) { formRef.current?.reset(); setEditing(null); }
   };
 
   const remove = post => {
-    if (!window.confirm("Delete this post?")) return;
-    void deletePost(post.source, post.id);
+    if (!window.confirm("Permanently delete “" + post.title + "”?")) return;
+    void deletePost(post.type, post.id);
+  };
+
+  const beginEdit = post => {
+    setEditing(post);
+    const form = formRef.current;
+    if (!form) return;
+    form.elements.type.value = post.type || "announcement";
+    form.elements.title.value = post.title || "";
+    form.elements.date.value = post.type === "event" && post.date ? String(post.date).slice(0, 10) : "";
+    form.elements.body.value = post.body || "";
+    form.elements.category.value = post.category || "";
+    form.elements.excerpt.value = post.excerpt || "";
+    form.elements.imageUrl.value = post.imageUrl || "";
+    form.elements.featured.checked = Boolean(post.featured);
+    form.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <div id="newsAdminTab" className={"tab-content" + (active ? " active" : "")}>
-      <h3>Publish news or an event</h3>
+      <div className="admin-page-intro"><div><span className="eyebrow">PUBLISHING STUDIO</span><h3>{editing ? "Edit library content" : "Create a story or update"}</h3><p className="muted">Publish announcements, events and photo-led Library Moments. Use a direct HTTPS image URL for the story photograph.</p></div><span className="admin-result-count">{posts.length} published posts</span></div>
       <form id="newsForm" ref={formRef} className="form-grid" onSubmit={submit}>
-        <label>Type<select name="type" defaultValue="announcement"><option value="announcement">News / Announcement</option><option value="event">Event</option></select></label>
-        <label>Title<input name="title" required maxLength="160" /></label>
+        <label>Content type<select name="type" defaultValue="announcement"><option value="announcement">News / Announcement</option><option value="event">Event</option><option value="moment">Library Moment / Story</option></select></label>
+        <label>Title<input name="title" required maxLength="160" placeholder="Give this story a strong headline" /></label>
+        <label>Category<input name="category" maxLength="80" placeholder="e.g. Activities & Events, Awards" /></label>
         <label>Event date (optional)<input name="date" type="date" /></label>
-        <label className="full-span">Message<textarea name="body" rows="4" required maxLength="3000"></textarea></label>
-        <button className="btn btn-primary" type="submit" disabled={busy}>{busy ? "Publishing…" : "Publish update"}</button>
+        <label className="full-span">Short introduction<textarea name="excerpt" rows="2" maxLength="280" placeholder="A short summary shown on the story card" /></label>
+        <label className="full-span">Story / message<textarea name="body" rows="5" required maxLength="3000" placeholder="Tell readers what happened and why it matters." /></label>
+        <label className="full-span">Photograph URL<input name="imageUrl" type="url" placeholder="https://..." /><small>Use a public HTTPS image link. Upload support can be added through the library's private media storage.</small></label>
+        <label className="full-span"><span><input name="featured" type="checkbox" /> Feature this story</span></label>
+        <div className="full-span book-actions"><button className="btn btn-primary" type="submit" disabled={busy}>{busy ? "Saving…" : editing ? "Save changes" : "Publish content"}</button>{editing ? <button className="btn btn-outline" type="button" onClick={() => { setEditing(null); formRef.current?.reset(); }}>Cancel edit</button> : null}</div>
       </form>
       <div id="adminNewsList" className="stack-list top-gap">
         {posts.map(post => (
-          <div key={post.source + "-" + post.id} className="stack-item">
-            <h4>{post.title}</h4>
-            <p>{post.source === "events" ? "Event" : "Announcement"}{post.date ? " · " + formatDate(post.date) : ""}</p>
-            <button className="btn btn-sm btn-danger top-gap" type="button" onClick={() => remove(post)}>Delete</button>
-          </div>
+          <article key={post.id} className="stack-item">
+            <div>{post.imageUrl ? <img src={post.imageUrl} alt="" loading="lazy" style={{width:"100%",maxWidth:"180px",aspectRatio:"16/9",objectFit:"cover",borderRadius:"10px"}} /> : null}<h4>{post.title}</h4><p>{post.type === "moment" ? "Library Moment" : post.type === "event" ? "Event" : "Announcement"} · {post.category || "General"}{post.featured ? " · Featured" : ""}{post.date ? " · " + formatDate(post.date) : ""}</p><p>{post.excerpt || post.body}</p></div>
+            <div className="book-actions"><button className="btn btn-sm btn-outline" type="button" onClick={() => beginEdit(post)}>Edit</button><button className="btn btn-sm btn-danger" type="button" onClick={() => remove(post)}>Delete</button></div>
+          </article>
         ))}
+        {!posts.length ? <p className="muted">No published content yet.</p> : null}
       </div>
     </div>
   );
