@@ -159,7 +159,7 @@ export function GallerySection({ active, posts = [] }) {
 
       <div className="moments-toolbar">
         <div className="moments-filters" role="group" aria-label="Filter library moments">
-          {FILTERS.map(item => (
+          {momentFilters.map(item => (
             <button key={item} type="button" className={"moments-filter" + (filter === item ? " active" : "")} aria-pressed={filter === item} onClick={() => setFilter(item)}>{item}</button>
           ))}
         </div>
