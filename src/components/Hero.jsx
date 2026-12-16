@@ -249,7 +249,7 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
         </div>
         <AnnouncementCards
           id="homeAnnouncements"
-          items={posts.slice(0, 3)}
+          items={posts.filter(post => post.type !== "moment").slice(0, 3)}
           emptyText="New announcements and events will appear here as soon as the library publishes them."
         />
       </section>
