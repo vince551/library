@@ -23,22 +23,26 @@ export function Barcode({ value, className, style, height = 38, width = 1.35, di
 
 export function QrCode({ value, size = 68, className = "qr-holder" }) {
   const [src, setSrc] = useState("");
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!value) {
       setSrc("");
+      setFailed(false);
       return undefined;
     }
     let active = true;
-    QRCode.toDataURL(value, { width: size, margin: 0, color: { dark: "#111827", light: "#ffffff" } })
+    setSrc("");
+    setFailed(false);
+    QRCode.toDataURL(value, { width: size, margin: 0, errorCorrectionLevel: "H", color: { dark: "#111827", light: "#ffffff" } })
       .then(url => { if (active) setSrc(url); })
-      .catch(() => { if (active) setSrc(""); });
+      .catch(() => { if (active) { setSrc(""); setFailed(true); } });
     return () => { active = false; };
   }, [value, size]);
 
   return (
     <div className={className}>
-      {src ? <img src={src} width={size} height={size} alt={"QR code " + value} /> : null}
+      {src ? <img src={src} width={size} height={size} alt={"QR code " + value} /> : <span className="qr-status" role="status">{failed ? "QR unavailable" : "Preparing QR…"}</span>}
     </div>
   );
 }
