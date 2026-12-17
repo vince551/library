@@ -1,0 +1,36 @@
+/* AMG learner workspace — final interaction and responsive refinements. */
+.amg-learner-main .amg-learner-dashboard{isolation:isolate}
+.amg-learner-main .learner-welcome{position:relative;overflow:hidden;border:1px solid rgba(210,246,224,.2);box-shadow:0 24px 60px rgba(7,55,38,.17)}
+.amg-learner-main .learner-welcome-copy{position:relative;z-index:2}
+.amg-learner-main .learner-welcome h1{max-width:760px;text-wrap:balance}
+.amg-learner-main .learner-welcome-profile{position:relative;z-index:2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.amg-learner-main .learner-welcome-profile>div:nth-child(2){min-width:0}
+.amg-learner-main .learner-welcome-profile>div:nth-child(2) strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amg-learner-main .learner-status-notice{border-color:#d6e8dc;background:linear-gradient(110deg,#f0f8f2,#fff);box-shadow:0 8px 22px rgba(20,67,45,.045)}
+.amg-learner-main .learner-status-notice.is-rejected{border-color:#f0d2c9;background:linear-gradient(110deg,#fff3ef,#fff)}
+.amg-learner-main .learner-status-notice.is-rejected .learner-status-icon{background:#fff0eb;color:#b54735}
+.amg-learner-main .learner-stat-card{position:relative;overflow:hidden}
+.amg-learner-main .learner-stat-card::after{position:absolute;right:-18px;bottom:-24px;width:74px;height:74px;border:1px solid rgba(8,127,91,.08);border-radius:50%;content:"";pointer-events:none}
+.amg-learner-main .learner-panel-heading{gap:12px}
+.amg-learner-main .learner-panel-heading>div{min-width:0}
+.amg-learner-main .learner-panel-heading button,.amg-learner-main .learner-section-heading>button{flex:none}
+.amg-learner-main .learner-book-item:focus-visible,.amg-learner-main .learner-reading-item:focus-visible,.amg-learner-main .learner-quick-links>button:focus-visible{outline:3px solid rgba(8,127,91,.28);outline-offset:3px}
+.amg-learner-main .learner-loan-item{min-width:0}
+.amg-learner-main .learner-loan-item>div{overflow:hidden}
+.amg-learner-main .learner-reading-progress{margin-top:5px}
+.amg-learner-main .learner-dashboard-footer{letter-spacing:.015em}
+@media(max-width:760px){
+  .amg-learner-main .learner-welcome{gap:22px}
+  .amg-learner-main .learner-welcome-profile{width:100%;max-width:420px}
+  .amg-learner-main .learner-dashboard-columns{gap:14px}
+}
+@media(max-width:560px){
+  .amg-learner-main .learner-panel-heading{align-items:flex-start}
+  .amg-learner-main .learner-panel-heading button,.amg-learner-main .learner-section-heading>button{font-size:10px}
+  .amg-learner-main .learner-loan-item{flex-wrap:wrap}
+  .amg-learner-main .learner-loan-item .loan-status{margin-left:46px}
+  .amg-learner-main .learner-reading-note{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .amg-learner-main .learner-book-item,.amg-learner-main .learner-reading-item,.amg-learner-main .learner-stat-card{transition:none!important}
+}
