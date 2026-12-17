@@ -20,8 +20,9 @@ export const MemberCard = forwardRef(function MemberCard({ profile, className = 
   const accountRole = String(profile?.role || "member").toLowerCase();
   const isStaff = accountRole === "librarian" || accountRole === "admin";
   const roleLabel = accountRole === "admin" ? "ADMINISTRATOR" : "LIBRARIAN";
-  const rawStatus = String(profile?.membershipStatus || profile?.membership_status || profile?.status || (profile?.isApproved ? "active" : "pending")).toLowerCase();
-  const status = rawStatus === "active" || profile?.isApproved ? "ACTIVE" : rawStatus === "suspended" ? "SUSPENDED" : rawStatus === "expired" ? "EXPIRED" : rawStatus === "rejected" || rawStatus === "denied" ? "REJECTED" : "PENDING";
+  const rawStatus = String(profile?.membershipStatus || profile?.membership_status || profile?.status || "").toLowerCase();
+  const isApproved = Boolean(profile?.isApproved ?? profile?.is_approved ?? ["active", "approved"].includes(rawStatus));
+  const status = isApproved || rawStatus === "active" || rawStatus === "approved" ? "ACTIVE" : rawStatus === "suspended" ? "SUSPENDED" : rawStatus === "expired" ? "EXPIRED" : rawStatus === "rejected" || rawStatus === "denied" ? "REJECTED" : "PENDING";
   const fullName = profile?.fullName || profile?.full_name || "Member name";
   const school = profile?.school || "School not provided";
   const education = isStaff ? roleLabel : (profile?.eduLevel || profile?.edu_level || "Learner");

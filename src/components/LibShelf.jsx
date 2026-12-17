@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { BOOK_CATEGORIES } from "../lib/format";
+import { useToast } from "../store/ToastProvider";
 import NativePdfDocumentReader from "./PdfDocumentReader.jsx";
 
 const starKey = uid => "amg_starred_" + (uid || "guest");
@@ -110,6 +111,7 @@ function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload
 
 export function LibShelf({ active, onOpenAuth }) {
   const { user, profile } = useAuth();
+  const { showToast } = useToast();
   const { books, ebooks, requestBook, resolveEbookUrl, downloadEbook, recordRecentRead, getReadingProgress, saveReadingProgress } = useLibrary();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -118,6 +120,7 @@ export function LibShelf({ active, onOpenAuth }) {
   const [stars, setStars] = useState(() => readStars(user?.uid));
   const [selected, setSelected] = useState(null);
   const [reader, setReader] = useState(null);
+  const [requestingBookId, setRequestingBookId] = useState("");
   const [page, setPage] = useState(1);
   const pageSize = 12;
   const detailCloseRef = useRef(null);
@@ -242,17 +245,33 @@ export function LibShelf({ active, onOpenAuth }) {
     return () => window.removeEventListener("amg:resume-reading", resumeReading);
   }, [items, user, profile]);
 
-  const requestPhysical = book => {
+  const requestPhysical = async book => {
     if (!user) { onOpenAuth?.("login"); return; }
-    if (!(profile?.isApproved ?? profile?.is_approved)) {
-      onOpenAuth?.("login");
+    if (user.role !== "member") {
+      showToast("Sign in with your learner account to request physical books.", "error");
       return;
     }
-    void requestBook(book.id);
+    if (!(profile?.isApproved ?? profile?.is_approved)) {
+      const rejected = String(profile?.membershipStatus || profile?.membership_status || "").toLowerCase() === "rejected";
+      showToast(
+        rejected
+          ? "Your membership application needs attention. Please contact the librarian before requesting a physical book."
+          : "Your membership is awaiting librarian approval. You can browse digital resources while you wait.",
+        "error"
+      );
+      return;
+    }
+    if (requestingBookId) return;
+    setRequestingBookId(String(book.id));
+    try {
+      await requestBook(book.id);
+    } finally {
+      setRequestingBookId("");
+    }
   };
 
   return (
-    <section id="libShelfSection" className={"section" + (active ? " active" : "")}>
+    <section id="libShelfSection" className={"section" + (active ? " active" : "") + (user?.role === "member" ? " amg-learner-catalogue" : "")}>
       <div className="section-header catalogue-heading">
         <p className="eyebrow">AMG LIBRARY CATALOGUE</p>
         <h2>Find Your Next Read</h2>
@@ -261,6 +280,7 @@ export function LibShelf({ active, onOpenAuth }) {
           <span><strong>{books.length}</strong> physical titles</span>
           <span><strong>{ebooks.length}</strong> e-books</span>
           <span><strong>{items.length}</strong> resources</span>
+          {user?.role === "member" ? <span><strong>{stars.length}</strong> saved favourites</span> : null}
         </div>
       </div>
 
@@ -287,6 +307,7 @@ export function LibShelf({ active, onOpenAuth }) {
             <option value="available">Most available</option>
           </select>
         </label>
+        {user?.role === "member" ? <button className={"catalogue-favourites-toggle" + (category === "Starred" ? " active" : "")} type="button" aria-pressed={category === "Starred"} onClick={() => setCategory(value => value === "Starred" ? "All" : "Starred")}>☆ Saved ({stars.length})</button> : null}
         <div className="catalogue-format-filter" role="group" aria-label="Filter by format">
           {[["All", "All resources"], ["physical", "Print books"], ["ebook", "E-books"]].map(([value, label]) => (
             <button key={value} type="button" className={format === value ? "active" : ""} aria-pressed={format === value} onClick={() => setFormat(value)}>{label}</button>
@@ -340,7 +361,7 @@ export function LibShelf({ active, onOpenAuth }) {
                   {isEbook ? (
                     <button className="btn btn-outline" type="button" onClick={() => void openEbook(item)}>{user ? (isEpub(item) ? "Download EPUB" : "Read PDF") : "Sign in to read"}</button>
                   ) : (
-                    <button className="btn btn-outline" type="button" disabled={available < 1 || (user && !approved)} title={!user ? "Sign in to request this book" : !approved ? "Await librarian approval" : available < 1 ? "No copies currently available" : "Request this book"} onClick={() => requestPhysical(item)}>Request book</button>
+                    <button className="btn btn-outline" type="button" disabled={available < 1 || (user && !approved) || Boolean(requestingBookId)} title={!user ? "Sign in to request this book" : !approved ? "Await librarian approval" : available < 1 ? "No copies currently available" : "Request this book"} onClick={() => void requestPhysical(item)}>{requestingBookId === String(item.id) ? "Submitting…" : "Request book"}</button>
                   )}
                 </div>
               </div>
@@ -413,7 +434,7 @@ export function LibShelf({ active, onOpenAuth }) {
               {selected.catalogueType === "ebook" ? (
                 <button className="btn btn-primary" type="button" onClick={() => void openEbook(selected)}>{user ? (isEpub(selected) ? "Download EPUB" : "Read PDF") : "Sign in to read"}</button>
               ) : (
-                <button className="btn btn-primary" type="button" disabled={(user && !(profile?.isApproved ?? profile?.is_approved)) || Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>{!user ? "Sign in to request" : "Request book"}</button>
+                <button className="btn btn-primary" type="button" disabled={(user && !(profile?.isApproved ?? profile?.is_approved)) || Number(selected.available) < 1 || Boolean(requestingBookId)} onClick={() => void requestPhysical(selected)}>{requestingBookId === String(selected.id) ? "Submitting…" : !user ? "Sign in to request" : "Request book"}</button>
               )}
               <button className="btn btn-outline" type="button" onClick={() => setSelected(null)}>Close details</button>
             </div>
@@ -439,6 +460,7 @@ export function LibShelf({ active, onOpenAuth }) {
               key={String(reader.book.id)}
               url={reader.url}
               title={reader.book.title}
+              initialPage={reader.initialPage}
               onDownload={() => void downloadEbook(reader.book)}
             />
           </section>
