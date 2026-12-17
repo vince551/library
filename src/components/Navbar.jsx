@@ -4,6 +4,7 @@ import { NotificationBell } from "./NotificationBell";
 
 const SECTIONS = [
   { id: "heroSection", label: "Home" },
+  { id: "aboutSection", label: "About AMG" },
   { id: "libShelfSection", label: "Lib Shelf" },
   { id: "newsSection", label: "News & Events" },
   { id: "momentsSection", label: "Library Moments" },
