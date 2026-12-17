@@ -147,19 +147,28 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
       </section>
 
       <section className="home-services panel" aria-labelledby="servicesTitle">
-        <div className="section-header">
-          <p className="eyebrow">WHAT YOU CAN DO HERE</p>
-          <h2 id="servicesTitle">More than a bookshelf</h2>
-          <p>Practical library services designed around the learner.</p>
+        <div className="home-services-heading">
+          <div>
+            <p className="eyebrow">WHAT YOU CAN DO HERE</p>
+            <h2 id="servicesTitle">More than a bookshelf<span>.</span></h2>
+            <p>Practical library services designed around the learner.</p>
+          </div>
+          <span className="home-services-stamp" aria-hidden="true">AMG<br /><small>LIBRARY</small></span>
         </div>
         <div className="home-feature-grid">
-          {SERVICES.map(item => (
+          {SERVICES.map((item, index) => (
             <article className="home-feature" key={item.title}>
+              <div className="home-feature-top">
+                <span className="home-feature-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="home-feature-arrow" aria-hidden="true">↗</span>
+              </div>
               <h3>{item.title}</h3>
               <p>{item.body}</p>
+              <span className="home-feature-rule" aria-hidden="true" />
             </article>
           ))}
         </div>
+        <p className="home-services-footnote"><span aria-hidden="true">✳</span> Everything you need to make reading part of your everyday growth.</p>
       </section>
 
       <section className="home-journey panel" aria-labelledby="journeyTitle">
