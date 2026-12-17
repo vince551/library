@@ -5,8 +5,9 @@ import { useState } from "react";
  * third-party CDN. This avoids CDN/worker failures that prevented readers
  * from opening otherwise valid, authenticated PDF files.
  */
-export default function PdfDocumentReader({ url, title, onDownload }) {
+export default function PdfDocumentReader({ url, title, initialPage = 1, onDownload }) {
   const [loaded, setLoaded] = useState(false);
+  const readerUrl = Number(initialPage) > 1 ? url + "#page=" + Math.max(1, Math.floor(Number(initialPage))) : url;
 
   return (
     <div className="amg-native-pdf-reader" style={{display:"flex",flexDirection:"column",minHeight:0,height:"100%",background:"#eef3ef"}}>
@@ -18,15 +19,15 @@ export default function PdfDocumentReader({ url, title, onDownload }) {
         {!loaded ? <div className="amg-pdf-state" style={{position:"absolute",inset:0,display:"grid",placeItems:"center",zIndex:1,pointerEvents:"none"}}>Preparing your reading experience…</div> : null}
         <iframe
           key={url}
-          src={url}
+          src={readerUrl}
           title={"PDF reader: " + title}
           onLoad={() => setLoaded(true)}
+          loading="eager"
           style={{display:"block",width:"100%",height:"100%",minHeight:"60vh",border:0,background:"#eef3ef"}}
         />
       </div>
       <footer className="amg-reader-footer">
-        <span>Reading progress is handled by your browser's PDF viewer.</span>
-        <button type="button" onClick={onDownload}>Download PDF</button>
+        <span>Reading position is controlled by your browser's PDF viewer on this device.</span>
       </footer>
     </div>
   );
