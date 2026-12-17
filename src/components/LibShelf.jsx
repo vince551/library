@@ -252,7 +252,7 @@ export function LibShelf({ active, onOpenAuth }) {
   };
 
   return (
-    <section id="libShelfSection" className={"section" + (active ? " active" : "")}>
+    <section id="libShelfSection" className={"section" + (active ? " active" : "") + (user?.role === "member" ? " amg-learner-catalogue" : "")}>
       <div className="section-header catalogue-heading">
         <p className="eyebrow">AMG LIBRARY CATALOGUE</p>
         <h2>Find Your Next Read</h2>
@@ -260,7 +260,8 @@ export function LibShelf({ active, onOpenAuth }) {
         <div className="catalogue-summary" aria-live="polite">
           <span><strong>{books.length}</strong> physical titles</span>
           <span><strong>{ebooks.length}</strong> e-books</span>
-          <span><strong>{items.length}</strong> resources</span>\n          {user?.role === "member" ? <span><strong>{stars.length}</strong> saved favourites</span> : null}
+          <span><strong>{items.length}</strong> resources</span>
+          {user?.role === "member" ? <span><strong>{stars.length}</strong> saved favourites</span> : null}
         </div>
       </div>
 
@@ -287,7 +288,8 @@ export function LibShelf({ active, onOpenAuth }) {
             <option value="available">Most available</option>
           </select>
         </label>
-        {user?.role === "member" ? <button className={"catalogue-favourites-toggle" + (category === "Starred" ? " active" : "")} type="button" aria-pressed={category === "Starred"} onClick={() => setCategory(value => value === "Starred" ? "All" : "Starred")}>☆ Saved ({stars.length})</button> : null}\n        <div className="catalogue-format-filter" role="group" aria-label="Filter by format">
+        {user?.role === "member" ? <button className={"catalogue-favourites-toggle" + (category === "Starred" ? " active" : "")} type="button" aria-pressed={category === "Starred"} onClick={() => setCategory(value => value === "Starred" ? "All" : "Starred")}>☆ Saved ({stars.length})</button> : null}
+        <div className="catalogue-format-filter" role="group" aria-label="Filter by format">
           {[["All", "All resources"], ["physical", "Print books"], ["ebook", "E-books"]].map(([value, label]) => (
             <button key={value} type="button" className={format === value ? "active" : ""} aria-pressed={format === value} onClick={() => setFormat(value)}>{label}</button>
           ))}
