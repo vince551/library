@@ -71,7 +71,8 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
       <div className="learner-stat-grid">
         <article className="learner-stat-card"><span className="learner-stat-icon green">▤</span><div><strong>{activeLoans.length}</strong><span>Active loans</span></div><small>Books with you</small></article>
         <article className="learner-stat-card"><span className="learner-stat-icon blue">◷</span><div><strong>{pendingRequests.length}</strong><span>Requests in progress</span></div><small>Awaiting an update</small></article>
-        <article className="learner-stat-card"><span className="learner-stat-icon amber">▣</span><div><strong>{books.length + ebooks.length}</strong><span>Library resources</span></div><small>Print and digital</small></article>\n        <article className="learner-stat-card"><span className="learner-stat-icon green">↗</span><div><strong>{recentReads.length}</strong><span>Recent reads</span></div><small>Your reading activity</small></article>
+        <article className="learner-stat-card"><span className="learner-stat-icon amber">▣</span><div><strong>{books.length + ebooks.length}</strong><span>Library resources</span></div><small>Print and digital</small></article>
+        <article className="learner-stat-card"><span className="learner-stat-icon green">↗</span><div><strong>{recentReads.length}</strong><span>Recent reads</span></div><small>Your reading activity</small></article>
       </div>
 
       {(overdueLoans.length > 0 || dueSoonLoans.length > 0) && <div className={"learner-due-notice" + (overdueLoans.length ? " is-overdue" : "")}>
