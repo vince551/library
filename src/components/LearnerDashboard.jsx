@@ -26,10 +26,10 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
   const sortedLoans = useMemo(() => [...activeLoans].sort((a, b) => dueTimestamp(a) - dueTimestamp(b)), [activeLoans]);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const overdueLoans = activeLoans.filter(item => Number.isFinite(dueTimestamp(item)) && dueTimestamp(item) < today.getTime());
+  const overdueLoans = activeLoans.filter(item => String(item.status || "").toLowerCase() === "overdue" || (Number.isFinite(dueTimestamp(item)) && dueTimestamp(item) < today.getTime()));
   const dueSoonLoans = activeLoans.filter(item => {
     const due = dueTimestamp(item);
-    return Number.isFinite(due) && due >= today.getTime() && due <= today.getTime() + 3 * 86400000;
+    return String(item.status || "").toLowerCase() !== "overdue" && Number.isFinite(due) && due >= today.getTime() && due <= today.getTime() + 3 * 86400000;
   });
   const latestUpdates = useMemo(() => [...posts].sort((a, b) => dateMillis(b.date || b.createdAt) - dateMillis(a.date || a.createdAt)).slice(0, 2), [posts]);
   const firstName = (profile?.fullName || user?.full_name || "Learner").trim().split(/\s+/)[0];
