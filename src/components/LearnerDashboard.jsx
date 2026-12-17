@@ -59,11 +59,14 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
         <div className="learner-welcome-decoration" aria-hidden="true" />
       </div>
 
-      {!approved && !rejected && (
-        <div className="learner-status-notice">
-          <span className="learner-status-icon">i</span>
-          <div><strong>Your membership is being reviewed</strong><p>You can browse the catalogue while the librarian reviews your application. Borrowing access becomes available after approval.</p></div>
-          <button type="button" onClick={() => onNavigate("profileSection")}>View status</button>
+      {!approved && (
+        <div className={"learner-status-notice" + (rejected ? " is-rejected" : "")}>
+          <span className="learner-status-icon" aria-hidden="true">{rejected ? "!" : "i"}</span>
+          <div>
+            <strong>{rejected ? "Your membership application needs attention" : "Your membership is being reviewed"}</strong>
+            <p>{rejected ? "Please open your membership page and contact the librarian for guidance on the next steps. You can still explore the catalogue and digital resources." : "You can browse the catalogue while the librarian reviews your application. Borrowing access becomes available after approval."}</p>
+          </div>
+          <button type="button" onClick={() => onNavigate("profileSection")}>{rejected ? "View membership" : "View status"}</button>
         </div>
       )}
 
