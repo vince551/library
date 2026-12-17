@@ -120,6 +120,7 @@ export function LibShelf({ active, onOpenAuth }) {
   const [stars, setStars] = useState(() => readStars(user?.uid));
   const [selected, setSelected] = useState(null);
   const [reader, setReader] = useState(null);
+  const [requestingBookId, setRequestingBookId] = useState("");
   const [page, setPage] = useState(1);
   const pageSize = 12;
   const detailCloseRef = useRef(null);
@@ -244,7 +245,7 @@ export function LibShelf({ active, onOpenAuth }) {
     return () => window.removeEventListener("amg:resume-reading", resumeReading);
   }, [items, user, profile]);
 
-  const requestPhysical = book => {
+  const requestPhysical = async book => {
     if (!user) { onOpenAuth?.("login"); return; }
     if (user.role !== "member") {
       showToast("Sign in with your learner account to request physical books.", "error");
@@ -260,7 +261,13 @@ export function LibShelf({ active, onOpenAuth }) {
       );
       return;
     }
-    void requestBook(book.id);
+    if (requestingBookId) return;
+    setRequestingBookId(String(book.id));
+    try {
+      await requestBook(book.id);
+    } finally {
+      setRequestingBookId("");
+    }
   };
 
   return (
@@ -354,7 +361,7 @@ export function LibShelf({ active, onOpenAuth }) {
                   {isEbook ? (
                     <button className="btn btn-outline" type="button" onClick={() => void openEbook(item)}>{user ? (isEpub(item) ? "Download EPUB" : "Read PDF") : "Sign in to read"}</button>
                   ) : (
-                    <button className="btn btn-outline" type="button" disabled={available < 1 || (user && !approved)} title={!user ? "Sign in to request this book" : !approved ? "Await librarian approval" : available < 1 ? "No copies currently available" : "Request this book"} onClick={() => requestPhysical(item)}>Request book</button>
+                    <button className="btn btn-outline" type="button" disabled={available < 1 || (user && !approved) || Boolean(requestingBookId)} title={!user ? "Sign in to request this book" : !approved ? "Await librarian approval" : available < 1 ? "No copies currently available" : "Request this book"} onClick={() => void requestPhysical(item)}>{requestingBookId === String(item.id) ? "Submitting…" : "Request book"}</button>
                   )}
                 </div>
               </div>
@@ -427,7 +434,7 @@ export function LibShelf({ active, onOpenAuth }) {
               {selected.catalogueType === "ebook" ? (
                 <button className="btn btn-primary" type="button" onClick={() => void openEbook(selected)}>{user ? (isEpub(selected) ? "Download EPUB" : "Read PDF") : "Sign in to read"}</button>
               ) : (
-                <button className="btn btn-primary" type="button" disabled={(user && !(profile?.isApproved ?? profile?.is_approved)) || Number(selected.available) < 1} onClick={() => requestPhysical(selected)}>{!user ? "Sign in to request" : "Request book"}</button>
+                <button className="btn btn-primary" type="button" disabled={(user && !(profile?.isApproved ?? profile?.is_approved)) || Number(selected.available) < 1 || Boolean(requestingBookId)} onClick={() => void requestPhysical(selected)}>{requestingBookId === String(selected.id) ? "Submitting…" : !user ? "Sign in to request" : "Request book"}</button>
               )}
               <button className="btn btn-outline" type="button" onClick={() => setSelected(null)}>Close details</button>
             </div>
