@@ -118,8 +118,9 @@ export function MemberProfile({ active }) {
   const loanDueDate = loan => loan.due_at || loan.dueAt || "";
   const loanStatus = loan => String(loan.status || "").toLowerCase();
   const isOverdue = loan => {
+    if (loanStatus(loan) === "overdue") return true;
     const due = new Date(loanDueDate(loan)).getTime();
-    return Number.isFinite(due) && due < new Date().setHours(0, 0, 0, 0) && ["active", "overdue"].includes(loanStatus(loan));
+    return Number.isFinite(due) && due < new Date().setHours(0, 0, 0, 0) && loanStatus(loan) === "active";
   };
   const dueSoonCount = myLoans.filter(loan => {
     const due = new Date(loanDueDate(loan)).getTime();
