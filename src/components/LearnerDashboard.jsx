@@ -11,6 +11,7 @@ const dueTimestamp = item => {
   const timestamp = new Date(value).getTime();
   return Number.isFinite(timestamp) ? timestamp : NaN;
 };
+const isOverdueLoan = (item, todayTimestamp) => String(item.status || "").toLowerCase() === "overdue" || (Number.isFinite(dueTimestamp(item)) && dueTimestamp(item) < todayTimestamp);
 
 export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks = [], posts = [] }) {
   const { user, profile } = useAuth();
@@ -26,7 +27,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
   const sortedLoans = useMemo(() => [...activeLoans].sort((a, b) => dueTimestamp(a) - dueTimestamp(b)), [activeLoans]);
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const overdueLoans = activeLoans.filter(item => String(item.status || "").toLowerCase() === "overdue" || (Number.isFinite(dueTimestamp(item)) && dueTimestamp(item) < today.getTime()));
+  const overdueLoans = activeLoans.filter(item => isOverdueLoan(item, today.getTime()));
   const dueSoonLoans = activeLoans.filter(item => {
     const due = dueTimestamp(item);
     return String(item.status || "").toLowerCase() !== "overdue" && Number.isFinite(due) && due >= today.getTime() && due <= today.getTime() + 3 * 86400000;
@@ -102,7 +103,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
         <section className="learner-dashboard-panel learner-loans-panel">
           <div className="learner-panel-heading"><div><span className="learner-kicker">KEEP ON TRACK</span><h2>My borrowing</h2></div><button type="button" onClick={() => onNavigate("profileSection")}>View all <span aria-hidden="true">→</span></button></div>
           {activeLoans.length ? <div className="learner-loan-list">{sortedLoans.slice(0,3).map(item => (
-            <article className="learner-loan-item" key={item.id}><span className="learner-loan-symbol">▤</span><div><strong>{item.book_title || item.bookTitle || "Library book"}</strong><small>{dueTimestamp(item) < today.getTime() ? "Overdue · " : "Due "}{formatDate(item.due_at || item.dueAt)}</small></div><span className={String(item.status).toLowerCase() === "overdue" ? "loan-status overdue" : "loan-status"}>{String(item.status || "active").replace(/^./, x => x.toUpperCase())}</span></article>
+            <article className="learner-loan-item" key={item.id}><span className="learner-loan-symbol">▤</span><div><strong>{item.book_title || item.bookTitle || "Library book"}</strong><small>{isOverdueLoan(item, today.getTime()) ? "Overdue · " : "Due "}{formatDate(item.due_at || item.dueAt)}</small></div><span className={String(item.status).toLowerCase() === "overdue" ? "loan-status overdue" : "loan-status"}>{String(item.status || "active").replace(/^./, x => x.toUpperCase())}</span></article>
           ))}</div> : <div className="learner-empty-state compact"><span>◷</span><strong>No active loans</strong><p>When you borrow a book, its due date and status will appear here.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Find a book</button></div>}
         </section>
       </div>
