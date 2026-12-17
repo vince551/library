@@ -181,18 +181,18 @@ export function MemberProfile({ active }) {
               <div className="profile-edit-actions"><span className="profile-readonly">Login ID: {profile?.loginCode || "—"} · Membership: {profile?.libraryNumber || "Pending"}</span><div><button type="button" className="btn btn-outline" onClick={() => { setEditing(false); setForm({ fullName: profile?.fullName || "", email: profile?.email || "", phone: profile?.phone || "", address: profile?.address || "" }); }}>Cancel</button> <button type="submit" disabled={saving}>{saving ? "Saving…" : "Save changes"}</button></div></div>
             </form> : <div className="profile-edit-actions"><span className="profile-readonly">{profile?.email || "No email"} · {profile?.phone || "No phone added"}</span><button type="button" onClick={() => setEditing(true)}>Edit details</button></div>}
           </div>
-          <h3>My requests and loans</h3>
+          <div className="learner-circulation-heading"><div><p className="eyebrow">BORROWING HISTORY</p><h3>My requests and loans</h3></div><span>{items.length} records</span></div>
           <div id="myLoansList" className="stack-list">
             {items.length === 0 ? (
               <p className="muted">No requests or loans yet.</p>
             ) : items.map(item => (
-              <div key={item.id} className="stack-item">
+              <div key={item.id} className={"stack-item learner-circulation-item" + (item.kind === "Loan" && isOverdue(item) ? " is-overdue" : "")}>
                 <h4>{item.book_title ?? item.bookTitle ?? "Library book"}</h4>
                 <span className={"member-circulation-status is-" + String(item.status || "pending").toLowerCase()}>{item.kind === "Request" ? (String(item.status).toLowerCase() === "approved" ? "Approved · Awaiting issue" : String(item.status).toLowerCase() === "fulfilled" ? "Issued" : String(item.status || "pending").replace(/^./, value => value.toUpperCase())) : (String(item.status).toLowerCase() === "overdue" ? "Overdue · Please return" : String(item.status).toLowerCase() === "returned" ? "Returned" : "On loan")}</span>
                 <small>{item.request_number || item.loan_number || "Reference pending"}</small>
                 {(item.created_at ?? item.createdAt) ? <small>Recorded: {formatDate(item.created_at ?? item.createdAt)}</small> : null}
-                {(item.due_at ?? item.dueAt) ? <p>Due date: {formatDate(item.due_at ?? item.dueAt)}</p> : null}
-                {item.kind === "Loan" && String(item.status).toLowerCase() === "active" && Number(item.renewals_used || 0) < 2 && new Date(item.due_at).getTime() >= Date.now() ? <button className="btn btn-outline btn-sm" type="button" disabled={renewingId === item.id} onClick={() => void renewLoan(item)}>{renewingId === item.id ? "Renewing…" : `Renew loan (${2 - Number(item.renewals_used || 0)} left)`}</button> : null}
+                {loanDueDate(item) ? <p className={item.kind === "Loan" && isOverdue(item) ? "learner-overdue-copy" : ""}>Due date: {formatDate(loanDueDate(item))}{item.kind === "Loan" && isOverdue(item) ? " · Return as soon as possible" : ""}</p> : null}
+                {item.kind === "Loan" && String(item.status).toLowerCase() === "active" && Number(item.renewals_used || 0) < 2 && new Date(loanDueDate(item)).getTime() >= Date.now() ? <button className="btn btn-outline btn-sm" type="button" disabled={renewingId === item.id} onClick={() => void renewLoan(item)}>{renewingId === item.id ? "Renewing…" : `Renew loan (${2 - Number(item.renewals_used || 0)} left)`}</button> : null}
               </div>
             ))}
           </div>
