@@ -16,7 +16,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
   const { user, profile } = useAuth();
   const { myLoans = [], myRequests = [], recentReads = [], refreshMember } = useLibrary();
 
-  useEffect(() => { void refreshMember(); }, [refreshMember]);
+  useEffect(() => { if (active) void refreshMember(); }, [active, refreshMember]);
 
   const activeLoans = useMemo(() => myLoans.filter(item => activeStatuses.has(String(item.status || "").toLowerCase())), [myLoans]);
   const pendingRequests = useMemo(() => myRequests.filter(item => pendingStatuses.has(String(item.status || "").toLowerCase())), [myRequests]);
@@ -34,6 +34,9 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
   const latestUpdates = useMemo(() => [...posts].sort((a, b) => dateMillis(b.date || b.createdAt) - dateMillis(a.date || a.createdAt)).slice(0, 2), [posts]);
   const firstName = (profile?.fullName || user?.full_name || "Learner").trim().split(/\s+/)[0];
   const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
+  const rejected = String(profile?.membershipStatus || profile?.membership_status || "").toLowerCase() === "rejected";
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const avatar = profile?.photoURL || "";
 
   return (
@@ -41,7 +44,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
       <div className="learner-welcome">
         <div className="learner-welcome-copy">
           <span className="learner-kicker">AMG LEARNER SPACE</span>
-          <h1>Good to see you, {firstName}.</h1>
+          <h1>{greeting}, {firstName}.</h1>
           <p>Your next discovery is waiting. Pick up where you left off or explore something new.</p>
           <div className="learner-welcome-actions">
             <button className="btn btn-light" type="button" onClick={() => onNavigate("libShelfSection")}>Explore the library <span aria-hidden="true">↗</span></button>
@@ -50,7 +53,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
         </div>
         <div className="learner-welcome-profile">
           <div className="learner-avatar">{avatar ? <img src={avatar} alt="" /> : <span>{firstName.slice(0,1).toUpperCase()}</span>}</div>
-          <div><strong>{profile?.fullName || user?.full_name || "AMG Learner"}</strong><span>{approved ? "Approved member" : "Membership pending"}</span></div>
+          <div><strong>{profile?.fullName || user?.full_name || "AMG Learner"}</strong><span>{approved ? "Approved member" : rejected ? "Application needs attention" : "Membership pending"}</span></div>
           <span className="learner-member-mark">AMG<br/>MEMBER</span>
         </div>
         <div className="learner-welcome-decoration" aria-hidden="true" />
@@ -71,7 +74,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
       <div className="learner-stat-grid">
         <article className="learner-stat-card"><span className="learner-stat-icon green">▤</span><div><strong>{activeLoans.length}</strong><span>Active loans</span></div><small>Books with you</small></article>
         <article className="learner-stat-card"><span className="learner-stat-icon blue">◷</span><div><strong>{pendingRequests.length}</strong><span>Requests in progress</span></div><small>Awaiting an update</small></article>
-        <article className="learner-stat-card"><span className="learner-stat-icon amber">▣</span><div><strong>{books.length + ebooks.length}</strong><span>Library resources</span></div><small>Print and digital</small></article>
+        <article className="learner-stat-card"><span className="learner-stat-icon amber">▣</span><div><strong>{books.length + ebooks.length}</strong><span>Library resources</span></div><small>In the catalogue</small></article>
         <article className="learner-stat-card"><span className="learner-stat-icon green">↗</span><div><strong>{recentReads.length}</strong><span>Recent reads</span></div><small>Your reading activity</small></article>
       </div>
 
@@ -110,7 +113,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
             <span className="learner-reading-arrow" aria-hidden="true">→</span>
           </button>
         ))}</div> : <div className="learner-reading-empty"><strong>Your reading journey starts here</strong><p>Open a PDF or download an EPUB from the Lib Shelf and it will appear here for quick access.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Explore digital books</button></div>}
-        <p className="learner-reading-note">Your last PDF page and reading percentage are saved automatically on this device for your account.</p>
+        <p className="learner-reading-note">Reading position is saved on this device for your account. It is not yet synced across devices.</p>
       </section>
 
       <section className="learner-quick-links">
