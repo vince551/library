@@ -28,7 +28,8 @@ export function AnnouncementCards({ id, items = [], emptyText }) {
               <span className="announcement-kind">{kind}</span>
               <time>{formatDate(item.date || item.createdAt)}</time>
             </div>
-            {item.imageUrl ? <img className="announcement-card-image" src={item.imageUrl} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : null}\n            <h3 className="announcement-card-title">{item.title || "Library update"}</h3>
+            {item.imageUrl ? <img className="announcement-card-image" src={item.imageUrl} alt="" loading="lazy" decoding="async" referrerPolicy="no-referrer" /> : null}
+            <h3 className="announcement-card-title">{item.title || "Library update"}</h3>
             <p className="announcement-card-body">{item.body}</p>
             <div className="announcement-card-footer">
               <span>{readingMinutes(item.body)} min read</span>
