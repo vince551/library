@@ -19,6 +19,10 @@ export const useAuth = () => useContext(AuthContext);
 function toProfile(user) {
   if (!user) return null;
 
+  const rawMembershipStatus = String(user.status || user.membership_status || user.membershipStatus || "").toLowerCase();
+  const isApproved = Boolean(user.is_approved ?? user.isApproved ?? ["active", "approved"].includes(rawMembershipStatus));
+  const membershipStatus = isApproved ? "active" : (rawMembershipStatus || "pending");
+
   return {
     fullName: user.full_name || user.fullName || "",
     role: user.role || "member",
@@ -36,9 +40,9 @@ function toProfile(user) {
     guardianRelation: user.guardian_relation || user.guardianRelation || "",
     guardianPhone: user.guardian_phone || user.guardianPhone || "",
     photoURL: user.photoURL || user.photo_url || (user.avatar_choice ? avatarSeedUrl(user.avatar_choice) : ""),
-    isApproved: user.status === "active",
+    isApproved,
     approvedAt: user.approved_at || user.approvedAt || null,
-    membershipStatus: user.status || "pending"
+    membershipStatus
   };
 }
 
