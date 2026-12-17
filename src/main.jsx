@@ -17,8 +17,11 @@ import "./styles/ebook-reader.css";
 import "./styles/whole-site-responsive.css";
 import "./styles/catalogue-premium.css";
 import App from "./App.jsx";
+import { AppErrorBoundary } from "./components/AppErrorBoundary.jsx";
 
-createRoot(document.getElementById("root")).render(<App />);
+createRoot(document.getElementById("root")).render(
+  <AppErrorBoundary><App /></AppErrorBoundary>
+);
 
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   window.addEventListener("load", () => {
