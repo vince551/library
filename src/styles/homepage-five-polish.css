@@ -1,0 +1,101 @@
+/* AMG Library — coordinated five-section visual refinement. Scoped to public-facing surfaces. */
+
+/* 01 — Featured reading shelf */
+#heroSection .home-featured-section {
+  position:relative; overflow:hidden; margin:28px 0; border:1px solid #e1ece4;
+  border-radius:27px; background:linear-gradient(145deg,#f3f9f4 0%,#fff 56%,#f7fbf8 100%);
+  box-shadow:0 18px 46px rgba(19,57,39,.065),inset 0 1px 0 #fff;
+}
+#heroSection .featured-heading { align-items:flex-end; gap:24px; margin-bottom:24px; }
+#heroSection .featured-heading h2 { max-width:650px; color:#153b2d; font-size:clamp(27px,3.5vw,41px); line-height:1.08; letter-spacing:-.055em; text-wrap:balance; }
+#heroSection .featured-heading > div:first-child > p:last-child { max-width:570px; color:#687d72; font-size:13px; line-height:1.75; }
+#heroSection .featured-books-grid { align-items:stretch; gap:16px; }
+#heroSection .featured-book-card { display:flex; min-width:0; overflow:hidden; flex-direction:column; border:1px solid #dfeae3; border-radius:19px; background:#fff; box-shadow:0 9px 26px rgba(20,59,45,.06); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+#heroSection .featured-book-card:hover { transform:translateY(-5px); border-color:#b8d9c5; box-shadow:0 19px 38px rgba(20,59,45,.12); }
+#heroSection .featured-book-cover { position:relative; display:grid; place-items:center; min-height:190px; overflow:hidden; padding:16px; background:radial-gradient(circle at 80% 12%,#fff,transparent 28%),linear-gradient(145deg,#edf6ef,#dcebe1); }
+#heroSection .featured-book-cover img { width:auto; max-width:100%; height:172px; object-fit:contain; filter:drop-shadow(0 10px 12px rgba(17,55,38,.18)); transition:transform .3s ease; }
+#heroSection .featured-book-card:hover .featured-book-cover img { transform:translateY(-3px) rotate(-1deg); }
+#heroSection .featured-format-tag { top:12px; right:12px; padding:6px 9px; border:1px solid rgba(255,255,255,.85); border-radius:999px; background:rgba(255,255,255,.83); color:#176346; font-size:8px; font-weight:900; letter-spacing:.12em; }
+#heroSection .featured-book-details { display:flex; flex:1; flex-direction:column; align-items:flex-start; gap:8px; padding:17px; }
+#heroSection .featured-book-category { padding:5px 8px; border:1px solid #e0ece4; border-radius:999px; background:#f2f8f3; color:#387554; font-size:9px; font-weight:800; }
+#heroSection .featured-book-details h3 { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:2; margin:2px 0 0; color:#183b2e; font-size:16px; line-height:1.35; letter-spacing:-.025em; }
+#heroSection .featured-book-author { color:#75847b; font-size:11px; }
+#heroSection .featured-availability { display:inline-flex; padding:6px 9px; border-radius:999px; background:#f2f4f2; color:#6c7770; font-size:9px; font-weight:800; }
+#heroSection .featured-availability.is-available { background:#eaf6ee; color:#167149; }
+#heroSection .featured-availability.is-limited { background:#fff5e5; color:#95611c; }
+#heroSection .featured-book-link { display:flex; width:100%; justify-content:space-between; margin-top:auto; padding:12px 0 0; border:0; border-top:1px solid #edf2ee; background:none; color:#087f5b; font-size:11px; font-weight:850; text-align:left; cursor:pointer; }
+
+/* 02 — Library Moments, richer editorial image rhythm */
+#momentsSection .moments-intro { border:1px solid rgba(255,255,255,.16); border-radius:28px; box-shadow:0 24px 60px rgba(7,37,25,.15); }
+#momentsSection .moments-intro-art { overflow:hidden; border:1px solid rgba(255,255,255,.35); border-radius:23px; box-shadow:0 18px 42px rgba(4,28,19,.2); }
+#momentsSection .moments-intro-art img { transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+#momentsSection .moments-intro-art:hover img { transform:scale(1.035); }
+#momentsSection .moments-section-heading { align-items:flex-end; gap:20px; }
+#momentsSection .moments-section-heading h3 { color:#173b2e; letter-spacing:-.045em; }
+#momentsSection .moment-story-card { overflow:hidden; border:1px solid #e1ebe4; border-radius:20px; background:linear-gradient(160deg,#fff,#f8fbf8); box-shadow:0 10px 28px rgba(20,59,45,.055); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+#momentsSection .moment-story-card:hover { transform:translateY(-5px); border-color:#c4dfcd; box-shadow:0 20px 40px rgba(20,59,45,.11); }
+#momentsSection .moment-story-image { overflow:hidden; }
+#momentsSection .moment-story-image img { transition:transform .45s ease; }
+#momentsSection .moment-story-card:hover .moment-story-image img { transform:scale(1.045); }
+#momentsSection .moment-story-copy { padding:19px 20px 21px; }
+#momentsSection .moment-story-copy h4 { color:#173b2e; letter-spacing:-.035em; }
+#momentsSection .moment-read-link { color:#087f5b; font-weight:850; }
+#momentsSection .moments-closing { border-radius:24px; box-shadow:0 18px 42px rgba(7,37,25,.12); }
+
+/* 03 — News and events */
+#newsSection { padding-bottom:12px; }
+#newsSection > .news-page-header { overflow:hidden; border-radius:26px; box-shadow:0 20px 48px rgba(16,59,39,.11); }
+#newsSection .news-list-heading h3 { color:#173b2e; letter-spacing:-.04em; }
+#newsSection #announcementsList > .announcement-card { border-radius:19px; box-shadow:0 10px 28px rgba(20,59,45,.055); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+#newsSection #announcementsList > .announcement-card:hover { transform:translateY(-4px); border-color:#bfdcc9; box-shadow:0 18px 36px rgba(20,59,45,.1); }
+#newsSection .announcement-card-image { border-radius:14px; }
+#newsSection .announcement-card-footer { color:#087f5b; }
+
+/* 04 — Learning stages: clear progression, not plain pills */
+#heroSection .home-levels { position:relative; overflow:hidden; border:1px solid #e0ebe3; border-radius:25px; background:radial-gradient(circle at 95% 5%,rgba(16,185,129,.1),transparent 28%),linear-gradient(145deg,#f1f8f2,#fff 65%,#f7fbf8); box-shadow:0 16px 40px rgba(20,59,45,.06); }
+#heroSection .home-levels .section-header h2 { color:#173b2e; font-size:clamp(26px,3.2vw,38px); letter-spacing:-.05em; }
+#heroSection .level-chips { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:11px; }
+#heroSection .level-chips > span { position:relative; display:flex; align-items:center; min-height:62px; padding:13px 15px 13px 43px; border:1px solid #dfeae3; border-radius:15px; background:rgba(255,255,255,.88); color:#315b46; font-size:12px; font-weight:800; box-shadow:0 6px 18px rgba(20,59,45,.04); transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease; }
+#heroSection .level-chips > span::before { position:absolute; left:14px; display:grid; place-items:center; width:19px; height:19px; border-radius:7px; background:#eaf5ed; color:#087f5b; font-size:10px; font-weight:950; content:"✓"; }
+#heroSection .level-chips > span:hover { transform:translateY(-3px); border-color:#b8d9c5; box-shadow:0 12px 24px rgba(20,59,45,.08); }
+#heroSection .level-chips > span:last-child { background:#eaf5ed; border-color:#cfe5d6; color:#176346; }
+
+/* 05 — Footer: stronger hierarchy and more intentional spacing */
+.amg-institutional-footer { position:relative; }
+.amg-institutional-footer::before { display:block; width:100%; height:3px; background:linear-gradient(90deg,#0b956b,#6ee7b7,#d3eadb); content:""; }
+.amg-institutional-footer .footer-main { padding-top:48px; }
+.amg-institutional-footer .footer-link-column h2 { position:relative; padding-bottom:10px; }
+.amg-institutional-footer .footer-link-column h2::after { position:absolute; bottom:0; left:0; width:25px; height:2px; border-radius:2px; background:#39bd88; content:""; }
+.amg-institutional-footer .footer-brand-column > p { max-width:340px; }
+.amg-institutional-footer .footer-note-column { padding:19px; border:1px solid rgba(110,231,183,.15); border-radius:18px; background:rgba(255,255,255,.035); }
+.amg-institutional-footer .footer-bottom { letter-spacing:.025em; }
+.amg-institutional-footer a:focus-visible { outline:2px solid #6ee7b7; outline-offset:4px; border-radius:4px; }
+
+@media(max-width:900px) {
+  #heroSection .level-chips { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  #heroSection .home-featured-section { padding:20px 15px; border-radius:20px; }
+  #heroSection .featured-heading { align-items:flex-start; flex-direction:column; gap:12px; }
+  #heroSection .featured-heading h2 { font-size:29px; }
+  #heroSection .featured-books-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #heroSection .featured-book-cover { min-height:145px; padding:10px; }
+  #heroSection .featured-book-cover img { height:126px; }
+  #heroSection .featured-book-details { padding:12px; gap:7px; }
+  #heroSection .featured-book-details h3 { font-size:13px; }
+  #heroSection .featured-book-author { font-size:10px; }
+  #heroSection .featured-book-link { font-size:10px; }
+  #momentsSection .moments-intro { border-radius:19px; }
+  #momentsSection .moment-story-card { border-radius:16px; }
+  #momentsSection .moment-story-copy { padding:15px; }
+  #newsSection > .news-page-header { border-radius:19px; }
+  #heroSection .home-levels { padding:20px 15px; border-radius:19px; }
+  #heroSection .level-chips { grid-template-columns:1fr; gap:8px; }
+  #heroSection .level-chips > span { min-height:52px; padding:11px 13px 11px 40px; font-size:11px; }
+  .amg-institutional-footer .footer-main { padding-top:32px; }
+  .amg-institutional-footer .footer-note-column { padding:15px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #heroSection .featured-book-card,#heroSection .featured-book-cover img,#momentsSection .moment-story-card,#momentsSection .moment-story-image img,#heroSection .level-chips > span { transition:none; }
+  #heroSection .featured-book-card:hover,#momentsSection .moment-story-card:hover,#heroSection .level-chips > span:hover { transform:none; }
+}
