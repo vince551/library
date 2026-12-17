@@ -5,6 +5,7 @@ import { LibraryProvider, useLibrary } from "./store/LibraryProvider";
 import { Navbar } from "./components/Navbar";
 import { LearnerSidebar } from "./components/LearnerSidebar";
 import { Hero } from "./components/Hero";
+import { AboutSection } from "./components/AboutSection";
 import { LibShelf } from "./components/LibShelf";
 import { MemberProfile } from "./components/MemberProfile";
 import { NewsSection } from "./components/NewsSection";
@@ -34,6 +35,7 @@ const INITIAL_RESET_TOKEN = (() => {
 
 const MemoNavbar = memo(Navbar);
 const MemoHero = memo(Hero);
+const MemoAboutSection = memo(AboutSection);
 const MemoLibShelf = memo(LibShelf);
 const MemoMemberProfile = memo(MemberProfile);
 const MemoNewsSection = memo(NewsSection);
@@ -42,6 +44,7 @@ const MemoDesk = memo(Desk);
 
 const VALID_SECTIONS = new Set([
   "heroSection",
+  "aboutSection",
   "libShelfSection",
   "profileSection",
   "newsSection",
@@ -131,6 +134,7 @@ function Shell() {
     {user?.role === "member" ? <LearnerSidebar section={section} onNavigate={showSection} /> : section !== "librarianSection" ? <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} /> : null}
     {section !== "librarianSection" ? <main className={"container learner-experience" + (user?.role === "member" ? " amg-learner-main" : "")}>
       <MemoHero active={section === "heroSection"} onNavigate={showSection} onOpenAuth={openAuth} books={books} ebooks={ebooks} posts={publicPosts} />
+      <MemoAboutSection active={section === "aboutSection"} onNavigate={showSection} onOpenAuth={openAuth} />
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
       <MemoNewsSection active={section === "newsSection"} posts={publicPosts} />
