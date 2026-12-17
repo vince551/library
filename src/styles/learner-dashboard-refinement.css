@@ -34,3 +34,48 @@
 @media(prefers-reduced-motion:reduce){
   .amg-learner-main .learner-book-item,.amg-learner-main .learner-reading-item,.amg-learner-main .learner-stat-card{transition:none!important}
 }
+
+/* Learner catalogue */
+.amg-learner-main .amg-learner-catalogue .catalogue-heading{padding:clamp(22px,3vw,34px);border:1px solid #e0ece4;border-radius:22px;background:linear-gradient(130deg,#f4faf5,#fff 62%,#eef7f1)}
+.amg-learner-main .amg-learner-catalogue .catalogue-summary{display:flex;flex-wrap:wrap;gap:10px}
+.amg-learner-main .amg-learner-catalogue .catalogue-summary>span{padding:8px 12px;border:1px solid #e2eee6;border-radius:999px;background:#fff;color:#476354;font-size:12px}
+.amg-learner-main .amg-learner-catalogue .catalogue-summary strong{color:#087f5b}
+.amg-learner-main .amg-learner-catalogue .catalogue-toolbar{padding:14px;border:1px solid #e5eee8;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(20,67,45,.045)}
+.amg-learner-main .amg-learner-catalogue .catalogue-search input,.amg-learner-main .amg-learner-catalogue .catalogue-filter select{min-height:44px;border-radius:11px}
+.amg-learner-main .amg-learner-catalogue .catalogue-favourites-toggle{min-height:42px;padding:0 14px;border:1px solid #cfe3d6;border-radius:11px;background:#f5faf6;color:#176b4e;font-weight:700;cursor:pointer}
+.amg-learner-main .amg-learner-catalogue .catalogue-favourites-toggle.active{border-color:#087f5b;background:#e7f5ec;color:#075b40}
+.amg-learner-main .amg-learner-catalogue .catalogue-results-line{padding:10px 2px;color:#607568;font-size:13px}
+.amg-learner-main .amg-learner-catalogue .catalogue-card{overflow:hidden;border:1px solid #e3ece6;border-radius:17px;box-shadow:0 8px 22px rgba(16,61,40,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.amg-learner-main .amg-learner-catalogue .catalogue-card:hover{transform:translateY(-3px);border-color:#b8d9c5;box-shadow:0 17px 34px rgba(16,61,40,.10)}
+.amg-learner-main .amg-learner-catalogue .catalogue-cover img{transition:transform .3s ease}
+.amg-learner-main .amg-learner-catalogue .catalogue-card:hover .catalogue-cover img{transform:scale(1.035)}
+.amg-learner-main .amg-learner-catalogue .catalogue-card .book-actions{gap:8px}
+.amg-learner-main .amg-learner-catalogue .catalogue-card .book-actions button{min-height:40px}
+.amg-learner-main .amg-learner-catalogue .catalogue-card .star-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.72);border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+/* Membership, digital card and circulation */
+.amg-learner-main .amg-learner-membership .section-header{margin-bottom:18px}
+.amg-learner-main .learner-membership-notice{padding:17px 20px;border-radius:14px}
+.amg-learner-main .learner-membership-notice p{margin:5px 0 0}
+.amg-learner-main .learner-membership-notice.is-rejected{border-color:#efc9bd;background:#fff5f1}
+.amg-learner-main .learner-membership-status{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:15px 18px;border:1px solid #cfe5d7;border-radius:15px;background:linear-gradient(100deg,#f0faf3,#fff)}
+.amg-learner-main .learner-membership-status-dot{width:10px;height:10px;flex:none;border-radius:50%;background:#16a36b;box-shadow:0 0 0 4px #dff3e7}
+.amg-learner-main .learner-membership-status>div{display:grid;gap:3px;min-width:0}
+.amg-learner-main .learner-membership-status small{color:#648071}
+.amg-learner-main .learner-membership-status>span:last-child{margin-left:auto;color:#176b4e;font-size:12px;font-weight:800}
+.amg-learner-main .learner-circulation-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin:0 0 20px}
+.amg-learner-main .learner-circulation-summary article{display:grid;gap:5px;min-height:82px;padding:15px;border:1px solid #e2ece5;border-radius:14px;background:#fff}
+.amg-learner-main .learner-circulation-summary article strong{color:#0d674a;font-size:25px;line-height:1}
+.amg-learner-main .learner-circulation-summary article span{color:#65786c;font-size:12px}
+.amg-learner-main .learner-circulation-summary article.has-alert{border-color:#f0c8bc;background:#fff6f2}
+.amg-learner-main .learner-circulation-summary article.has-alert strong{color:#b54735}
+.amg-learner-main .learner-circulation-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.amg-learner-main .learner-circulation-heading .eyebrow{margin:0 0 4px}
+.amg-learner-main .learner-circulation-heading h3{margin:0}
+.amg-learner-main .learner-circulation-heading>span{color:#718477;font-size:12px}
+.amg-learner-main .learner-circulation-item{position:relative;padding:16px;border:1px solid #e5ece7;border-radius:13px;background:#fff}
+.amg-learner-main .learner-circulation-item.is-overdue{border-color:#efc7bc;background:#fffaf8}
+.amg-learner-main .learner-circulation-item .learner-overdue-copy{color:#b54735;font-weight:700}
+.amg-learner-main .learner-circulation-item button{min-height:36px;margin-top:8px}
+@media(max-width:760px){.amg-learner-main .learner-circulation-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.amg-learner-main .amg-learner-catalogue .catalogue-toolbar{gap:9px}}
+@media(max-width:460px){.amg-learner-main .learner-membership-status{align-items:flex-start;flex-wrap:wrap}.amg-learner-main .learner-membership-status>span:last-child{width:100%;margin-left:22px}.amg-learner-main .learner-circulation-summary article{min-height:74px;padding:12px}}
+@media(prefers-reduced-motion:reduce){.amg-learner-main .amg-learner-catalogue .catalogue-card,.amg-learner-main .amg-learner-catalogue .catalogue-cover img{transition:none}}
