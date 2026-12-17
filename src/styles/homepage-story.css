@@ -44,3 +44,53 @@
   .home-story-card,.home-story-link { transition:none; }
   .home-story-card:hover,.home-story-link:hover { transform:none; }
 }
+
+
+/* Premium services grid */
+.home-services {
+  position:relative; overflow:hidden; margin:28px 0; padding:clamp(24px,4vw,48px);
+  border:1px solid rgba(255,255,255,.9); border-radius:28px;
+  background:radial-gradient(circle at 92% 0%,rgba(16,185,129,.12),transparent 30%),linear-gradient(145deg,#f1f8f2 0%,#fff 58%,#f5faf6 100%);
+  box-shadow:0 20px 52px rgba(18,55,40,.075),inset 0 1px 0 #fff;
+}
+.home-services-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:30px; }
+.home-services-heading > div { max-width:700px; }
+.home-services-heading .eyebrow { color:#07805b; font-size:10px; font-weight:900; letter-spacing:.19em; }
+.home-services-heading h2 { margin:9px 0 10px; color:#143b2d; font-size:clamp(30px,4vw,46px); line-height:1.04; letter-spacing:-.06em; text-wrap:balance; }
+.home-services-heading h2 span { color:#10a875; }
+.home-services-heading > div > p:last-child { margin:0; color:#657b70; font-size:14px; line-height:1.7; }
+.home-services-stamp { display:grid; place-content:center; flex:0 0 76px; width:76px; height:76px; border:1px solid rgba(8,127,91,.2); border-radius:22px; background:linear-gradient(145deg,#fff,#e4f2e9); color:#075b43; text-align:center; font-size:19px; font-weight:950; letter-spacing:-.07em; box-shadow:0 12px 28px rgba(7,91,67,.09); transform:rotate(5deg); }
+.home-services-stamp small { margin-top:2px; font-size:7px; letter-spacing:.2em; }
+.home-feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.home-feature {
+  position:relative; display:flex; min-height:190px; flex-direction:column; align-items:flex-start;
+  overflow:hidden; padding:21px 21px 19px; border:1px solid #e0ebe3; border-radius:19px;
+  background:rgba(255,255,255,.83); box-shadow:0 8px 24px rgba(20,59,45,.045);
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.home-feature:hover { transform:translateY(-5px); border-color:rgba(8,127,91,.3); box-shadow:0 18px 34px rgba(20,59,45,.1); }
+.home-feature-top { display:flex; width:100%; align-items:center; justify-content:space-between; margin-bottom:21px; }
+.home-feature-number { display:grid; place-items:center; width:38px; height:38px; border:1px solid #dcebe1; border-radius:12px; background:#edf6ef; color:#087f5b; font-size:11px; font-weight:900; letter-spacing:.04em; }
+.home-feature-arrow { color:#93aa9b; font-size:18px; transition:transform .2s ease,color .2s ease; }
+.home-feature:hover .home-feature-arrow { transform:translate(3px,-3px); color:#07805b; }
+.home-feature h3 { margin:0 0 8px; color:#173b2e; font-size:17px; line-height:1.25; letter-spacing:-.025em; }
+.home-feature p { max-width:34ch; margin:0; color:#687d72; font-size:12px; line-height:1.75; }
+.home-feature-rule { width:30px; height:3px; margin-top:auto; padding-top:17px; background:linear-gradient(90deg,#0b956b,#b9ddc6); background-clip:content-box; }
+.home-services-footnote { display:flex; align-items:center; gap:9px; margin:24px 0 0; color:#587366; font-size:11px; font-weight:650; }
+.home-services-footnote span { color:#0b956b; font-size:16px; }
+@media(max-width:850px) { .home-feature-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:560px) {
+  .home-services { margin:18px 0; padding:21px 15px; border-radius:21px; }
+  .home-services-heading { gap:10px; margin-bottom:20px; }
+  .home-services-heading h2 { font-size:clamp(27px,8vw,36px); }
+  .home-services-heading > div > p:last-child { max-width:29ch; font-size:12px; }
+  .home-services-stamp { flex-basis:52px; width:52px; height:52px; border-radius:15px; font-size:14px; }
+  .home-services-stamp small { font-size:6px; }
+  .home-feature-grid { grid-template-columns:1fr; gap:10px; }
+  .home-feature { min-height:0; padding:17px; }
+  .home-feature-top { margin-bottom:13px; }
+  .home-feature p { max-width:none; }
+  .home-feature-rule { margin-top:12px; padding-top:12px; }
+  .home-services-footnote { align-items:flex-start; font-size:10px; line-height:1.6; }
+}
+@media(prefers-reduced-motion:reduce) { .home-feature,.home-feature-arrow { transition:none; } .home-feature:hover { transform:none; } }
