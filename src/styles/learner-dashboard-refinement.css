@@ -283,3 +283,81 @@
 @media(prefers-reduced-motion:reduce) {
   .amg-learner-main #momentsSection .moment-story-image img { transition: none; }
 }
+
+
+/* Announcement feed layout and media treatment. */
+.amg-learner-main #newsSection .announcement-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.amg-learner-main #newsSection .announcement-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 0 18px 16px;
+}
+.amg-learner-main #newsSection .announcement-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 0 12px;
+  color: #819186;
+  font-size: 11px;
+}
+.amg-learner-main #newsSection .announcement-kind {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #eaf6ee;
+  color: #176448;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.amg-learner-main #newsSection .announcement-card[data-kind="event"] .announcement-kind {
+  background: #edf4fa;
+  color: #356b8b;
+}
+.amg-learner-main #newsSection .announcement-card-image {
+  width: calc(100% + 36px);
+  max-width: none;
+  max-height: 260px;
+  margin: 0 -18px 14px;
+  object-fit: cover;
+}
+.amg-learner-main #newsSection .announcement-card-title {
+  margin: 0 0 8px;
+  color: #173b2d;
+  font-size: 19px;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.amg-learner-main #newsSection .announcement-card-body {
+  color: #6d8174;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.amg-learner-main #newsSection .announcement-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  color: #91a096;
+  font-size: 10px;
+}
+.amg-learner-main #newsSection .announcement-empty-state {
+  grid-column: 1 / -1;
+  padding: 34px 20px;
+  border: 1px dashed #d4e5d9;
+  border-radius: 17px;
+  background: #f8fbf8;
+  text-align: center;
+}
+.amg-learner-main #newsSection .announcement-empty-state h3 { color: #1d5038; }
+.amg-learner-main #newsSection .announcement-empty-state p { max-width: 520px; margin-inline: auto; color: #75877b; line-height: 1.7; }
+@media(max-width:680px) {
+  .amg-learner-main #newsSection .announcement-grid { grid-template-columns: minmax(0,1fr); }
+  .amg-learner-main #newsSection .announcement-card { padding-inline: 14px; }
+  .amg-learner-main #newsSection .announcement-card-image { width: calc(100% + 28px); margin-inline: -14px; }
+}
