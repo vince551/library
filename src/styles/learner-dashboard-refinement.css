@@ -79,3 +79,26 @@
 @media(max-width:760px){.amg-learner-main .learner-circulation-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.amg-learner-main .amg-learner-catalogue .catalogue-toolbar{gap:9px}}
 @media(max-width:460px){.amg-learner-main .learner-membership-status{align-items:flex-start;flex-wrap:wrap}.amg-learner-main .learner-membership-status>span:last-child{width:100%;margin-left:22px}.amg-learner-main .learner-circulation-summary article{min-height:74px;padding:12px}}
 @media(prefers-reduced-motion:reduce){.amg-learner-main .amg-learner-catalogue .catalogue-card,.amg-learner-main .amg-learner-catalogue .catalogue-cover img{transition:none}}
+
+
+/* Learner notifications — clearer states, touch targets and narrow-screen layout. */
+.amg-learner-sidebar .amg-notifications{position:relative}
+.amg-learner-sidebar .amg-notification-trigger{min-height:42px;border:1px solid #dcebe1;border-radius:12px;background:#fff;color:#174d38;font-weight:700}
+.amg-learner-sidebar .amg-notification-trigger:focus-visible,.amg-learner-sidebar .amg-notification-panel button:focus-visible{outline:3px solid rgba(8,127,91,.25);outline-offset:2px}
+.amg-learner-sidebar .amg-notification-panel{width:min(390px,calc(100vw - 28px));max-height:min(560px,calc(100vh - 100px));overflow:auto;border:1px solid #dce9e0;border-radius:17px;background:#fff;box-shadow:0 22px 55px rgba(12,48,32,.18)}
+.amg-learner-sidebar .amg-notification-heading{position:sticky;top:0;z-index:2;padding:15px 16px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid #edf2ee}
+.amg-learner-sidebar .amg-notification-tools button{min-height:34px;padding:0 9px;border:1px solid #dce9e0;border-radius:9px;background:#f7faf7;color:#245b42;font-size:11px;font-weight:700}
+.amg-learner-sidebar .amg-notification-tools button:disabled{opacity:.55;cursor:wait}
+.amg-learner-sidebar .amg-notification-item{width:100%;min-height:76px;padding:13px 15px;text-align:left}
+.amg-learner-sidebar .amg-notification-item.is-unread{background:#f2faf4}
+.amg-learner-sidebar .amg-notification-item:hover{background:#f7fbf8}
+.amg-learner-sidebar .amg-notification-copy{min-width:0;overflow-wrap:anywhere}
+.amg-learner-sidebar .amg-notification-copy small{display:block;margin-top:5px;color:#829187;font-size:10px}
+.amg-learner-sidebar .amg-notification-empty{display:grid;gap:5px;padding:24px 18px;color:#718276;text-align:center;font-size:12px}
+.amg-learner-sidebar .amg-notification-empty strong{color:#245b42;font-size:14px}
+.amg-learner-sidebar .amg-notification-error{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px;padding:10px 12px;border:1px solid #f0d0c8;border-radius:10px;background:#fff6f3;color:#a74332;font-size:12px}
+.amg-learner-sidebar .amg-notification-error button{flex:none;color:#8c3528;font-weight:800;text-decoration:underline}
+@media(max-width:760px){
+  .amg-learner-sidebar .amg-notification-panel{position:fixed;top:64px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 82px)}
+  .amg-learner-sidebar .amg-notification-item{min-height:72px}
+}
