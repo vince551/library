@@ -112,6 +112,21 @@ export function MemberProfile({ active }) {
     }
   };
 
+  const membershipStatus = String(profile?.membershipStatus || profile?.membership_status || "").toLowerCase();
+  const isApproved = Boolean(profile?.isApproved ?? profile?.is_approved);
+  const isRejected = membershipStatus === "rejected";
+  const loanDueDate = loan => loan.due_at || loan.dueAt || "";
+  const loanStatus = loan => String(loan.status || "").toLowerCase();
+  const isOverdue = loan => {
+    const due = new Date(loanDueDate(loan)).getTime();
+    return Number.isFinite(due) && due < new Date().setHours(0, 0, 0, 0) && ["active", "overdue"].includes(loanStatus(loan));
+  };
+  const dueSoonCount = myLoans.filter(loan => {
+    const due = new Date(loanDueDate(loan)).getTime();
+    const today = new Date().setHours(0, 0, 0, 0);
+    return ["active", "overdue"].includes(loanStatus(loan)) && Number.isFinite(due) && due >= today && due <= today + 3 * 86400000;
+  }).length;
+  const overdueCount = myLoans.filter(isOverdue).length;
   const items = [
     ...myRequests.map(item => ({ ...item, kind: "Request" })),
     ...myLoans.map(item => ({ ...item, kind: "Loan" }))
@@ -120,27 +135,39 @@ export function MemberProfile({ active }) {
   const stats = [
     ["Requests", myRequests.length],
     ["Approved", myRequests.filter(item => String(item.status).toLowerCase() === "approved").length],
-    ["Active loans", myLoans.filter(item => ["active", "overdue"].includes(String(item.status).toLowerCase())).length],
-    ["Returned", myLoans.filter(item => String(item.status).toLowerCase() === "returned").length]
+    ["Active loans", myLoans.filter(item => ["active", "overdue"].includes(loanStatus(item))).length],
+    ["Returned", myLoans.filter(item => loanStatus(item) === "returned").length]
   ];
 
   return (
-    <section id="profileSection" className={"section" + (active ? " active" : "")}>
+    <section id="profileSection" className={"section" + (active ? " active" : "") + (user?.role === "member" ? " amg-learner-membership" : "")}>
       <div className="section-header">
-        <h2>My learner profile</h2>
-        <p>Your membership information, card, requests and loan history.</p>
+        <p className="eyebrow">YOUR AMG ACCOUNT</p>
+        <h2>Membership &amp; Loans</h2>
+        <p>Your digital membership card, personal details, borrowing requests and return dates — all in one place.</p>
       </div>
 
-      {user && profile && !profile.isApproved && profile.membershipStatus !== "rejected" ? (
-        <div id="pendingApprovalNotice" className="notice notice-warning">
-          Your registration is awaiting librarian approval. You can explore the catalogue while you wait.
+      {user && profile && !isApproved && !isRejected ? (
+        <div id="pendingApprovalNotice" className="notice notice-warning learner-membership-notice">
+          <strong>Membership awaiting approval</strong>
+          <p>Your registration is with the librarian for review. You can explore digital resources while you wait; physical borrowing becomes available after approval.</p>
         </div>
       ) : null}
-      {user && profile?.membershipStatus === "rejected" ? (
-        <div id="membershipDecisionNotice" className="notice notice-warning">
-          Your membership application was denied. Please contact the librarian for assistance.
+      {user && isRejected ? (
+        <div id="membershipDecisionNotice" className="notice notice-warning learner-membership-notice is-rejected">
+          <strong>Membership application needs attention</strong>
+          <p>Please contact the librarian for guidance on the next steps. Your account details and this membership record remain available here.</p>
         </div>
       ) : null}
+      {user && isApproved ? (
+        <div className="learner-membership-status"><span className="learner-membership-status-dot" /><div><strong>Membership active</strong><small>Your learner account is approved for library borrowing.</small></div><span>{profile?.libraryNumber || "AMG Member"}</span></div>
+      ) : null}
+      <div className="learner-circulation-summary">
+        <article><strong>{myRequests.length}</strong><span>Requests submitted</span></article>
+        <article><strong>{myLoans.filter(loan => ["active", "overdue"].includes(loanStatus(loan))).length}</strong><span>Books on loan</span></article>
+        <article className={overdueCount ? "has-alert" : ""}><strong>{overdueCount}</strong><span>Overdue returns</span></article>
+        <article><strong>{dueSoonCount}</strong><span>Due in 3 days</span></article>
+      </div>
 
       <div className="profile-layout">
         <div className="card-preview-wrapper">
