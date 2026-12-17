@@ -59,7 +59,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
         <div className="learner-welcome-decoration" aria-hidden="true" />
       </div>
 
-      {!approved && (
+      {!approved && !rejected && (
         <div className="learner-status-notice">
           <span className="learner-status-icon">i</span>
           <div><strong>Your membership is being reviewed</strong><p>You can browse the catalogue while the librarian reviews your application. Borrowing access becomes available after approval.</p></div>
@@ -113,7 +113,7 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
             <span className="learner-reading-arrow" aria-hidden="true">→</span>
           </button>
         ))}</div> : <div className="learner-reading-empty"><strong>Your reading journey starts here</strong><p>Open a PDF or download an EPUB from the Lib Shelf and it will appear here for quick access.</p><button type="button" onClick={() => onNavigate("libShelfSection")}>Explore digital books</button></div>}
-        <p className="learner-reading-note">Reading position is saved on this device for your account. It is not yet synced across devices.</p>
+        <p className="learner-reading-note">Recently opened resources are saved on this device. PDF page position is controlled by your browser’s reader.</p>
       </section>
 
       <section className="learner-quick-links">
