@@ -19,6 +19,7 @@ export function NotificationBell({ onNavigate }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [updating, setUpdating] = useState(false);
+  const [markingId, setMarkingId] = useState("");
 
   const load = useCallback(async () => {
     if (!token || user?.role !== "member") return;
@@ -40,7 +41,9 @@ export function NotificationBell({ onNavigate }) {
   }, [load]);
 
   const markRead = async (item) => {
+    if (markingId || updating) return;
     if (!item.read_at) {
+      setMarkingId(String(item.id));
       try {
         await apiRequest("/notifications/" + encodeURIComponent(item.id) + "/read", { token, method: "PATCH" });
         setItems(current => current.map(entry => entry.id === item.id ? { ...entry, read_at: new Date().toISOString() } : entry));
@@ -48,6 +51,8 @@ export function NotificationBell({ onNavigate }) {
       } catch (err) {
         setError(err.message || "Could not update this notification.");
         return;
+      } finally {
+        setMarkingId("");
       }
     }
     setOpen(false);
@@ -55,7 +60,7 @@ export function NotificationBell({ onNavigate }) {
   };
 
   const markAllRead = async () => {
-    if (updating || unread < 1) return;
+    if (updating || markingId || unread < 1) return;
     setUpdating(true);
     try {
       await apiRequest("/notifications/read-all", { token, method: "PATCH" });
@@ -81,12 +86,12 @@ export function NotificationBell({ onNavigate }) {
         {unread > 0 && <b className="amg-notification-count">{unread > 99 ? "99+" : unread}</b>}
       </button>
       {open && (
-        <section className="amg-notification-panel" aria-label="Your notifications" aria-busy={loading || updating}>
+        <section className="amg-notification-panel" aria-label="Your notifications" aria-busy={loading || updating || Boolean(markingId)}>
           <header className="amg-notification-heading">
             <div><strong>Notifications</strong><small>{unread} unread</small></div>
             <div className="amg-notification-tools">
               <button type="button" onClick={() => void load()} aria-label="Refresh notifications" disabled={loading}>↻ Refresh</button>
-              {unread > 0 && <button type="button" onClick={() => void markAllRead()} disabled={updating}>{updating ? "Updating…" : "Mark all read"}</button>}
+              {unread > 0 && <button type="button" onClick={() => void markAllRead()} disabled={updating || Boolean(markingId)}>{updating ? "Updating…" : "Mark all read"}</button>}
             </div>
           </header>
           {error && <div className="amg-notification-error" role="alert"><span>{error}</span><button type="button" onClick={() => void load()}>Try again</button></div>}
@@ -96,6 +101,8 @@ export function NotificationBell({ onNavigate }) {
             {items.map(item => (
               <button type="button" key={item.id}
                 className={"amg-notification-item" + (item.read_at ? "" : " is-unread")}
+                disabled={Boolean(markingId) || updating}
+                aria-busy={markingId === String(item.id)}
                 onClick={() => void markRead(item)}>
                 <span className="amg-notification-dot" aria-hidden="true"></span>
                 <span className="amg-notification-copy">
