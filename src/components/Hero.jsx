@@ -67,8 +67,8 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
 
         <div className="hero-gallery" ref={galleryRef} aria-label="Learning at AMG Library">
           <img src="/images/learn.jpg" alt="Learners discovering new knowledge" fetchPriority="high" onError={event => { event.currentTarget.style.display = "none"; }} />
-          <img src="https://raw.githubusercontent.com/vince551/library/main/images/library.jpg.jpeg" alt="Learners reading and studying inside the AMG Library" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
-          <img src="https://raw.githubusercontent.com/vince551/library/main/images/toto.jpg.jpeg" alt="AMG Library learners taking part in a study session" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
+          <img src="/images/library.jpg.jpeg" alt="Learners reading and studying inside the AMG Library" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
+          <img src="/images/toto.jpg.jpeg" alt="AMG Library learners taking part in a study session" loading="lazy" onError={event => { event.currentTarget.style.display = "none"; }} />
           <div className="hero-image-note">
             <span className="hero-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></svg></span>
             <span><strong>Every page opens a possibility.</strong><small>Learn · Discover · Grow</small></span>
@@ -112,15 +112,15 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
         <p>AMG Library connects learners with books, digital learning resources and a supportive reading community. From early learning to university, we help every member discover knowledge, build confidence and develop lifelong learning habits.</p>
         <div className="about-photo-row">
           <article className="about-photo-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/mentor.jpg.jpeg" alt="Mentorship and guidance within the AMG Library community" loading="lazy" />
+            <img src="/images/mentor.jpg.jpeg" alt="Mentorship and guidance within the AMG Library community" loading="lazy" />
             <div><strong>Guidance, mentorship & learning</strong><p>Encouraging learners as they explore ideas, build confidence and grow.</p></div>
           </article>
           <article className="about-photo-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team.jpg.jpeg" alt="AMG Library team working together" loading="lazy" />
+            <img src="/images/team.jpg.jpeg" alt="AMG Library team working together" loading="lazy" />
             <div><strong>The people behind the library</strong><p>A community effort built around access, reading and lifelong learning.</p></div>
           </article>
           <article className="about-photo-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team1.jpg.jpeg" alt="AMG Library team and community" loading="lazy" />
+            <img src="/images/team1.jpg.jpeg" alt="AMG Library team and community" loading="lazy" />
             <div><strong>Our wider community</strong><p>People whose participation helps make the library a welcoming place to learn.</p></div>
           </article>
         </div>
@@ -151,15 +151,15 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
         </div>
         <div className="home-story-grid">
           <article className="home-story-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/activity1.jpg.jpeg" alt="Learners taking part in an AMG Library learning activity" loading="lazy" />
+            <img src="/images/activity1.jpg.jpeg" alt="Learners taking part in an AMG Library learning activity" loading="lazy" />
             <div className="home-story-card-copy"><span>01 / DISCOVER</span><h3>Make room for curiosity</h3><p>Every new topic, question and book can become the beginning of a wider learning journey.</p></div>
           </article>
           <article className="home-story-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/award1.jpg.jpeg" alt="AMG Library celebrating learner achievement" loading="lazy" />
+            <img src="/images/award1.jpg.jpeg" alt="AMG Library celebrating learner achievement" loading="lazy" />
             <div className="home-story-card-copy"><span>02 / CELEBRATE</span><h3>Recognise every milestone</h3><p>Progress deserves encouragement. We value the effort, commitment and achievements that keep learners moving forward.</p></div>
           </article>
           <article className="home-story-card">
-            <img src="https://raw.githubusercontent.com/vince551/library/main/images/team1.jpg.jpeg" alt="AMG Library community coming together" loading="lazy" />
+            <img src="/images/team1.jpg.jpeg" alt="AMG Library community coming together" loading="lazy" />
             <div className="home-story-card-copy"><span>03 / CONNECT</span><h3>Grow through community</h3><p>Reading is strengthened when learners, families and the wider community share a commitment to learning.</p></div>
           </article>
         </div>
