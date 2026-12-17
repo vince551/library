@@ -72,7 +72,7 @@ export function AboutSection({ active, onNavigate, onOpenAuth }) {
 
     <section className="about-gallery">
       <div className="about-section-heading"><div><p className="about-kicker">LIFE AT AMG LIBRARY</p><h2>People. Progress. Possibility.</h2></div><p>Real moments help tell our story. A glimpse of the people, activities and shared experiences that give the library its character.</p></div>
-      <div className="about-photo-mosaic">{gallery.map((item,i)=><figure className={"about-photo about-photo-"+(i+1)} key={item.tag}><img src={item.src} alt={item.alt} loading="lazy"/><figcaption><span>{item.tag}</span><p>{item.copy}</p></figcaption></figure>)}</div>
+      <div className="about-photo-cards">{gallery.map((item,i)=><figure className={"about-photo about-photo-"+(i+1)} key={item.tag}><img src={item.src} alt={item.alt} loading="lazy"/><figcaption><span>{item.tag}</span><p>{item.copy}</p></figcaption></figure>)}</div>
       <button className="about-gallery-link" onClick={() => onNavigate("momentsSection")}>See more Library Moments <span>↗</span></button>
     </section>
 
