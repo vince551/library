@@ -137,7 +137,7 @@ export function MemberProfile({ active }) {
   const stats = [
     ["Requests", myRequests.length],
     ["Approved", myRequests.filter(item => String(item.status).toLowerCase() === "approved").length],
-    ["Active loans", myLoans.filter(item => ["active", "overdue"].includes(loanStatus(item))).length],
+    ["Active loans", myLoans.filter(item => ["active", "issued", "overdue"].includes(loanStatus(item))).length],
     ["Returned", myLoans.filter(item => loanStatus(item) === "returned").length]
   ];
 
