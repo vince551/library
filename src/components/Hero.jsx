@@ -106,26 +106,6 @@ export function Hero({ active, onNavigate, onOpenAuth, books, ebooks = [], posts
         <FeaturedBooks books={books} ebooks={ebooks} onBrowse={browse} />
       </section>
 
-      <section className="home-intro panel" aria-labelledby="aboutAmgTitle">
-        <p className="eyebrow">ABOUT AMG LIBRARY</p>
-        <h2 id="aboutAmgTitle">A welcoming space to learn, read and grow</h2>
-        <p>AMG Library connects learners with books, digital learning resources and a supportive reading community. From early learning to university, we help every member discover knowledge, build confidence and develop lifelong learning habits.</p>
-        <div className="about-photo-row">
-          <article className="about-photo-card">
-            <img src="/images/mentor.jpg.jpeg" alt="Mentorship and guidance within the AMG Library community" loading="lazy" />
-            <div><strong>Guidance, mentorship & learning</strong><p>Encouraging learners as they explore ideas, build confidence and grow.</p></div>
-          </article>
-          <article className="about-photo-card">
-            <img src="/images/team.jpg.jpeg" alt="AMG Library team working together" loading="lazy" />
-            <div><strong>The people behind the library</strong><p>A community effort built around access, reading and lifelong learning.</p></div>
-          </article>
-          <article className="about-photo-card">
-            <img src="/images/team1.jpg.jpeg" alt="AMG Library team and community" loading="lazy" />
-            <div><strong>Our wider community</strong><p>People whose participation helps make the library a welcoming place to learn.</p></div>
-          </article>
-        </div>
-      </section>
-
       <div className="home-purpose-grid">
         <article className="purpose-card mission-card">
           <p className="eyebrow">OUR MISSION</p>
