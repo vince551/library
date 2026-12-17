@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { BOOK_CATEGORIES } from "../lib/format";
+import { useToast } from "../store/ToastProvider";
 import NativePdfDocumentReader from "./PdfDocumentReader.jsx";
 
 const starKey = uid => "amg_starred_" + (uid || "guest");
@@ -110,6 +111,7 @@ function PdfDocumentReader({ url, title, initialPage = 1, onProgress, onDownload
 
 export function LibShelf({ active, onOpenAuth }) {
   const { user, profile } = useAuth();
+  const { showToast } = useToast();
   const { books, ebooks, requestBook, resolveEbookUrl, downloadEbook, recordRecentRead, getReadingProgress, saveReadingProgress } = useLibrary();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -244,8 +246,18 @@ export function LibShelf({ active, onOpenAuth }) {
 
   const requestPhysical = book => {
     if (!user) { onOpenAuth?.("login"); return; }
+    if (user.role !== "member") {
+      showToast("Sign in with your learner account to request physical books.", "error");
+      return;
+    }
     if (!(profile?.isApproved ?? profile?.is_approved)) {
-      onOpenAuth?.("login");
+      const rejected = String(profile?.membershipStatus || profile?.membership_status || "").toLowerCase() === "rejected";
+      showToast(
+        rejected
+          ? "Your membership application needs attention. Please contact the librarian before requesting a physical book."
+          : "Your membership is awaiting librarian approval. You can browse digital resources while you wait.",
+        "error"
+      );
       return;
     }
     void requestBook(book.id);
