@@ -14,6 +14,8 @@ export function LearnerSidebar({ section, onNavigate }) {
   const [open, setOpen] = useState(false);
   const avatarInput = useRef(null);
   const name = profile?.fullName || user?.full_name || "AMG Learner";
+  const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
+  const rejected = String(profile?.membershipStatus || profile?.membership_status || "").toLowerCase() === "rejected";
   const initials = name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
   const navigate = id => { setOpen(false); onNavigate(id); };
   const openProfileEditor = () => {
@@ -43,7 +45,7 @@ export function LearnerSidebar({ section, onNavigate }) {
         </button>)}
       </nav>
       <div className="amg-sidebar-bottom">
-        <div className="amg-sidebar-member"><button type="button" className="amg-sidebar-avatar" aria-label="Edit your profile" onClick={openProfileEditor}>{avatar}</button><span><strong>{name}</strong><small>{profile?.isApproved ? "Approved member" : "Membership pending"}</small></span></div>
+        <div className="amg-sidebar-member"><button type="button" className="amg-sidebar-avatar" aria-label="Edit your profile" onClick={openProfileEditor}>{avatar}</button><span><strong>{name}</strong><small>{approved ? "Approved member" : rejected ? "Application needs attention" : "Membership pending"}</small></span></div>
         <button type="button" className="amg-sidebar-logout" onClick={() => void logout()}>Sign out</button>
       </div>
     </aside>
