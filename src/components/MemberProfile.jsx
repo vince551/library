@@ -125,7 +125,7 @@ export function MemberProfile({ active }) {
   const dueSoonCount = myLoans.filter(loan => {
     const due = new Date(loanDueDate(loan)).getTime();
     const today = new Date().setHours(0, 0, 0, 0);
-    return ["active", "overdue"].includes(loanStatus(loan)) && Number.isFinite(due) && due >= today && due <= today + 3 * 86400000;
+    return loanStatus(loan) === "active" && Number.isFinite(due) && due >= today && due <= today + 3 * 86400000;
   }).length;
   const overdueCount = myLoans.filter(isOverdue).length;
   const items = [
