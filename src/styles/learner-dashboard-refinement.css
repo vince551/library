@@ -102,3 +102,184 @@
   .amg-notifications .amg-notification-panel{position:fixed;top:64px;right:12px;left:12px;width:auto;max-height:calc(100dvh - 82px)}
   .amg-notifications .amg-notification-item{min-height:72px}
 }
+
+
+/* Final signed-in page coverage: catalogue controls, news, moments and reader overlays. */
+.amg-learner-main .catalogue-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px,1.5fr) minmax(145px,.8fr) minmax(145px,.8fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.amg-learner-main .catalogue-search,
+.amg-learner-main .catalogue-filter { min-width: 0; }
+.amg-learner-main .catalogue-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #dce8df;
+  border-radius: 11px;
+  background: #fbfdfb;
+  color: #638273;
+}
+.amg-learner-main .catalogue-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.amg-learner-main .catalogue-filter select { width: 100%; padding: 0 32px 0 12px; }
+.amg-learner-main .catalogue-format-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  grid-column: 1 / -1;
+  padding-top: 3px;
+}
+.amg-learner-main .catalogue-format-filter button {
+  min-height: 35px;
+  padding: 0 12px;
+  border: 1px solid #e0eae3;
+  border-radius: 999px;
+  background: #fff;
+  color: #607568;
+  font-size: 12px;
+  font-weight: 700;
+}
+.amg-learner-main .catalogue-format-filter button.active {
+  border-color: #087f5b;
+  background: #eaf6ee;
+  color: #086747;
+}
+.amg-learner-main .catalogue-results-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+}
+.amg-learner-main .catalogue-results-line button { color: #087f5b; font-size: 12px; font-weight: 800; }
+.amg-learner-main .catalogue-grid { gap: 17px; }
+.amg-learner-main .catalogue-card { display: flex; flex-direction: column; min-width: 0; }
+.amg-learner-main .catalogue-cover { position: relative; overflow: hidden; background: #edf5ef; }
+.amg-learner-main .catalogue-cover img { width: 100%; height: 100%; object-fit: cover; }
+.amg-learner-main .catalogue-cover-placeholder {
+  display: flex; width: 100%; height: 100%; min-height: 190px;
+  flex-direction: column; align-items: center; justify-content: center;
+  gap: 9px; padding: 20px; background: linear-gradient(145deg,#e8f3e9,#cfe6d7);
+  color: #1b6849; text-align: center;
+}
+.amg-learner-main .catalogue-cover-placeholder b { font-size: 11px; letter-spacing: .16em; }
+.amg-learner-main .catalogue-cover-placeholder small { max-width: 180px; font-weight: 750; }
+.amg-learner-main .catalogue-format-badge {
+  position: absolute; top: 10px; left: 10px; padding: 5px 8px;
+  border: 1px solid rgba(255,255,255,.6); border-radius: 999px;
+  background: rgba(255,255,255,.92); color: #176448; font-size: 9px; font-weight: 850; letter-spacing: .08em;
+}
+.amg-learner-main .book-details { display: flex; flex: 1; flex-direction: column; padding: 15px; }
+.amg-learner-main .book-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; min-height: 2.7em; color: #153d2c; font-size: 16px; line-height: 1.35; }
+.amg-learner-main .book-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #738579; font-size: 12px; line-height: 1.6; }
+.amg-learner-main .catalogue-card-meta { margin-top: auto; }
+.amg-learner-main .catalogue-availability { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+.amg-learner-main .catalogue-availability i { width: 7px; height: 7px; border-radius: 50%; background: #18a66a; }
+.amg-learner-main .catalogue-availability.is-unavailable i { background: #c65a48; }
+.amg-learner-main .catalogue-availability.is-limited i { background: #d49a31; }
+.amg-learner-main .catalogue-card .book-actions { display: grid; grid-template-columns: 1fr 1fr; margin-top: 12px; }
+.amg-learner-main .catalogue-card .book-actions .btn { min-width: 0; padding-inline: 8px; font-size: 11px; }
+.amg-learner-main .catalogue-empty {
+  grid-column: 1 / -1; display: grid; justify-items: center; gap: 9px;
+  padding: 42px 20px; border: 1px dashed #cfe1d5; border-radius: 18px;
+  background: #f8fbf8; text-align: center;
+}
+.amg-learner-main .catalogue-empty h3 { margin: 0; color: #194c35; }
+.amg-learner-main .catalogue-empty p { max-width: 480px; margin: 0; color: #718477; line-height: 1.6; }
+.amg-learner-main .catalogue-pagination { color: #718477; font-size: 12px; }
+.amg-learner-main .catalogue-detail-modal,
+.amg-learner-main .amg-reader-dialog { border: 1px solid #dce9e0; border-radius: 22px; box-shadow: 0 28px 90px rgba(3,31,20,.32); }
+.amg-learner-main .catalogue-modal-close,
+.amg-learner-main .amg-reader-close { width: 40px; height: 40px; border-radius: 50%; background: #edf6ef; color: #155d40; }
+.amg-learner-main .catalogue-detail-facts > div { border: 1px solid #e5eee7; border-radius: 11px; background: #f9fcf9; }
+.amg-learner-main .catalogue-detail-facts dt { color: #819186; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+.amg-learner-main .catalogue-detail-facts dd { color: #244d38; font-weight: 750; }
+.amg-learner-main .amg-reader-header { background: #092f23; color: #fff; }
+.amg-learner-main .amg-reader-book-heading span { color: #9ce2ba; }
+.amg-learner-main .amg-reader-book-heading p { color: #b7d2c2; }
+.amg-learner-main .amg-pdf-toolbar { background: #f4f8f5; border-bottom: 1px solid #e0eae3; }
+.amg-learner-main .amg-pdf-toolbar button,
+.amg-learner-main .amg-reader-footer button { min-height: 36px; border: 1px solid #d5e5da; border-radius: 9px; background: #fff; color: #176448; font-weight: 750; }
+.amg-learner-main .amg-reader-footer { background: #fff; color: #6e8275; }
+.amg-learner-main #newsSection .news-page-header {
+  position: relative; overflow: hidden; display: flex; align-items: end; justify-content: space-between;
+  gap: 24px; padding: clamp(26px,4vw,48px); border: 1px solid #dcebe1; border-radius: 24px;
+  background: radial-gradient(circle at 85% 20%,rgba(122,204,157,.2),transparent 24%),linear-gradient(120deg,#092f23,#0d6548);
+  color: #fff; text-align: left;
+}
+.amg-learner-main #newsSection .news-header-copy { position: relative; z-index: 1; max-width: 670px; }
+.amg-learner-main #newsSection .news-eyebrow { color: #a5e7bf; font-size: 10px; font-weight: 850; letter-spacing: .16em; }
+.amg-learner-main #newsSection .news-header-copy h2 { margin: 9px 0; color: #fff; font-size: clamp(32px,4.2vw,48px); letter-spacing: -.05em; }
+.amg-learner-main #newsSection .news-header-copy p { color: rgba(246,255,249,.82); line-height: 1.7; }
+.amg-learner-main #newsSection .news-header-stats { position: relative; z-index: 1; flex: none; display: flex; align-items: center; gap: 18px; padding: 15px 18px; border: 1px solid rgba(255,255,255,.2); border-radius: 15px; background: rgba(255,255,255,.1); backdrop-filter: blur(12px); }
+.amg-learner-main #newsSection .news-stat { display: grid; gap: 4px; }
+.amg-learner-main #newsSection .news-stat strong { color: #fff; font-size: 25px; }
+.amg-learner-main #newsSection .news-stat span { color: #c5e4d1; font-size: 10px; }
+.amg-learner-main #newsSection .news-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 28px 0 16px; }
+.amg-learner-main #newsSection .news-list-heading h3 { margin: 5px 0 0; color: #173b2d; font-size: 24px; letter-spacing: -.035em; }
+.amg-learner-main #newsSection .news-list-note { color: #829287; font-size: 12px; }
+.amg-learner-main #newsSection .announcement-card,
+.amg-learner-main #newsSection .news-card { overflow: hidden; border: 1px solid #e1ebe4; border-radius: 17px; background: #fff; box-shadow: 0 9px 26px rgba(16,61,40,.05); }
+.amg-learner-main #momentsSection .moments-intro { border-radius: 24px; overflow: hidden; }
+.amg-learner-main #momentsSection .moments-intro-copy h2 { letter-spacing: -.05em; }
+.amg-learner-main #momentsSection .moment-story-card { overflow: hidden; border: 1px solid #e1ebe4; border-radius: 18px; background: #fff; box-shadow: 0 9px 26px rgba(16,61,40,.05); }
+.amg-learner-main #momentsSection .moment-story-image { overflow: hidden; }
+.amg-learner-main #momentsSection .moment-story-image img { transition: transform .35s ease; }
+.amg-learner-main #momentsSection .moment-story-card:hover .moment-story-image img { transform: scale(1.035); }
+.amg-learner-main #momentsSection .moment-story-copy { padding: 17px; }
+.amg-learner-main #momentsSection .moment-story-copy h4 { color: #173b2d; }
+.amg-learner-main #momentsSection .moment-story-copy p { color: #6f8276; line-height: 1.7; }
+.amg-learner-main #momentsSection .moment-read-link { color: #087f5b; font-weight: 800; }
+.amg-learner-main #momentsSection .moments-closing { border-radius: 22px; background: linear-gradient(120deg,#092f23,#0c684a); }
+.amg-learner-main #momentsSection .moment-lightbox { z-index: 1000; }
+.amg-learner-main .amg-notifications { position: relative; }
+.amg-learner-main .amg-notification-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border: 1px solid #dcebe1; border-radius: 11px; background: #fff; color: #174d38; font-size: 12px; font-weight: 800; }
+.amg-learner-main .amg-notification-bell svg { width: 17px; height: 17px; }
+.amg-learner-main .amg-notification-count { display: grid; min-width: 19px; height: 19px; place-items: center; padding: 0 4px; border-radius: 999px; background: #0b805b; color: #fff; font-size: 10px; }
+.amg-learner-main .amg-notification-panel { z-index: 1100; width: min(390px,calc(100vw - 24px)); max-height: min(560px,calc(100vh - 100px)); overflow: auto; border: 1px solid #dce9e0; border-radius: 17px; background: #fff; box-shadow: 0 22px 55px rgba(12,48,32,.18); }
+.amg-learner-main .amg-notification-heading { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; gap: 10px; padding: 14px; border-bottom: 1px solid #edf2ee; background: rgba(255,255,255,.96); }
+.amg-learner-main .amg-notification-heading > div:first-child { display: grid; gap: 3px; color: #173b2d; }
+.amg-learner-main .amg-notification-heading small { color: #829187; }
+.amg-learner-main .amg-notification-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+.amg-learner-main .amg-notification-tools button { min-height: 32px; padding: 0 8px; border: 1px solid #dce9e0; border-radius: 8px; background: #f7faf7; color: #245b42; font-size: 10px; font-weight: 800; }
+.amg-learner-main .amg-notification-item { display: flex; width: 100%; gap: 10px; padding: 13px 14px; border-bottom: 1px solid #f0f4f1; text-align: left; }
+.amg-learner-main .amg-notification-item.is-unread { background: #f2faf4; }
+.amg-learner-main .amg-notification-dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #cbd8ce; }
+.amg-learner-main .amg-notification-item.is-unread .amg-notification-dot { background: #0b9b67; box-shadow: 0 0 0 4px #e1f4e8; }
+.amg-learner-main .amg-notification-copy { display: grid; min-width: 0; gap: 4px; color: #284c39; overflow-wrap: anywhere; }
+.amg-learner-main .amg-notification-copy > span { color: #708277; font-size: 12px; line-height: 1.5; }
+.amg-learner-main .amg-notification-copy small { color: #91a096; font-size: 10px; }
+.amg-learner-main .amg-notification-empty { display: grid; gap: 6px; padding: 24px 18px; color: #718276; font-size: 12px; text-align: center; }
+.amg-learner-main .amg-notification-empty strong { color: #245b42; font-size: 14px; }
+.amg-learner-main .amg-notification-error { display: flex; justify-content: space-between; gap: 10px; margin: 10px; padding: 10px; border: 1px solid #f0d0c8; border-radius: 10px; background: #fff6f3; color: #a74332; font-size: 12px; }
+.amg-learner-main .amg-notification-error button { color: #8c3528; font-weight: 800; text-decoration: underline; }
+@media(max-width:900px) {
+  .amg-learner-main .catalogue-toolbar { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .amg-learner-main .catalogue-search { grid-column: 1 / -1; }
+  .amg-learner-main #newsSection .news-page-header { align-items: flex-start; flex-direction: column; }
+}
+@media(max-width:600px) {
+  .amg-learner-main .catalogue-toolbar { grid-template-columns: minmax(0,1fr); padding: 11px; }
+  .amg-learner-main .catalogue-search { grid-column: auto; }
+  .amg-learner-main .catalogue-format-filter { grid-column: auto; }
+  .amg-learner-main .catalogue-format-filter button { flex: 1; padding-inline: 7px; font-size: 10px; }
+  .amg-learner-main .catalogue-card .book-actions { grid-template-columns: minmax(0,1fr); }
+  .amg-learner-main #newsSection .news-page-header { padding: 24px 20px; }
+  .amg-learner-main #newsSection .news-header-stats { width: 100%; justify-content: space-around; }
+  .amg-learner-main #newsSection .news-list-heading { align-items: flex-start; flex-direction: column; }
+  .amg-learner-main .amg-notification-panel { position: fixed; top: 68px; right: 12px; left: 12px; width: auto; max-height: calc(100dvh - 84px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .amg-learner-main #momentsSection .moment-story-image img { transition: none; }
+}
