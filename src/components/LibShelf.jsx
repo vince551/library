@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { BOOK_CATEGORIES } from "../lib/format";
+import NativePdfDocumentReader from "./PdfDocumentReader.jsx";
 
 const starKey = uid => "amg_starred_" + (uid || "guest");
 function readStars(uid) {
@@ -434,12 +435,10 @@ export function LibShelf({ active, onOpenAuth }) {
                 <button type="button" className="amg-reader-close" aria-label="Close reader" onClick={closeReader}>×</button>
               </div>
             </header>
-            <PdfDocumentReader
+            <NativePdfDocumentReader
               key={String(reader.book.id)}
               url={reader.url}
               title={reader.book.title}
-              initialPage={reader.initialPage}
-              onProgress={(pageNumber, totalPages) => saveReadingProgress(reader.book, pageNumber, totalPages)}
               onDownload={() => void downloadEbook(reader.book)}
             />
           </section>
