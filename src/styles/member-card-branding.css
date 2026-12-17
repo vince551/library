@@ -435,3 +435,8 @@
 @media(max-width:380px){
   #profileSection .card-preview-wrapper>.amg-card-pair{width:600px!important;min-width:600px!important}
 }
+
+/* The front is a three-row card; do not inherit the back's two-column grid. */
+.amg-card-pair .amg-id-front {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
