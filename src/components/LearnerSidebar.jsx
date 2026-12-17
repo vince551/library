@@ -16,7 +16,7 @@ export function LearnerSidebar({ section, onNavigate }) {
   const name = profile?.fullName || user?.full_name || "AMG Learner";
   const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
   const rejected = String(profile?.membershipStatus || profile?.membership_status || "").toLowerCase() === "rejected";
-  const initials = name.trim().split(/\\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
+  const initials = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("").toUpperCase() || "AM";
   const navigate = id => { setOpen(false); onNavigate(id); };
   const openProfileEditor = () => {
     setOpen(false);
