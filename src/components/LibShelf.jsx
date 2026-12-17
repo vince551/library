@@ -441,6 +441,7 @@ export function LibShelf({ active, onOpenAuth }) {
               key={String(reader.book.id)}
               url={reader.url}
               title={reader.book.title}
+              initialPage={reader.initialPage}
               onDownload={() => void downloadEbook(reader.book)}
             />
           </section>
