@@ -117,15 +117,16 @@ export function MemberProfile({ active }) {
   const isRejected = membershipStatus === "rejected";
   const loanDueDate = loan => loan.due_at || loan.dueAt || "";
   const loanStatus = loan => String(loan.status || "").toLowerCase();
+  const isOpenLoan = loan => ["active", "issued", "overdue"].includes(loanStatus(loan));
   const isOverdue = loan => {
     if (loanStatus(loan) === "overdue") return true;
     const due = new Date(loanDueDate(loan)).getTime();
-    return Number.isFinite(due) && due < new Date().setHours(0, 0, 0, 0) && loanStatus(loan) === "active";
+    return Number.isFinite(due) && due < new Date().setHours(0, 0, 0, 0) && ["active", "issued"].includes(loanStatus(loan));
   };
   const dueSoonCount = myLoans.filter(loan => {
     const due = new Date(loanDueDate(loan)).getTime();
     const today = new Date().setHours(0, 0, 0, 0);
-    return loanStatus(loan) === "active" && Number.isFinite(due) && due >= today && due <= today + 3 * 86400000;
+    return ["active", "issued"].includes(loanStatus(loan)) && Number.isFinite(due) && due >= today && due <= today + 3 * 86400000;
   }).length;
   const overdueCount = myLoans.filter(isOverdue).length;
   const items = [
@@ -165,7 +166,7 @@ export function MemberProfile({ active }) {
       ) : null}
       <div className="learner-circulation-summary">
         <article><strong>{myRequests.length}</strong><span>Requests submitted</span></article>
-        <article><strong>{myLoans.filter(loan => ["active", "overdue"].includes(loanStatus(loan))).length}</strong><span>Books on loan</span></article>
+        <article><strong>{myLoans.filter(isOpenLoan).length}</strong><span>Books on loan</span></article>
         <article className={overdueCount ? "has-alert" : ""}><strong>{overdueCount}</strong><span>Overdue returns</span></article>
         <article><strong>{dueSoonCount}</strong><span>Due in 3 days</span></article>
       </div>
