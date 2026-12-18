@@ -386,3 +386,13 @@
 @media(max-width:760px) {
   #newsSection .announcement-card-image { max-height:190px; margin-bottom:14px; border-radius:11px; }
 }
+
+
+/* Searchable library update discovery controls. */
+#newsSection .news-discovery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:18px 0 22px;padding:12px;border:1px solid #e1ece4;border-radius:16px;background:rgba(255,255,255,.78);box-shadow:0 8px 24px rgba(23,66,46,.045)}
+#newsSection .news-discovery-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#newsSection .news-discovery-filters button{min-height:38px;padding:0 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#657a6e;font-size:11px;font-weight:800;cursor:pointer}
+#newsSection .news-discovery-filters button.active{border-color:#cfe5d6;background:#eaf5ed;color:#176044}
+#newsSection .news-discovery-search{display:flex;align-items:center;gap:8px;min-width:min(270px,100%);min-height:40px;padding:0 12px;border:1px solid #dce9e1;border-radius:11px;background:#fff;color:#64806f}
+#newsSection .news-discovery-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#244535;font-size:11px}
+@media(max-width:640px){#newsSection .news-discovery-toolbar{align-items:stretch;flex-direction:column}#newsSection .news-discovery-search{min-width:0;width:100%}}
