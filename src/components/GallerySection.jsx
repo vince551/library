@@ -138,7 +138,7 @@ export function GallerySection({ active, posts = [] }) {
           <div className="moments-intro-meta"><span>REAL PEOPLE</span><i /> <span>SHARED EXPERIENCES</span><i /> <span>GROWING TOGETHER</span></div>
         </div>
         <div className="moments-intro-art" aria-label="Featured AMG Library moment">
-          <img src={featured.src} alt={featured.alt} loading="lazy" decoding="async" />
+          <img src={featured.src} alt={featured.alt} loading="lazy" decoding="async" onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/library.jpg.jpeg"; }} />
           <div className="moments-art-shade" />
           <div className="moments-art-caption">
             <span>THE AMG STORYBOOK · 001</span>
@@ -170,7 +170,7 @@ export function GallerySection({ active, posts = [] }) {
         {visibleMoments.map((moment, index) => (
           <article className={"moment-story-card" + (index === 0 && filter === "All moments" ? " moment-story-card-featured" : "")} key={moment.id}>
             <button className="moment-story-image" type="button" onClick={() => setSelected(moment)} aria-label={"Read " + moment.cardTitle}>
-              <img src={moment.src} alt={moment.alt} loading="lazy" decoding="async" />
+              <img src={moment.src} alt={moment.alt} loading="lazy" decoding="async" onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/library.jpg.jpeg"; }} />
               <span className="moment-image-copy" aria-hidden="true">
                 <small>{moment.label}</small>
                 <strong>{moment.cardTitle}</strong>
@@ -200,7 +200,7 @@ export function GallerySection({ active, posts = [] }) {
           <button ref={closeButtonRef} className="moment-close" type="button" onClick={() => setSelected(null)} aria-label="Close story">×</button>
           <button className="moment-arrow moment-prev" type="button" onClick={() => move(-1)} aria-label="Previous moment">‹</button>
           <article className="moment-story-modal">
-            <div className="moment-modal-image"><img src={selected.src} alt={selected.alt} /></div>
+            <div className="moment-modal-image"><img src={selected.src} alt={selected.alt} onError={event => { event.currentTarget.onerror = null; event.currentTarget.src = "/images/library.jpg.jpeg"; }} /></div>
             <div className="moment-modal-copy">
               <span className="moments-overline">{selected.category} · MOMENT {selected.number}</span>
               <h3>{selected.title}</h3>
