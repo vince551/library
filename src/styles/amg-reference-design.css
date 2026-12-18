@@ -249,3 +249,24 @@ button.primary:hover,.btn-primary:hover,.button-primary:hover,[type=submit]:hove
 .amg-sidebar-nav button {
   gap: 0 !important;
 }
+
+
+/* Compact learner sidebar: reclaim horizontal space without shrinking navigation text. */
+@media (min-width: 761px) {
+  .amg-learner-sidebar { width: 224px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  .amg-learner-main { width: calc(100% - 224px) !important; margin-left: 224px !important; }
+  .amg-learner-main.learner-experience { width: calc(100% - 224px) !important; margin-left: 224px !important; }
+  .amg-learner-topbar { margin-left: 224px !important; }
+  .amg-learner-main .site-footer,
+  .amg-institutional-footer { margin-left: 224px !important; }
+}
+@media (max-width: 760px) {
+  .amg-learner-sidebar {
+    width: min(252px, 78vw) !important;
+    max-width: 252px !important;
+    padding: 12px !important;
+  }
+  .amg-sidebar-brand { min-height: 88px !important; padding: 5px 7px 14px !important; gap: 9px !important; }
+  .amg-sidebar-logo { width: 52px !important; height: 52px !important; }
+  .amg-sidebar-brand strong { font-size: 17px !important; }
+}
