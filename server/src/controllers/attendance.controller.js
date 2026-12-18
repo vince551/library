@@ -212,7 +212,7 @@ export async function getAttendanceRecords(req, res, next) {
 
 export async function getAttendanceSummary(req, res, next) {
   try {
-    const [days, totals] = await Promise.all([
+    const [days, months, totals] = await Promise.all([
       pool.query(
         `WITH local_today AS (SELECT (NOW() AT TIME ZONE 'Africa/Nairobi')::date AS today),
          days AS (SELECT generate_series(today - 6, today, interval '1 day')::date AS day FROM local_today)
@@ -221,6 +221,15 @@ export async function getAttendanceSummary(req, res, next) {
            ON ar.action = 'check-in'
           AND (ar.scanned_at AT TIME ZONE 'Africa/Nairobi')::date = days.day
          GROUP BY days.day ORDER BY days.day`
+      ),
+      pool.query(
+        `WITH local_month AS (SELECT date_trunc('month', NOW() AT TIME ZONE 'Africa/Nairobi')::date AS current_month),
+         months AS (SELECT generate_series(current_month - interval '5 months', current_month, interval '1 month')::date AS month FROM local_month)
+         SELECT to_char(months.month, 'Mon YY') AS label, COUNT(ar.id)::int AS visits
+         FROM months LEFT JOIN attendance_records ar
+           ON ar.action = 'check-in'
+          AND date_trunc('month', ar.scanned_at AT TIME ZONE 'Africa/Nairobi')::date = months.month
+         GROUP BY months.month ORDER BY months.month`
       ),
       pool.query(
         `SELECT (SELECT COUNT(*)::int FROM attendance_records) AS "totalRecords",
@@ -234,6 +243,7 @@ export async function getAttendanceSummary(req, res, next) {
       success: true,
       summary: {
         days: days.rows,
+        months: months.rows,
         totalRecords: Number(totals.rows[0].totalRecords) || 0,
         currentlyInside: Number(totals.rows[0].currentlyInside) || 0
       }
