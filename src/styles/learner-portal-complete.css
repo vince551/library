@@ -21,3 +21,110 @@
 @media(max-width:1050px) and (min-width:761px){.amg-learner-main{width:calc(100% - 240px)!important;margin-left:240px!important}.amg-learner-topbar{margin-left:240px!important}.amg-learner-sidebar{width:240px!important}.amg-learner-main.learner-experience{width:calc(100% - 240px)!important;margin-left:240px!important}.amg-institutional-footer{margin-left:240px!important}}
 @media(max-width:760px){.amg-learner-main{width:100%!important;margin:0!important;padding:18px 15px 44px!important;padding-top:18px!important}.amg-institutional-footer{margin-left:0!important}}
 #libShelfSection .catalogue-heading,#profileSection .section-header,#newsSection .section-header{border-radius:22px!important;box-shadow:0 10px 30px rgba(20,67,45,.055)!important}#libShelfSection .catalogue-card,#profileSection .panel,#profileSection .card-preview-wrapper{border-radius:18px!important}#profileSection .member-attendance-row{background:#f8fbf9!important;border-color:#e4eee7!important}
+
+/* AMG learner navigation — deep forest premium with emerald interaction accents. */
+.amg-learner-sidebar{
+  background:linear-gradient(165deg,#0b2b20 0%,#082319 58%,#061d15 100%)!important;
+  border-right:1px solid rgba(157,224,184,.13)!important;
+  box-shadow:14px 0 42px rgba(5,34,22,.14)!important;
+}
+.amg-sidebar-brand{
+  min-height:94px!important;
+  border-bottom:1px solid rgba(195,235,207,.1)!important;
+}
+.amg-sidebar-logo{
+  border:1px solid rgba(191,244,210,.28)!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.2)!important;
+}
+.amg-sidebar-brand strong{color:#f2fff6!important;letter-spacing:.105em!important}
+.amg-sidebar-brand small{color:#91b9a0!important;letter-spacing:.12em!important}
+.amg-sidebar-label{
+  margin:24px 20px 10px!important;
+  color:#739b82!important;
+  font-size:9px!important;
+  font-weight:900!important;
+  letter-spacing:.19em!important;
+}
+.amg-sidebar-nav{padding:10px 13px!important}
+.amg-sidebar-nav button{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  min-height:49px!important;
+  margin:5px 0!important;
+  padding:0 15px!important;
+  border:1px solid transparent!important;
+  border-radius:13px!important;
+  background:transparent!important;
+  color:#b6cebf!important;
+  font-size:12px!important;
+  font-weight:700!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important;
+}
+.amg-sidebar-nav button:hover{
+  background:rgba(117,204,150,.09)!important;
+  border-color:rgba(137,220,165,.12)!important;
+  color:#f0fff4!important;
+  transform:translateX(2px);
+}
+.amg-sidebar-nav button.active{
+  background:linear-gradient(100deg,rgba(48,173,108,.25),rgba(39,132,83,.13))!important;
+  border-color:rgba(107,220,151,.2)!important;
+  color:#f3fff7!important;
+  box-shadow:inset 3px 0 #52d18a,0 7px 18px rgba(0,0,0,.1)!important;
+}
+.amg-sidebar-nav button.active i{
+  width:6px!important;height:6px!important;flex:0 0 6px!important;
+  border-radius:50%!important;background:#75e6a5!important;
+  box-shadow:0 0 0 4px rgba(117,230,165,.12),0 0 12px rgba(117,230,165,.55)!important;
+}
+.amg-sidebar-bottom{
+  border-top:1px solid rgba(195,235,207,.1)!important;
+  background:rgba(3,24,16,.18)!important;
+}
+.amg-sidebar-member{gap:11px!important}
+.amg-sidebar-avatar{
+  border:1px solid rgba(133,224,164,.35)!important;
+  background:linear-gradient(145deg,#2b8b5c,#125238)!important;
+  color:#f2fff6!important;
+}
+.amg-sidebar-member strong{color:#effbf3!important}
+.amg-sidebar-member small{color:#91b9a0!important}
+.amg-sidebar-logout{
+  min-height:42px!important;
+  border:1px solid rgba(255,255,255,.11)!important;
+  background:rgba(255,255,255,.055)!important;
+  color:#c4d9cb!important;
+  font-weight:750!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+.amg-sidebar-logout:hover{
+  border-color:rgba(248,132,132,.28)!important;
+  background:rgba(190,65,65,.13)!important;
+  color:#ffe4e4!important;
+}
+.amg-learner-topbar{
+  background:rgba(250,253,250,.94)!important;
+  border-bottom:1px solid #e2eee5!important;
+  box-shadow:0 5px 20px rgba(15,57,35,.035)!important;
+}
+.amg-top-heading>span{color:#668574!important;letter-spacing:.15em!important}
+.amg-top-heading>strong{color:#163d2a!important}
+.amg-learner-mobilebar{
+  background:linear-gradient(105deg,#0b2b20,#0d3928)!important;
+  border-bottom:1px solid rgba(157,224,184,.17)!important;
+  box-shadow:0 7px 22px rgba(5,34,22,.16)!important;
+}
+.amg-learner-mobilebar .amg-mobile-menu,
+.amg-learner-mobilebar .amg-mobile-brand,
+.amg-learner-mobilebar .amg-top-avatar{color:#effff4!important}
+.amg-learner-mobilebar .amg-mobile-brand span{color:#b4d9c0!important}
+.amg-learner-mobilebar .amg-top-avatar{
+  border:1px solid rgba(149,228,174,.4)!important;
+  background:#176342!important;
+}
+.amg-sidebar-scrim{background:rgba(3,20,13,.56)!important;backdrop-filter:blur(3px)}
+@media(prefers-reduced-motion:reduce){
+  .amg-sidebar-nav button,.amg-sidebar-logout{transition:none!important}
+}
