@@ -26,6 +26,7 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   const [attendanceSource, setAttendanceSource] = useState("all");
   const [attendanceFrom, setAttendanceFrom] = useState("");
   const [attendanceTo, setAttendanceTo] = useState("");
+  const [trendRange, setTrendRange] = useState("week");
 
   const videoRef = useRef(null);
   const codeRef = useRef(null);
@@ -219,6 +220,8 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
     return (!query || haystack.includes(query)) && (attendanceSource === "all" || item.source === attendanceSource)
       && (!attendanceFrom || day >= attendanceFrom) && (!attendanceTo || day <= attendanceTo);
   });
+  const trendData = trendRange === "month" ? (attendanceSummary.months || []) : (attendanceSummary.days || []);
+  const trendPeak = Math.max(1, ...trendData.map(item => Number(item.visits) || 0));
   const longStayMembers = attendance.filter(item => item.status === "In library" && Number(item.durationMinutes || (Date.now() - new Date(item.checkInAt).getTime()) / 60000) >= 120);
   const exportAttendance = () => {
     const columns = ["Attendance #", "Member", "Library #", "Check-in", "Check-out", "Duration (minutes)", "Status", "Recorded via"];
@@ -277,11 +280,11 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
       </section>
       <section className="attendance-card attendance-analytics-card">
         <div className="attendance-card-heading"><div><span className="attendance-kicker">03 · VISIT INSIGHTS</span><h4>Attendance trends</h4><p>Daily visits across the last seven days.</p></div><span className="attendance-step">03</span></div>
-        <div className="attendance-trend-grid">{(attendanceSummary.days || []).map(day => <div className="attendance-trend-day" key={day.label}><div className="attendance-trend-track"><i style={{ height: (Math.max(5, Number(day.visits) / Math.max(1, ...(attendanceSummary.days || []).map(item => Number(item.visits) || 0)) * 100)) + "%" }} /></div><strong>{day.visits}</strong><small>{day.label}</small></div>)}</div>
+        <div className="attendance-trend-controls"><button type="button" className={trendRange === "week" ? "active" : ""} onClick={() => setTrendRange("week")}>Last 7 days</button><button type="button" className={trendRange === "month" ? "active" : ""} onClick={() => setTrendRange("month")}>Last 6 months</button></div><div className="attendance-trend-grid">{trendData.map(day => <div className="attendance-trend-day" key={day.label}><div className="attendance-trend-track"><i style={{ height: (Math.max(5, Number(day.visits) / trendPeak * 100)) + "%" }} /></div><strong>{day.visits}</strong><small>{day.label}</small></div>)}</div>
         <div className="attendance-long-stay"><div><strong>Long-stay watch</strong><small>Members checked in for 2 hours or more</small></div><b>{longStayMembers.length}</b>{longStayMembers.length ? <ul>{longStayMembers.slice(0,5).map(item => <li key={item.id}>{item.memberName}<span>{Math.floor(Number(item.durationMinutes || (Date.now() - new Date(item.checkInAt).getTime()) / 60000) / 60)}h inside</span></li>)}</ul> : <p>No long stays to flag right now.</p>}</div>
       </section>
       <section className="attendance-card attendance-history-card">
-        <div className="attendance-card-heading"><div><span className="attendance-kicker">04 · ACTIVITY LOG</span><h4>Recent attendance</h4><p>Search, filter and export member visits.</p></div><div className="attendance-history-actions"><button className="btn btn-outline" type="button" onClick={exportAttendance}>Export CSV</button><span className="attendance-step">04</span></div></div>
+        <div className="attendance-card-heading"><div><span className="attendance-kicker">04 · ACTIVITY LOG</span><h4>Recent attendance</h4><p>Search, filter and export member visits.</p></div><div className="attendance-history-actions"><button className="btn btn-outline" type="button" onClick={exportAttendance}>Export CSV</button><button className="btn btn-outline" type="button" onClick={() => window.print()}>Print / Save PDF</button><span className="attendance-step">04</span></div></div>
         <div className="attendance-filter-bar"><input aria-label="Search attendance" placeholder="Search learner, library number or attendance #" value={attendanceSearch} onChange={event => setAttendanceSearch(event.target.value)} /><select aria-label="Filter attendance source" value={attendanceSource} onChange={event => setAttendanceSource(event.target.value)}><option value="all">All sources</option><option value="member-portal">Learner portal</option><option value="librarian-scanner">Librarian desk</option></select><label>From<input type="date" value={attendanceFrom} onChange={event => setAttendanceFrom(event.target.value)} /></label><label>To<input type="date" value={attendanceTo} onChange={event => setAttendanceTo(event.target.value)} /></label><span>{filteredAttendance.length} visits</span></div>
         <div className="table-responsive">
           <table className="data-table">
