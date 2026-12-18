@@ -216,7 +216,7 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
     const query = attendanceSearch.trim().toLowerCase();
     const haystack = [item.memberName, item.libraryNumber, item.attendanceNumber].join(" ").toLowerCase();
     const date = item.checkInAt ? new Date(item.checkInAt) : null;
-    const day = date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : "";
+    const day = date && !Number.isNaN(date.getTime()) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Nairobi", year: "numeric", month: "2-digit", day: "2-digit" }).format(date) : "";
     return (!query || haystack.includes(query)) && (attendanceSource === "all" || item.source === attendanceSource)
       && (!attendanceFrom || day >= attendanceFrom) && (!attendanceTo || day <= attendanceTo);
   });
@@ -288,11 +288,11 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
         <div className="attendance-filter-bar"><input aria-label="Search attendance" placeholder="Search learner, library number or attendance #" value={attendanceSearch} onChange={event => setAttendanceSearch(event.target.value)} /><select aria-label="Filter attendance source" value={attendanceSource} onChange={event => setAttendanceSource(event.target.value)}><option value="all">All sources</option><option value="member-portal">Learner portal</option><option value="librarian-scanner">Librarian desk</option></select><label>From<input type="date" value={attendanceFrom} onChange={event => setAttendanceFrom(event.target.value)} /></label><label>To<input type="date" value={attendanceTo} onChange={event => setAttendanceTo(event.target.value)} /></label><span>{filteredAttendance.length} visits</span></div>
         <div className="table-responsive">
           <table className="data-table">
-            <thead><tr><th>Attendance #</th><th>Member</th><th>Library #</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Recorded via</th></tr></thead>
+            <thead><tr><th>Attendance #</th><th>Member</th><th>Library #</th><th>Check-in</th><th>Check-out</th><th>Duration</th><th>Status</th><th>Recorded via</th></tr></thead>
             <tbody id="attendanceTable">
               {filteredAttendance.length ? filteredAttendance.map(item => (
-                <tr key={item.id}><td data-label="Attendance #"><strong>{item.attendanceNumber || "—"}</strong></td><td data-label="Member">{item.memberName}</td><td data-label="Library #">{item.libraryNumber}</td><td data-label="Check-in">{formatDate(item.checkInAt)}</td><td data-label="Check-out">{formatDate(item.checkOutAt)}</td><td data-label="Status"><span className={"attendance-status " + (item.status === "In library" ? "is-inside" : "is-outside")}>{item.status}</span></td><td data-label="Recorded via">{item.source === "member-portal" ? "Learner portal" : "Librarian desk"}</td></tr>
-              )) : <tr><td colSpan="7" className="attendance-empty">No visits match these filters.</td></tr>}
+                <tr key={item.id}><td data-label="Attendance #"><strong>{item.attendanceNumber || "—"}</strong></td><td data-label="Member">{item.memberName}</td><td data-label="Library #">{item.libraryNumber}</td><td data-label="Check-in">{item.checkInAt ? new Date(item.checkInAt).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Nairobi" }) : "—"}</td><td data-label="Check-out">{item.checkOutAt ? new Date(item.checkOutAt).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Nairobi" }) : "—"}</td><td data-label="Duration">{item.durationMinutes == null ? "—" : `${Math.floor(item.durationMinutes / 60)}h ${item.durationMinutes % 60}m`}</td><td data-label="Status"><span className={"attendance-status " + (item.status === "In library" ? "is-inside" : "is-outside")}>{item.status}</span></td><td data-label="Recorded via">{item.source === "member-portal" ? "Learner portal" : "Librarian desk"}</td></tr>
+              )) : <tr><td colSpan="8" className="attendance-empty">No visits match these filters.</td></tr>}
             </tbody>
           </table>
         </div>
