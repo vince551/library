@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { formatDate, dateMillis } from "../lib/format";
@@ -14,7 +14,8 @@ const dueTimestamp = item => {
 
 export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks = [], posts = [] }) {
   const { user, profile } = useAuth();
-  const { myLoans = [], myRequests = [], recentReads = [], refreshMember } = useLibrary();
+  const { myLoans = [], myRequests = [], myAttendance = [], recentReads = [], refreshMember, recordMyAttendance } = useLibrary();
+  const [attendanceBusy, setAttendanceBusy] = useState(false);
 
   useEffect(() => { void refreshMember(); }, [refreshMember]);
 
@@ -35,6 +36,15 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
   const firstName = (profile?.fullName || user?.full_name || "Learner").trim().split(/\s+/)[0];
   const approved = Boolean(profile?.isApproved ?? profile?.is_approved);
   const avatar = profile?.photoURL || "";
+  const isCheckedIn = myAttendance[0]?.status === "In library";
+  const latestVisit = myAttendance[0] || null;
+  const handleAttendanceAction = async () => {
+    if (attendanceBusy || !approved) return;
+    setAttendanceBusy(true);
+    try { await recordMyAttendance(isCheckedIn ? "check-out" : "check-in"); }
+    finally { setAttendanceBusy(false); }
+  };
+  const visitTime = value => value ? new Date(value).toLocaleString("en-KE", { dateStyle: "medium", timeStyle: "short" }) : "—";
 
   return (
     <section id="heroSection" className={"section" + (active ? " active" : "") + " amg-learner-dashboard"}>
@@ -63,6 +73,24 @@ export function LearnerDashboard({ active = true, onNavigate, books = [], ebooks
           <button type="button" onClick={() => onNavigate("profileSection")}>View status</button>
         </div>
       )}
+
+      <section className="learner-attendance-card" aria-labelledby="learner-attendance-title">
+        <div className="learner-attendance-copy">
+          <span className="learner-kicker">YOUR LIBRARY VISIT</span>
+          <h2 id="learner-attendance-title">{isCheckedIn ? "You're checked in." : "Visiting the library today?"}</h2>
+          <p>{isCheckedIn ? "Your visit is active. Remember to check out when you leave so your attendance record stays accurate." : "Check in when you arrive and check out when you leave. Your visit will appear automatically in the librarian's attendance register."}</p>
+          <div className="learner-attendance-meta">
+            <span className={"learner-attendance-indicator" + (isCheckedIn ? " is-inside" : "")}></span>
+            <strong>{isCheckedIn ? "Currently in library" : "Not currently checked in"}</strong>
+            {latestVisit?.checkInAt ? <small>Last visit: {visitTime(latestVisit.checkInAt)}</small> : null}
+          </div>
+        </div>
+        <button className={"learner-attendance-action" + (isCheckedIn ? " is-checkout" : "")} type="button" onClick={handleAttendanceAction} disabled={!approved || attendanceBusy}>
+          <span aria-hidden="true">{isCheckedIn ? "↗" : "↓"}</span>
+          {attendanceBusy ? "Updating attendance…" : isCheckedIn ? "Check out of library" : "Check in to library"}
+        </button>
+        {!approved ? <small className="learner-attendance-note">Self-service attendance is available after your membership is approved.</small> : <small className="learner-attendance-note">Securely recorded against your membership · Kenya time</small>}
+      </section>
 
       <div className="learner-section-heading">
         <div><span className="learner-kicker">YOUR LIBRARY AT A GLANCE</span><h2>Your reading activity</h2></div>
