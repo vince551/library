@@ -1,0 +1,132 @@
+/* AMG Library visual language — reference-led green, white and soft mint. */
+:root{
+  --amg-forest:#064b3b;--amg-deep:#004d3b;--amg-green:#08785b;
+  --amg-mint:#e9f7ef;--amg-pale:#f5fbf7;--amg-line:#e2eee7;
+  --amg-ink:#173b32;--amg-muted:#71837b;--amg-blue:#2563eb;--amg-coral:#c87968;
+}
+html,body{background:#f7fbf8;color:var(--amg-ink)}
+body{accent-color:var(--amg-green)}
+a{color:var(--amg-green)}
+a:hover{color:var(--amg-forest)}
+button,[role=button]{accent-color:var(--amg-green)}
+:focus-visible{outline:2px solid var(--amg-blue)!important;outline-offset:2px}
+::selection{background:#c9efda;color:#064b3b}
+
+/* Learner rail: pale mint canvas, dark-green active pill, coral sign-out. */
+.amg-learner-sidebar{
+  width:326px!important;max-width:86vw!important;padding:20px 18px 16px!important;
+  display:flex!important;flex-direction:column!important;
+  background:linear-gradient(180deg,#fbfefc 0%,#f1faf5 100%)!important;
+  color:var(--amg-ink)!important;border-right:1px solid #e5f0e9!important;
+  box-shadow:5px 0 24px rgba(13,67,47,.035)!important;
+}
+.amg-sidebar-brand{
+  min-height:180px!important;padding:12px 18px 25px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;
+  background:transparent!important;border:0!important;color:var(--amg-forest)!important;text-align:left!important;
+}
+.amg-sidebar-logo{
+  width:92px!important;height:92px!important;max-width:92px!important;object-fit:contain!important;
+  border:0!important;border-radius:20px!important;background:#e8f7ee!important;box-shadow:none!important;
+}
+.amg-sidebar-brand>span{display:flex!important;flex-direction:column!important;gap:3px!important}
+.amg-sidebar-brand strong{
+  color:#07513e!important;font-family:Georgia,serif!important;font-size:clamp(20px,2vw,27px)!important;
+  font-weight:700!important;letter-spacing:-.045em!important;line-height:1.05!important;
+}
+.amg-sidebar-brand small{color:#77968a!important;font-size:9px!important;letter-spacing:.32em!important;font-weight:700!important}
+.amg-sidebar-label{margin:12px 14px 12px!important;color:#8ba69a!important;font-size:9px!important;letter-spacing:.16em!important;font-weight:850!important}
+.amg-sidebar-nav{display:flex!important;flex-direction:column!important;gap:8px!important;padding:0 6px!important}
+.amg-sidebar-nav button{
+  min-height:58px!important;width:100%!important;margin:0!important;padding:0 19px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:15px!important;
+  border:1px solid transparent!important;border-radius:18px!important;background:transparent!important;
+  color:#304b43!important;font-size:15px!important;font-weight:650!important;text-align:left!important;
+  box-shadow:none!important;transform:none!important;transition:background .16s ease,color .16s ease!important;
+}
+.amg-sidebar-nav button::before{
+  content:"";display:inline-block;width:22px;height:22px;flex:0 0 22px;opacity:.88;
+  background-repeat:no-repeat;background-position:center;background-size:contain;
+}
+.amg-sidebar-nav button:nth-child(1)::before{content:"⌂";font-family:Arial,sans-serif;font-size:28px;line-height:20px;text-align:center}
+.amg-sidebar-nav button:nth-child(2)::before{content:"▤";font-size:24px;line-height:22px;text-align:center}
+.amg-sidebar-nav button:nth-child(3)::before{content:"▦";font-size:24px;line-height:22px;text-align:center}
+.amg-sidebar-nav button:nth-child(4)::before{content:"♙";font-size:25px;line-height:22px;text-align:center}
+.amg-sidebar-nav button:hover{background:#edf6f1!important;color:#07513e!important;border-color:#e5f0e9!important}
+.amg-sidebar-nav button.active{
+  min-height:62px!important;background:#006047!important;color:#fff!important;
+  border-color:#006047!important;box-shadow:0 7px 16px rgba(0,83,61,.12)!important;
+}
+.amg-sidebar-nav button.active::before{color:#fff!important;opacity:1}
+.amg-sidebar-nav button.active i{display:none!important}
+.amg-sidebar-bottom{
+  margin-top:auto!important;padding:18px 8px 6px!important;
+  border-top:1px solid #e6f0e9!important;background:transparent!important;
+}
+.amg-sidebar-member{display:flex!important;align-items:center!important;gap:12px!important;padding:9px 5px 17px!important}
+.amg-sidebar-member strong{color:#24463b!important;font-size:13px!important;font-weight:750!important}
+.amg-sidebar-member small{color:#8a9d93!important;font-size:11px!important}
+.amg-sidebar-avatar{
+  width:48px!important;height:48px!important;min-width:48px!important;border-radius:50%!important;
+  overflow:hidden!important;border:2px solid #b8e5ce!important;background:#e7f7ee!important;
+  color:#07513e!important;font-weight:800!important;
+}
+.amg-sidebar-avatar img{width:100%!important;height:100%!important;object-fit:cover!important}
+.amg-sidebar-logout{
+  width:100%!important;min-height:48px!important;display:flex!important;align-items:center!important;
+  justify-content:flex-start!important;padding:0 15px!important;border:0!important;border-radius:13px!important;
+  background:transparent!important;color:#bd786b!important;font-size:14px!important;font-weight:700!important;
+}
+.amg-sidebar-logout::before{content:"⇥";font-size:24px;margin-right:12px}
+.amg-sidebar-logout:hover{background:#fff1ed!important;color:#a85e51!important}
+.amg-sidebar-scrim{background:rgba(7,40,29,.3)!important;backdrop-filter:none!important}
+
+/* Light utility header, matching the reference rather than a dark admin bar. */
+.amg-learner-topbar{
+  min-height:78px!important;background:rgba(250,253,251,.97)!important;
+  border-bottom:1px solid #e9f1ec!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+.amg-top-heading>span{color:#8ba398!important}
+.amg-top-heading>strong{color:#214b3b!important}
+.amg-learner-topbar .amg-top-avatar{
+  background:#fff!important;color:#07513e!important;border:1px solid #e4eee8!important;box-shadow:0 2px 8px rgba(15,67,47,.05)!important;
+}
+.amg-learner-mobilebar{
+  background:#fbfefc!important;border-bottom:1px solid #e5f0e9!important;box-shadow:0 2px 10px rgba(15,67,47,.04)!important;
+}
+.amg-learner-mobilebar .amg-mobile-menu,.amg-learner-mobilebar .amg-mobile-brand,.amg-learner-mobilebar .amg-top-avatar{color:#07513e!important}
+.amg-learner-mobilebar .amg-mobile-brand span{color:#729083!important}
+
+/* Shared site palette: public pages, catalogue, profile, forms and staff workspace. */
+.container,.site-main,.section{color:var(--amg-ink)}
+.site-footer,.amg-institutional-footer{background:#064b3b!important;color:#effaf3!important}
+.site-footer h2,.site-footer p,.site-footer a,.site-footer button,.amg-institutional-footer h2,.amg-institutional-footer p,.amg-institutional-footer a,.amg-institutional-footer button{color:inherit}
+.site-footer a:hover,.site-footer button:hover,.amg-institutional-footer a:hover,.amg-institutional-footer button:hover{color:#b9ebcf!important}
+input,select,textarea{border-color:#dceae1!important;color:#23483a}
+input:focus,select:focus,textarea:focus{border-color:#70b995!important;box-shadow:0 0 0 3px rgba(8,120,91,.1)!important}
+button.primary,.btn-primary,.button-primary,[type=submit]{background:#006047!important;border-color:#006047!important;color:#fff!important}
+button.primary:hover,.btn-primary:hover,.button-primary:hover,[type=submit]:hover{background:#064b3b!important;border-color:#064b3b!important}
+.card,.panel,.modal-content,.catalogue-card,.book-card{border-color:#e2eee7}
+.badge,.status-badge{border-radius:999px}
+@media(min-width:761px){
+  .amg-learner-main{width:calc(100% - 326px)!important;margin-left:326px!important}
+  .amg-learner-topbar{margin-left:326px!important;left:auto!important}
+  .amg-learner-sidebar{width:326px!important}
+  .amg-learner-main.learner-experience{width:calc(100% - 326px)!important;margin-left:326px!important}
+  .amg-institutional-footer{margin-left:326px!important}
+}
+@media(max-width:1050px) and (min-width:761px){
+  .amg-learner-main{width:calc(100% - 280px)!important;margin-left:280px!important}
+  .amg-learner-topbar{margin-left:280px!important}
+  .amg-learner-sidebar{width:280px!important}
+  .amg-learner-main.learner-experience{width:calc(100% - 280px)!important;margin-left:280px!important}
+  .amg-institutional-footer{margin-left:280px!important}
+}
+@media(max-width:760px){
+  .amg-learner-sidebar{width:min(326px,88vw)!important;padding:14px!important}
+  .amg-sidebar-brand{min-height:112px!important;padding:8px 10px 18px!important}
+  .amg-sidebar-logo{width:66px!important;height:66px!important}
+  .amg-sidebar-brand strong{font-size:21px!important}
+  .amg-learner-main,.amg-learner-main.learner-experience{width:100%!important;margin:0!important}
+  .amg-institutional-footer{margin-left:0!important}
+}
