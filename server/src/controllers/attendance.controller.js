@@ -96,7 +96,7 @@ export async function getMyAttendance(req, res, next) {
   try {
     const [visits, latest] = await Promise.all([
       pool.query(
-        \`WITH ordered_events AS (
+        `WITH ordered_events AS (
            SELECT ar.*,
                   LEAD(ar.action) OVER (ORDER BY ar.scanned_at, ar.id) AS next_action,
                   LEAD(ar.scanned_at) OVER (ORDER BY ar.scanned_at, ar.id) AS next_scanned_at
@@ -111,7 +111,7 @@ export async function getMyAttendance(req, res, next) {
                   ELSE GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (NOW() - event.scanned_at)) / 60))::int
                 END AS "durationMinutes", event.source
          FROM ordered_events event WHERE event.action = 'check-in'
-         ORDER BY event.scanned_at DESC, event.id DESC LIMIT 20\`,
+         ORDER BY event.scanned_at DESC, event.id DESC LIMIT 20`,
         [req.user.id]
       ),
       pool.query("SELECT action FROM attendance_records WHERE member_id = $1 ORDER BY scanned_at DESC, id DESC LIMIT 1", [req.user.id])
@@ -129,9 +129,9 @@ export async function recordMyAttendance(req, res, next) {
     const action = parsed.data.action;
     await client.query("BEGIN");
     const memberResult = await client.query(
-      \`SELECT u.id, u.full_name, u.status, mp.membership_number
+      `SELECT u.id, u.full_name, u.status, mp.membership_number
        FROM users u JOIN member_profiles mp ON mp.user_id = u.id
-       WHERE u.id = $1 AND u.role = 'member' FOR UPDATE OF u\`,
+       WHERE u.id = $1 AND u.role = 'member' FOR UPDATE OF u`,
       [req.user.id]
     );
     if (!memberResult.rowCount || memberResult.rows[0].status !== "active" || !memberResult.rows[0].membership_number) {
@@ -152,10 +152,10 @@ export async function recordMyAttendance(req, res, next) {
 
     if (action === "check-in") {
       const occupancy = await client.query(
-        \`SELECT COUNT(*)::int AS total FROM (
+        `SELECT COUNT(*)::int AS total FROM (
            SELECT DISTINCT ON (member_id) member_id, action
            FROM attendance_records ORDER BY member_id, scanned_at DESC, id DESC
-         ) latest_visits WHERE action = 'check-in'\`
+         ) latest_visits WHERE action = 'check-in'`
       );
       const setting = await client.query("SELECT setting_value FROM library_settings WHERE setting_key = 'capacity' LIMIT 1");
       const capacity = Number(setting.rows[0]?.setting_value) || 100;
@@ -166,9 +166,9 @@ export async function recordMyAttendance(req, res, next) {
     }
 
     const inserted = await client.query(
-      \`INSERT INTO attendance_records (member_id, action, scanned_code, scanned_by, attendance_number, source)
+      `INSERT INTO attendance_records (member_id, action, scanned_code, scanned_by, attendance_number, source)
        VALUES ($1, $2, $3, $1, next_amg_number('A'), 'member-portal')
-       RETURNING id, attendance_number, action, scanned_at\`,
+       RETURNING id, attendance_number, action, scanned_at`,
       [member.id, action, member.membership_number]
     );
     await client.query("COMMIT");
