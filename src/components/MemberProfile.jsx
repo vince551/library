@@ -43,7 +43,7 @@ export function MemberProfile({ active }) {
     setSaving(false);
     if (saved) setEditing(false);
   };
-  const { myRequests, myLoans, refreshMember } = useLibrary();
+  const { myRequests, myLoans, myAttendance = [], refreshMember } = useLibrary();
   const { showToast } = useToast();
   const cardRef = useRef(null);
 
@@ -205,6 +205,11 @@ export function MemberProfile({ active }) {
               </div>
             ))}
           </div>
+
+          <section className="member-attendance-history">
+            <div className="profile-edit-heading"><div><h3>My library visits</h3><p>Your check-in and check-out history, synced with the librarian's register.</p></div><span className="member-attendance-total">{myAttendance.length} recent visits</span></div>
+            {myAttendance.length ? <div className="member-attendance-list">{myAttendance.slice(0,5).map(visit => <article key={visit.id} className="member-attendance-row"><span className={"member-attendance-dot" + (visit.status === "In library" ? " is-inside" : "")}></span><div><strong>{visit.status === "In library" ? "Currently in library" : "Library visit completed"}</strong><small>Arrived {new Date(visit.checkInAt).toLocaleString("en-KE", {dateStyle:"medium",timeStyle:"short"})}</small></div><div><strong>{visit.checkOutAt ? new Date(visit.checkOutAt).toLocaleTimeString("en-KE", {hour:"2-digit",minute:"2-digit"}) : "Not checked out"}</strong><small>{visit.durationMinutes != null ? visit.durationMinutes + " minutes" : "Visit in progress"}</small></div></article>)}</div> : <p className="muted member-attendance-empty">Your library visits will appear here after your first check-in.</p>}
+          </section>
         </div>
       </div>
     </section>
