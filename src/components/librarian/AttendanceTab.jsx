@@ -226,7 +226,7 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   const exportAttendance = () => {
     const columns = ["Attendance #", "Member", "Library #", "Check-in", "Check-out", "Duration (minutes)", "Status", "Recorded via"];
     const rows = filteredAttendance.map(item => [item.attendanceNumber, item.memberName, item.libraryNumber, item.checkInAt, item.checkOutAt || "", item.durationMinutes ?? "", item.status, item.source === "member-portal" ? "Learner portal" : "Librarian desk"]);
-    const csv = [columns, ...rows].map(row => row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+    const csv = [columns, ...rows].map(row => row.map(value => { const raw = String(value ?? ""); const safe = /^[=+@-]/.test(raw) ? "'" + raw : raw; return '"' + safe.replace(/"/g, '""') + '"' }).join(",")).join("\r\n");
     const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a"); link.href = url; link.download = "amg-attendance-" + new Date().toISOString().slice(0,10) + ".csv"; link.click(); URL.revokeObjectURL(url);
   };
