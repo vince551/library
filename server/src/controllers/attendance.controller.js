@@ -197,7 +197,7 @@ export async function getAttendanceRecords(req, res, next) {
               event.scanned_at AS "checkInAt",
               CASE WHEN event.next_action = 'check-out' THEN event.next_scanned_at END AS "checkOutAt",
               CASE WHEN event.next_action = 'check-out' THEN 'Checked out' ELSE 'In library' END AS status,
-              event.scanned_at AS "scannedAt"
+              event.scanned_at AS "scannedAt", event.source AS source
        FROM ordered_events event
        JOIN users u ON u.id = event.member_id
        JOIN member_profiles mp ON mp.user_id = u.id
