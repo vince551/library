@@ -197,7 +197,9 @@ export async function getAttendanceRecords(req, res, next) {
               event.scanned_at AS "checkInAt",
               CASE WHEN event.next_action = 'check-out' THEN event.next_scanned_at END AS "checkOutAt",
               CASE WHEN event.next_action = 'check-out' THEN 'Checked out' ELSE 'In library' END AS status,
-              event.scanned_at AS "scannedAt", event.source AS source
+              event.scanned_at AS "scannedAt", event.source AS source,
+              CASE WHEN event.next_action = 'check-out' THEN GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (event.next_scanned_at - event.scanned_at)) / 60))::int
+                   ELSE GREATEST(0, FLOOR(EXTRACT(EPOCH FROM (NOW() - event.scanned_at)) / 60))::int END AS "durationMinutes"
        FROM ordered_events event
        JOIN users u ON u.id = event.member_id
        JOIN member_profiles mp ON mp.user_id = u.id
