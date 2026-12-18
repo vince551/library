@@ -142,3 +142,14 @@
 @media (prefers-reduced-motion:reduce) {
   .library-moments-page *, .library-moments-page *::before, .library-moments-page *::after { scroll-behavior:auto!important; transition:none!important; animation:none!important; }
 }
+
+
+/* Final editorial refinements and resilient image framing. */
+.library-moments-page .moments-intro-art,.library-moments-page .moment-story-image{background:#e7f1e9}
+.library-moments-page .moments-intro-art img,.library-moments-page .moment-story-image img{transition:transform .55s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+.library-moments-page .moment-story-card:hover .moment-story-image img{transform:scale(1.035)}
+.library-moments-page .moments-toolbar{padding:12px 0;border-bottom:1px solid #e1ebe4}
+.library-moments-page .moments-filter{transition:background .18s ease,color .18s ease,border-color .18s ease}
+.library-moments-page .moment-story-card{border:1px solid rgba(219,233,223,.9);box-shadow:0 10px 28px rgba(25,66,46,.055)}
+.library-moments-page .moment-story-card:hover{box-shadow:0 18px 38px rgba(25,66,46,.11)}
+@media(prefers-reduced-motion:reduce){.library-moments-page .moments-intro-art img,.library-moments-page .moment-story-image img{transition:none}}
