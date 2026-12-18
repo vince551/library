@@ -12,7 +12,7 @@ const SCAN_MODES = [
 ];
 
 export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
-  const { attendance, attendanceSummary, capacity, scanMemberCode, processUnifiedCode, updateCapacity, resetScanMember } = useLibrary();
+  const { attendance, attendanceSummary, capacity, scanMemberCode, processUnifiedCode, updateCapacity, resetScanMember, refreshAttendance } = useLibrary();
   const { showToast } = useToast();
 
   const [mode, setMode] = useState("check-in");
@@ -35,6 +35,12 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   useEffect(() => { modeRef.current = mode; }, [mode]);
   useEffect(() => { memberRef.current = scanMemberCode; }, [scanMemberCode]);
   useEffect(() => { setCapacityInput(String(capacity)); }, [capacity]);
+  useEffect(() => {
+    if (!active) return undefined;
+    void refreshAttendance();
+    const poll = window.setInterval(() => { void refreshAttendance(); }, 10000);
+    return () => window.clearInterval(poll);
+  }, [active, refreshAttendance]);
 
   useEffect(() => {
     if (!active || !handoffRequest) return;
@@ -253,11 +259,11 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
         <div className="attendance-card-heading"><div><span className="attendance-kicker">03 · ACTIVITY LOG</span><h4>Recent attendance</h4><p>Review member visits and check-in / check-out activity.</p></div><span className="attendance-step">03</span></div>
         <div className="table-responsive">
           <table className="data-table">
-            <thead><tr><th>Attendance #</th><th>Member</th><th>Library #</th><th>Check-in</th><th>Check-out</th><th>Status</th></tr></thead>
+            <thead><tr><th>Attendance #</th><th>Member</th><th>Library #</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Recorded via</th></tr></thead>
             <tbody id="attendanceTable">
               {attendance.length ? attendance.map(item => (
-                <tr key={item.id}><td data-label="Attendance #"><strong>{item.attendanceNumber || "—"}</strong></td><td data-label="Member">{item.memberName}</td><td data-label="Library #">{item.libraryNumber}</td><td data-label="Check-in">{formatDate(item.checkInAt)}</td><td data-label="Check-out">{formatDate(item.checkOutAt)}</td><td data-label="Status"><span className={"attendance-status " + (item.status === "In library" ? "is-inside" : "is-outside")}>{item.status}</span></td></tr>
-              )) : <tr><td colSpan="6" className="attendance-empty">No attendance records have been recorded yet.</td></tr>}
+                <tr key={item.id}><td data-label="Attendance #"><strong>{item.attendanceNumber || "—"}</strong></td><td data-label="Member">{item.memberName}</td><td data-label="Library #">{item.libraryNumber}</td><td data-label="Check-in">{formatDate(item.checkInAt)}</td><td data-label="Check-out">{formatDate(item.checkOutAt)}</td><td data-label="Status"><span className={"attendance-status " + (item.status === "In library" ? "is-inside" : "is-outside")}>{item.status}</span></td><td data-label="Recorded via">{item.source === "member-portal" ? "Learner portal" : "Librarian desk"}</td></tr>
+              )) : <tr><td colSpan="7" className="attendance-empty">No attendance records have been recorded yet.</td></tr>}
             </tbody>
           </table>
         </div>
