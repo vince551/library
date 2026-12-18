@@ -167,3 +167,62 @@
 @media(prefers-reduced-motion:reduce){
   .amg-sidebar-nav button,.amg-sidebar-logout{transition:none!important}
 }
+
+
+/* Flat, low-strain learner portal: remove glass/blur treatments. */
+.amg-learner-main,
+.amg-learner-sidebar,
+.amg-learner-topbar,
+.amg-learner-mobilebar,
+.amg-sidebar-scrim,
+.amg-learner-main *{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+.amg-learner-main .learner-welcome-profile{
+  background:rgba(255,255,255,.12)!important;
+  border:1px solid rgba(255,255,255,.24)!important;
+  box-shadow:none!important;
+}
+.amg-learner-main .learner-stat-card,
+.amg-learner-main .learner-dashboard-panel,
+.amg-learner-main .learner-reading-panel,
+.amg-learner-main .learner-updates-panel,
+.amg-learner-main .learner-quick-links>button,
+.amg-learner-main .learner-attendance-card,
+.amg-learner-main .learner-book-item,
+.amg-learner-main .learner-reading-item{
+  background:#fff!important;
+  border:1px solid #e1ebe4!important;
+  box-shadow:0 2px 8px rgba(24,65,46,.035)!important;
+}
+.amg-learner-main .learner-attendance-card{
+  background:#f2f8f3!important;
+  border-color:#dce9df!important;
+}
+.amg-learner-main .learner-quick-links>button:hover{
+  background:#f5f9ff!important;
+  box-shadow:0 2px 8px rgba(37,99,235,.06)!important;
+}
+.amg-learner-topbar{
+  box-shadow:0 1px 4px rgba(24,65,46,.04)!important;
+}
+.amg-learner-sidebar{
+  box-shadow:2px 0 8px rgba(7,72,48,.06)!important;
+}
+.amg-sidebar-nav button,
+.amg-sidebar-logout{
+  transition:background-color .15s ease,color .15s ease,border-color .15s ease!important;
+}
+.amg-sidebar-nav button:hover{transform:none!important}
+.amg-sidebar-nav button.active{
+  box-shadow:inset 4px 0 #2563eb!important;
+}
+.amg-learner-main .learner-welcome{
+  box-shadow:none!important;
+}
+.amg-learner-main .learner-empty-state,
+.amg-learner-main .learner-reading-empty{
+  background:#fff!important;
+}
+.amg-sidebar-scrim{background:rgba(3,20,13,.48)!important}
