@@ -113,3 +113,57 @@
 }
 .amg-sidebar-scrim{background:rgba(3,20,13,.56)!important;backdrop-filter:blur(3px)}
 @media(prefers-reduced-motion:reduce){.amg-sidebar-nav button,.amg-sidebar-logout{transition:none!important}}
+
+
+/* AMG learner portal palette reset: green, white and blue.
+   Scope navigation changes to the sidebar only; keep the top header unchanged. */
+.amg-learner-sidebar{
+  background:linear-gradient(160deg,#087447 0%,#075c3b 58%,#064b34 100%)!important;
+  color:#fff!important;border-right:1px solid rgba(255,255,255,.18)!important;
+  box-shadow:10px 0 32px rgba(7,72,48,.13)!important;
+}
+.amg-sidebar-brand{border-bottom:1px solid rgba(255,255,255,.2)!important;color:#fff!important}
+.amg-sidebar-brand strong{color:#fff!important;letter-spacing:.09em!important}
+.amg-sidebar-brand small{color:#d5f5e3!important}
+.amg-sidebar-label{color:#c4efda!important;letter-spacing:.17em!important}
+.amg-sidebar-nav button{
+  color:#effff5!important;background:transparent!important;border:1px solid transparent!important;
+  border-radius:12px!important;font-weight:750!important;
+}
+.amg-sidebar-nav button:hover{
+  color:#fff!important;background:rgba(255,255,255,.13)!important;
+  border-color:rgba(255,255,255,.2)!important;
+}
+.amg-sidebar-nav button.active{
+  color:#075c3b!important;background:#fff!important;
+  border-color:#fff!important;box-shadow:inset 4px 0 #2563eb,0 5px 16px rgba(0,35,22,.12)!important;
+}
+.amg-sidebar-nav button.active i{
+  width:7px!important;height:7px!important;flex:0 0 7px!important;border-radius:50%!important;
+  background:#2563eb!important;box-shadow:0 0 0 4px rgba(37,99,235,.12)!important;
+}
+.amg-sidebar-bottom{border-top:1px solid rgba(255,255,255,.2)!important;background:rgba(0,35,22,.12)!important}
+.amg-sidebar-member strong{color:#fff!important}
+.amg-sidebar-member small{color:#d5f5e3!important}
+.amg-sidebar-avatar{background:#fff!important;color:#075c3b!important;border:2px solid #bfdbfe!important}
+.amg-sidebar-logout{
+  color:#fff!important;background:rgba(255,255,255,.1)!important;
+  border:1px solid rgba(255,255,255,.3)!important;border-radius:11px!important;
+}
+.amg-sidebar-logout:hover{background:#fff!important;color:#075c3b!important;border-color:#fff!important}
+/* Restore a balanced green/white base with restrained blue action accents. */
+.amg-learner-main{background:#f7fbf8!important}
+.amg-learner-main .learner-kicker{color:#087447!important}
+.amg-learner-main .learner-section-heading>button,
+.amg-learner-main .learner-panel-heading>button{color:#2563eb!important}
+.amg-learner-main .learner-quick-links>button:hover{
+  border-color:#bfdbfe!important;box-shadow:0 8px 22px rgba(37,99,235,.08)!important;
+}
+.amg-learner-main .learner-attendance-card{
+  border-color:#cfe8d8!important;background:linear-gradient(120deg,#fff,#effaf3)!important;
+}
+.amg-learner-main a:focus-visible,
+.amg-learner-main button:focus-visible{outline-color:#2563eb!important}
+@media(prefers-reduced-motion:reduce){
+  .amg-sidebar-nav button,.amg-sidebar-logout{transition:none!important}
+}
