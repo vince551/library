@@ -69,6 +69,7 @@ export function LibraryProvider({ children }) {
   const [capacity, setCapacity] = useState(100);
   const [myRequests, setMyRequests] = useState([]);
   const [myLoans, setMyLoans] = useState([]);
+  const [myAttendance, setMyAttendance] = useState([]);
   const [recentReads, setRecentReads] = useState([]);
 
   useEffect(() => {
@@ -187,17 +188,45 @@ export function LibraryProvider({ children }) {
   }, [refreshPublic]);
 
   const refreshMember = useCallback(async () => {
-    if (!token) { setMyRequests([]); setMyLoans([]); return false; }
-    const [requestResult, loanResult] = await Promise.allSettled([
+    if (!token) { setMyRequests([]); setMyLoans([]); setMyAttendance([]); return false; }
+    const [requestResult, loanResult, attendanceResult] = await Promise.allSettled([
       apiRequest("/requests/mine", { token }),
-      apiRequest("/loans/mine", { token })
+      apiRequest("/loans/mine", { token }),
+      apiRequest("/attendance/mine", { token })
     ]);
     if (requestResult.status === "fulfilled") setMyRequests(requestResult.value.requests || []);
     else showToast(requestResult.reason?.message || "Could not load your borrowing requests.", "error");
     if (loanResult.status === "fulfilled") setMyLoans(loanResult.value.loans || []);
     else showToast(loanResult.reason?.message || "Could not load your loan history.", "error");
-    return requestResult.status === "fulfilled" && loanResult.status === "fulfilled";
+    if (attendanceResult.status === "fulfilled") setMyAttendance(attendanceResult.value.attendance || []);
+    else showToast(attendanceResult.reason?.message || "Could not load your library attendance.", "error");
+    return requestResult.status === "fulfilled" && loanResult.status === "fulfilled" && attendanceResult.status === "fulfilled";
   }, [token, showToast]);
+
+
+  const refreshAttendance = useCallback(async () => {
+    if (!token) return false;
+    const [recordsResult, summaryResult] = await Promise.allSettled([
+      apiRequest("/attendance", { token }),
+      apiRequest("/attendance/summary", { token })
+    ]);
+    if (recordsResult.status === "fulfilled") setAttendance(recordsResult.value.attendance || []);
+    if (summaryResult.status === "fulfilled") setAttendanceSummary(summaryResult.value.summary || { days: [], totalRecords: 0, currentlyInside: 0 });
+    return recordsResult.status === "fulfilled" && summaryResult.status === "fulfilled";
+  }, [token]);
+
+  const recordMyAttendance = useCallback(async (action) => {
+    if (!token) { showToast("Sign in to record your library visit.", "error"); return false; }
+    try {
+      const result = await apiRequest("/attendance/self", { token, method: "POST", body: { action } });
+      await refreshMember();
+      showToast(result.message || "Your library attendance has been updated.");
+      return true;
+    } catch (error) {
+      showToast(error.message || "Could not update your library attendance.", "error");
+      return false;
+    }
+  }, [token, refreshMember, showToast]);
 
   const refreshAdmin = useCallback(async () => {
     if (!token) return false;
@@ -695,14 +724,14 @@ export function LibraryProvider({ children }) {
 
   const value = useMemo(() => ({
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
-    myRequests, myLoans, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
+    myRequests, myLoans, myAttendance, recordMyAttendance, refreshAttendance, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
     publishNews, updatePost, deletePost
   }), [
     books, announcements, events, ebooks, members, requests, loans, attendance, attendanceSummary, capacity,
-    myRequests, myLoans, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
+    myRequests, myLoans, myAttendance, recordMyAttendance, refreshAttendance, recentReads, recordRecentRead, getReadingProgress, saveReadingProgress, publicPosts, scanMemberCode,
     refreshPublic, refreshMember, refreshAdmin, resetScanMember, requestBook,
     reviewLearner, updateMemberDateOfBirth, changeMemberStatus, processRequest, returnLoan, registerBook, updateBook, getBookCopies, addBookCopy, updateBookCopy, deleteBookCopy, deleteBook,
     processUnifiedCode, updateCapacity, uploadEbook, removeEbook, resolveEbookUrl, downloadEbook,
