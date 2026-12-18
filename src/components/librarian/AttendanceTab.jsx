@@ -22,6 +22,10 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   const [hint, setHint] = useState("");
   const [capacityInput, setCapacityInput] = useState(String(capacity));
   const [scannerStatus, setScannerStatus] = useState("idle");
+  const [attendanceSearch, setAttendanceSearch] = useState("");
+  const [attendanceSource, setAttendanceSource] = useState("all");
+  const [attendanceFrom, setAttendanceFrom] = useState("");
+  const [attendanceTo, setAttendanceTo] = useState("");
 
   const videoRef = useRef(null);
   const codeRef = useRef(null);
@@ -207,6 +211,22 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
   };
 
   const inside = Number(attendanceSummary.currentlyInside) || 0;
+  const filteredAttendance = attendance.filter(item => {
+    const query = attendanceSearch.trim().toLowerCase();
+    const haystack = [item.memberName, item.libraryNumber, item.attendanceNumber].join(" ").toLowerCase();
+    const date = item.checkInAt ? new Date(item.checkInAt) : null;
+    const day = date && !Number.isNaN(date.getTime()) ? date.toISOString().slice(0, 10) : "";
+    return (!query || haystack.includes(query)) && (attendanceSource === "all" || item.source === attendanceSource)
+      && (!attendanceFrom || day >= attendanceFrom) && (!attendanceTo || day <= attendanceTo);
+  });
+  const longStayMembers = attendance.filter(item => item.status === "In library" && Number(item.durationMinutes || (Date.now() - new Date(item.checkInAt).getTime()) / 60000) >= 120);
+  const exportAttendance = () => {
+    const columns = ["Attendance #", "Member", "Library #", "Check-in", "Check-out", "Duration (minutes)", "Status", "Recorded via"];
+    const rows = filteredAttendance.map(item => [item.attendanceNumber, item.memberName, item.libraryNumber, item.checkInAt, item.checkOutAt || "", item.durationMinutes ?? "", item.status, item.source === "member-portal" ? "Learner portal" : "Librarian desk"]);
+    const csv = [columns, ...rows].map(row => row.map(value => '"' + String(value ?? "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a"); link.href = url; link.download = "amg-attendance-" + new Date().toISOString().slice(0,10) + ".csv"; link.click(); URL.revokeObjectURL(url);
+  };
   const instruction = hint || (scanMemberCode
     ? "Member scanned. Now scan the individual book-copy barcode."
     : DEFAULT_INSTRUCTION);
@@ -255,15 +275,21 @@ export function AttendanceTab({ active, handoffRequest, onHandoffHandled }) {
           <button className="btn btn-outline" type="submit">Save capacity</button>
         </form>
       </section>
+      <section className="attendance-card attendance-analytics-card">
+        <div className="attendance-card-heading"><div><span className="attendance-kicker">03 · VISIT INSIGHTS</span><h4>Attendance trends</h4><p>Daily visits across the last seven days.</p></div><span className="attendance-step">03</span></div>
+        <div className="attendance-trend-grid">{(attendanceSummary.days || []).map(day => <div className="attendance-trend-day" key={day.label}><div className="attendance-trend-track"><i style={{ height: (Math.max(5, Number(day.visits) / Math.max(1, ...(attendanceSummary.days || []).map(item => Number(item.visits) || 0)) * 100)) + "%" }} /></div><strong>{day.visits}</strong><small>{day.label}</small></div>)}</div>
+        <div className="attendance-long-stay"><div><strong>Long-stay watch</strong><small>Members checked in for 2 hours or more</small></div><b>{longStayMembers.length}</b>{longStayMembers.length ? <ul>{longStayMembers.slice(0,5).map(item => <li key={item.id}>{item.memberName}<span>{Math.floor(Number(item.durationMinutes || (Date.now() - new Date(item.checkInAt).getTime()) / 60000) / 60)}h inside</span></li>)}</ul> : <p>No long stays to flag right now.</p>}</div>
+      </section>
       <section className="attendance-card attendance-history-card">
-        <div className="attendance-card-heading"><div><span className="attendance-kicker">03 · ACTIVITY LOG</span><h4>Recent attendance</h4><p>Review member visits and check-in / check-out activity.</p></div><span className="attendance-step">03</span></div>
+        <div className="attendance-card-heading"><div><span className="attendance-kicker">04 · ACTIVITY LOG</span><h4>Recent attendance</h4><p>Search, filter and export member visits.</p></div><div className="attendance-history-actions"><button className="btn btn-outline" type="button" onClick={exportAttendance}>Export CSV</button><span className="attendance-step">04</span></div></div>
+        <div className="attendance-filter-bar"><input aria-label="Search attendance" placeholder="Search learner, library number or attendance #" value={attendanceSearch} onChange={event => setAttendanceSearch(event.target.value)} /><select aria-label="Filter attendance source" value={attendanceSource} onChange={event => setAttendanceSource(event.target.value)}><option value="all">All sources</option><option value="member-portal">Learner portal</option><option value="librarian-scanner">Librarian desk</option></select><label>From<input type="date" value={attendanceFrom} onChange={event => setAttendanceFrom(event.target.value)} /></label><label>To<input type="date" value={attendanceTo} onChange={event => setAttendanceTo(event.target.value)} /></label><span>{filteredAttendance.length} visits</span></div>
         <div className="table-responsive">
           <table className="data-table">
             <thead><tr><th>Attendance #</th><th>Member</th><th>Library #</th><th>Check-in</th><th>Check-out</th><th>Status</th><th>Recorded via</th></tr></thead>
             <tbody id="attendanceTable">
-              {attendance.length ? attendance.map(item => (
+              {filteredAttendance.length ? filteredAttendance.map(item => (
                 <tr key={item.id}><td data-label="Attendance #"><strong>{item.attendanceNumber || "—"}</strong></td><td data-label="Member">{item.memberName}</td><td data-label="Library #">{item.libraryNumber}</td><td data-label="Check-in">{formatDate(item.checkInAt)}</td><td data-label="Check-out">{formatDate(item.checkOutAt)}</td><td data-label="Status"><span className={"attendance-status " + (item.status === "In library" ? "is-inside" : "is-outside")}>{item.status}</span></td><td data-label="Recorded via">{item.source === "member-portal" ? "Learner portal" : "Librarian desk"}</td></tr>
-              )) : <tr><td colSpan="7" className="attendance-empty">No attendance records have been recorded yet.</td></tr>}
+              )) : <tr><td colSpan="7" className="attendance-empty">No visits match these filters.</td></tr>}
             </tbody>
           </table>
         </div>
