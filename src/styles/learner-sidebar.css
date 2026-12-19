@@ -172,7 +172,8 @@
   }
   .amg-learner-main { width: calc(100% - 226px); margin-left: 226px; }
   .amg-learner-main.learner-experience {
-    width: min(1440px,100%);
+    width: min(1440px, calc(100% - 226px));
+    max-width: calc(100% - 226px);
     margin: 0 0 0 226px;
   }
   .amg-learner-main .site-footer { margin-left: 226px; }
