@@ -62,10 +62,10 @@ export function EbooksTab({ active }) {
       <p className="muted">Publish PDF and EPUB reading resources for members. Files are stored privately in Supabase Storage; catalogue details remain in Neon.</p>
       <div className="notice notice-success">E-book files and optional covers are stored in the private AMG Library bucket. Secure, temporary links are generated when a reader opens a file.</div>
       <form id="ebookForm" ref={formRef} className="form-grid" onSubmit={submit}>
-        <label>Book title<input name="title" required maxLength="160" placeholder="Enter the e-book title" /></label>
-        <label>Author<input name="author" required maxLength="255" placeholder="Enter the author's name" /></label>
-        <label>Category<input name="category" required maxLength="80" placeholder="e.g. Primary, Science, Fiction" /></label>
-        <label className="full-span">Description (optional)<textarea name="description" rows="3" maxLength="500" placeholder="A short description for readers" /></label>
+        <label>Book title<input name="title" required placeholder="Enter the e-book title" /></label>
+        <label>Author<input name="author" required placeholder="Enter the author's name" /></label>
+        <label>Category<input name="category" required placeholder="e.g. Primary, Science, Fiction" /></label>
+        <label className="full-span">Description (optional)<textarea name="description" rows="5" placeholder="Enter the full book description, notes, or reading information" /></label>
         <label>Minimum reader age
           <select name="minimumAge" defaultValue="0">
             <option value="0">All ages</option><option value="10">10+</option><option value="13">13+</option><option value="16">16+</option><option value="18">18+</option>
