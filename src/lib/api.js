@@ -124,5 +124,16 @@ export async function apiFileRequest(path, { token } = {}) {
     notifyInvalidSession(token, response.status, data.message);
     throw requestError(data.message || ("File request failed with status " + response.status + "."), response.status);
   }
-  return response.blob();
+
+  const blob = await response.blob();
+  if (!blob.size) {
+    throw requestError("The library returned an empty e-book file. Please contact the librarian.", 502);
+  }
+  const contentType = String(response.headers.get("content-type") || blob.type || "").toLowerCase();
+  if (contentType && !contentType.includes("application/pdf") &&
+      !contentType.includes("application/epub+zip") &&
+      !contentType.includes("application/octet-stream")) {
+    throw requestError("The library returned an unreadable file instead of the e-book. Please try again or contact the librarian.", 502);
+  }
+  return blob;
 }
