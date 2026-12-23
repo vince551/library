@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { Readable } from "node:stream";
 import { z } from "zod";
 import { pool } from "../config/database.js";
 
@@ -337,7 +338,7 @@ export async function streamEbook(req, res, next) {
     if (!id.success) return res.status(400).json({ success: false, message: "Invalid e-book ID." });
 
     const result = await pool.query(
-      `SELECT e.file_key, e.minimum_age, mp.date_of_birth
+      `SELECT e.file_key, e.file_format, e.minimum_age, mp.date_of_birth, b.title
        FROM ebooks e
        JOIN books b ON b.id = e.book_id
        LEFT JOIN member_profiles mp ON mp.user_id = $2
@@ -361,7 +362,49 @@ export async function streamEbook(req, res, next) {
         return res.status(403).json({ success: false, message: "This e-book is restricted to readers aged " + minimumAge + " and above." });
       }
     }
-    return res.redirect(302, await signedObjectUrl(result.rows[0].file_key));
+    // Keep private storage credentials and signed URLs on the server. Redirecting
+    // the browser to Supabase makes authenticated fetch() calls fail on storage
+    // CORS policies, which previously surfaced as "Cannot reach the AMG Library".
+    // Proxy the object bytes through this authenticated API instead.
+    const row = result.rows[0];
+    const signedUrl = await signedObjectUrl(row.file_key, 300);
+    const upstreamHeaders = { Accept: row.file_format === "epub" ? "application/epub+zip" : "application/pdf" };
+    if (req.headers.range) upstreamHeaders.Range = req.headers.range;
+
+    const upstream = await fetch(signedUrl, { headers: upstreamHeaders });
+    if (!upstream.ok && upstream.status !== 206) {
+      const storageStatus = upstream.status;
+      await upstream.body?.cancel().catch(() => {});
+      console.error("Supabase Storage could not serve an e-book:", { storageStatus, ebookId: id.data });
+      const error = new Error("The e-book file is temporarily unavailable. Please try again shortly.");
+      error.status = 502;
+      throw error;
+    }
+
+    const extension = row.file_format === "epub" ? "epub" : "pdf";
+    const safeTitle = String(row.title || "AMG-Library-ebook")
+      .replace(/[\\\\/\\r\\n"\\0]/g, "_")
+      .slice(0, 150);
+    res.status(upstream.status);
+    res.set({
+      "Content-Type": row.file_format === "epub" ? "application/epub+zip" : "application/pdf",
+      "Content-Disposition": `inline; filename="${safeTitle}.${extension}"`,
+      "Cache-Control": "private, no-store, max-age=0",
+      "X-Content-Type-Options": "nosniff",
+      "Accept-Ranges": upstream.headers.get("accept-ranges") || "bytes"
+    });
+    for (const header of ["content-length", "content-range"]) {
+      const value = upstream.headers.get(header);
+      if (value) res.set(header, value);
+    }
+    if (!upstream.body) return res.end();
+    const stream = Readable.fromWeb(upstream.body);
+    stream.on("error", error => {
+      if (!res.headersSent) next(error);
+      else res.destroy(error);
+    });
+    stream.pipe(res);
+    return;
   } catch (error) {
     next(error);
   }
