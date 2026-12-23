@@ -157,11 +157,13 @@ export function LibShelf({ active, onOpenAuth }) {
     if (!reader) return undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.body.classList.add("amg-reader-open");
     const onKeyDown = event => { if (event.key === "Escape") closeReader(); };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
+      document.body.classList.remove("amg-reader-open");
     };
   }, [reader]);
 
