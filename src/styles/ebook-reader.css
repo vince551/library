@@ -93,3 +93,12 @@
 }
 @keyframes amg-reader-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.amg-reader-spinner{animation:none}}
+
+
+/* The reading overlay is a focused full-screen task on small screens. */
+body.amg-reader-open .amg-floating-contact{display:none!important}
+.amg-reader-backdrop{overscroll-behavior:contain}
+.amg-reader-dialog{position:relative;isolation:isolate}
+.amg-native-pdf-reader{min-height:0;overflow:hidden}
+.amg-pdf-canvas-wrap{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+.amg-pdf-canvas{width:auto;max-width:100%;height:auto}
