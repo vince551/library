@@ -139,8 +139,8 @@ function Shell() {
     {user?.role === "member" ? <LearnerSidebar section={section} onNavigate={showSection} /> : section !== "librarianSection" ? <MemoNavbar section={section} onNavigate={showSection} onOpenAuth={openAuth} /> : null}
     {section !== "librarianSection" ? <main className={"container learner-experience" + (user?.role === "member" ? " amg-learner-main" : "")}>
       <MemoHero active={section === "heroSection"} onNavigate={showSection} onOpenAuth={openAuth} books={books} ebooks={ebooks} posts={publicPosts} />
-      <MemoAboutSection active={section === "aboutSection"} onNavigate={showSection} onOpenAuth={openAuth} />
       <MemoLibShelf active={section === "libShelfSection"} onOpenAuth={openAuth} />
+      <MemoAboutSection active={section === "aboutSection"} onNavigate={showSection} onOpenAuth={openAuth} />
       <MemoMemberProfile active={section === "profileSection"} />
       <MemoNewsSection active={section === "newsSection"} posts={publicPosts} />
       <MemoGallerySection active={section === "momentsSection"} posts={publicPosts} />
