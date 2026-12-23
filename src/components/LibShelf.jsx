@@ -224,12 +224,21 @@ export function LibShelf({ active, onOpenAuth }) {
       if (downloaded) recordRecentRead(book);
       return;
     }
+    // Open the reader shell immediately. File retrieval can take longer on
+    // mobile networks or while the API wakes from an idle period.
+    const progress = getReadingProgress(book.id);
+    setSelected(null);
+    setReader({ book, url: "", loading: true, error: "", initialPage: progress?.pageNumber || 1 });
     const url = await resolveEbookUrl(book);
     if (url) {
       recordRecentRead(book);
-      const progress = getReadingProgress(book.id);
-      setSelected(null);
-      setReader({ book, url, initialPage: progress?.pageNumber || 1 });
+      setReader(current => current?.book?.id === book.id
+        ? { ...current, url, loading: false, error: "" }
+        : current);
+    } else {
+      setReader(current => current?.book?.id === book.id
+        ? { ...current, loading: false, error: "We couldn't load this e-book. Check your connection and try again." }
+        : current);
     }
   };
 
@@ -431,16 +440,30 @@ export function LibShelf({ active, onOpenAuth }) {
                 <p>{reader.book.author || "Digital reading resource"}</p>
               </div>
               <div className="amg-reader-controls">
-                <a href={reader.url} target="_blank" rel="noreferrer">Open separately</a>
+                {reader.url ? <a href={reader.url} target="_blank" rel="noreferrer">Open separately</a> : null}
                 <button type="button" className="amg-reader-close" aria-label="Close reader" onClick={closeReader}>×</button>
               </div>
             </header>
-            <NativePdfDocumentReader
-              key={String(reader.book.id)}
-              url={reader.url}
-              title={reader.book.title}
-              onDownload={() => void downloadEbook(reader.book)}
-            />
+            {reader.loading ? (
+              <div className="amg-reader-loading" role="status" aria-live="polite">
+                <span className="amg-reader-spinner" aria-hidden="true" />
+                <strong>Preparing your book…</strong>
+                <span>Connecting securely and loading the digital edition.</span>
+              </div>
+            ) : reader.error ? (
+              <div className="amg-reader-loading amg-reader-load-error" role="alert">
+                <strong>Unable to open this book</strong>
+                <span>{reader.error}</span>
+                <button type="button" onClick={() => void openEbook(reader.book)}>Try again</button>
+              </div>
+            ) : (
+              <NativePdfDocumentReader
+                key={String(reader.book.id)}
+                url={reader.url}
+                title={reader.book.title}
+                onDownload={() => void downloadEbook(reader.book)}
+              />
+            )}
           </section>
         </div>
       ) : null}
