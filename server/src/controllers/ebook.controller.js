@@ -12,10 +12,10 @@ const allowedEbookTypes = new Map([
 const allowedCoverTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 const uploadSchema = z.object({
-  title: z.string().trim().min(1).max(160),
-  author: z.string().trim().min(1).max(255),
-  category: z.string().trim().min(1).max(80),
-  description: z.string().trim().max(500).optional().default(""),
+  title: z.string().trim().min(1),
+  author: z.string().trim().min(1),
+  category: z.string().trim().min(1),
+  description: z.string().trim().optional().default(""),
   minimumAge: z.coerce.number().int().refine(value => [0, 10, 13, 16, 18].includes(value), "Choose a valid age restriction.").optional().default(0),
   fileName: z.string().trim().min(1).max(255),
   fileType: z.string().trim().min(1).max(100),
