@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useAuth } from "../store/AuthProvider";
 import { useLibrary } from "../store/LibraryProvider";
 import { BOOK_CATEGORIES } from "../lib/format";
@@ -430,7 +431,7 @@ export function LibShelf({ active, onOpenAuth }) {
         </div>
       ) : null}
 
-      {reader ? (
+      {reader ? createPortal(
         <div className="amg-reader-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) closeReader(); }}>
           <section className="amg-reader-dialog" role="dialog" aria-modal="true" aria-labelledby="amgReaderTitle">
             <header className="amg-reader-header">
@@ -465,7 +466,8 @@ export function LibShelf({ active, onOpenAuth }) {
               />
             )}
           </section>
-        </div>
+        </div>,
+        document.body
       ) : null}
     </section>
   );
