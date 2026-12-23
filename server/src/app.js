@@ -144,9 +144,20 @@ app.use((err, req, res, next) => {
     });
   }
 
-  res.status(500).json({
+  const status = Number.isInteger(err.status) && err.status >= 400 && err.status <= 599
+    ? err.status
+    : 500;
+  const message = status === 413
+    ? "The upload is too large. E-books are limited to 30 MB and cover images to 5 MB."
+    : status === 502
+      ? "A connected file-storage service could not complete the request. Please try again."
+      : status === 503
+        ? "The library service is temporarily unavailable. Please try again later."
+        : "An unexpected server error occurred.";
+
+  res.status(status).json({
     success: false,
-    message: "An unexpected server error occurred."
+    message
   });
 });
 
