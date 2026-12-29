@@ -52,3 +52,35 @@ jobs:
         run: find src -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Run backend tests
         run: npm test
+
+  filebase:
+    name: Filebase private bucket round-trip
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FILEBASE_ACCESS_KEY: ${{ secrets.FILEBASE_ACCESS_KEY }}
+      FILEBASE_SECRET_KEY: ${{ secrets.FILEBASE_SECRET_KEY }}
+      FILEBASE_BUCKET: ${{ secrets.FILEBASE_BUCKET }}
+      FILEBASE_ENDPOINT: ${{ secrets.FILEBASE_ENDPOINT }}
+      FILEBASE_REGION: auto
+    steps:
+      - name: Check required Filebase secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in FILEBASE_ACCESS_KEY FILEBASE_SECRET_KEY FILEBASE_BUCKET FILEBASE_ENDPOINT; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install S3 client
+        run: python -m pip install --disable-pip-version-check boto3
+      - name: Upload, download, verify and remove temporary object
+        run: python scripts/filebase-connection-test.py
