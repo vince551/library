@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { Readable } from "node:stream";
 import { z } from "zod";
 import { pool } from "../config/database.js";
+import { getFilebaseObject, putFilebaseObject, deleteFilebaseObjects, isFilebaseConfigured } from "../services/filebase-storage.js";
 
 const MAX_EBOOK_BYTES = 30 * 1024 * 1024;
 const MAX_COVER_BYTES = 5 * 1024 * 1024;
@@ -87,16 +88,32 @@ async function uploadObject(key, buffer, contentType) {
     },
     body: buffer
   });
+  if (isFilebaseConfigured()) {
+    try {
+      await putFilebaseObject(key, buffer, contentType);
+    } catch (error) {
+      // Supabase remains the write authority until Filebase mirroring is verified.
+      console.error("Filebase mirror upload failed; Supabase copy remains available:", error.message);
+    }
+  }
 }
 
 async function removeObjects(keys) {
   const validKeys = keys.filter(Boolean);
   if (!validKeys.length) return;
-  const config = storageConfig();
-  await storageRequest(`object/${encodeURIComponent(config.bucket)}`, {
-    method: "DELETE",
-    body: JSON.stringify({ prefixes: validKeys })
-  });
+  const results = await Promise.allSettled([
+    (async () => {
+      const config = storageConfig();
+      await storageRequest(`object/${encodeURIComponent(config.bucket)}`, {
+        method: "DELETE",
+        body: JSON.stringify({ prefixes: validKeys })
+      });
+    })(),
+    deleteFilebaseObjects(validKeys)
+  ]);
+  for (const result of results) {
+    if (result.status === "rejected") console.error("A storage provider could not delete an e-book object:", result.reason?.message);
+  }
 }
 
 async function signedObjectUrl(key, expiresIn = 90) {
@@ -367,18 +384,23 @@ export async function streamEbook(req, res, next) {
     // CORS policies, which previously surfaced as "Cannot reach the AMG Library".
     // Proxy the object bytes through this authenticated API instead.
     const row = result.rows[0];
-    const signedUrl = await signedObjectUrl(row.file_key, 300);
     const upstreamHeaders = { Accept: row.file_format === "epub" ? "application/epub+zip" : "application/pdf" };
-    if (req.headers.range) upstreamHeaders.Range = req.headers.range;
-
-    const upstream = await fetch(signedUrl, { headers: upstreamHeaders });
-    if (!upstream.ok && upstream.status !== 206) {
-      const storageStatus = upstream.status;
-      await upstream.body?.cancel().catch(() => {});
-      console.error("Supabase Storage could not serve an e-book:", { storageStatus, ebookId: id.data });
-      const error = new Error("The e-book file is temporarily unavailable. Please try again shortly.");
-      error.status = 502;
-      throw error;
+    let upstream;
+    try {
+      const signedUrl = await signedObjectUrl(row.file_key, 300);
+      if (req.headers.range) upstreamHeaders.Range = req.headers.range;
+      upstream = await fetch(signedUrl, { headers: upstreamHeaders });
+      if (!upstream.ok && upstream.status !== 206) throw new Error(`Supabase returned ${upstream.status}`);
+    } catch (supabaseError) {
+      console.warn("Supabase e-book read failed; trying Filebase fallback:", supabaseError.message);
+      try {
+        upstream = await getFilebaseObject(row.file_key, req.headers.range);
+      } catch (filebaseError) {
+        console.error("Both e-book storage providers failed:", { ebookId: id.data, supabase: supabaseError.message, filebase: filebaseError.message });
+        const error = new Error("The e-book file is temporarily unavailable. Please try again shortly.");
+        error.status = 502;
+        throw error;
+      }
     }
 
     const extension = row.file_format === "epub" ? "epub" : "pdf";
@@ -422,7 +444,24 @@ export async function streamEbookCover(req, res, next) {
       [id.data]
     );
     if (!result.rowCount || !result.rows[0].cover_image_key) return res.status(404).end();
-    return res.redirect(302, await signedObjectUrl(result.rows[0].cover_image_key, 300));
+    const key = result.rows[0].cover_image_key;
+    let upstream;
+    try {
+      upstream = await fetch(await signedObjectUrl(key, 300));
+      if (!upstream.ok) throw new Error(`Supabase returned ${upstream.status}`);
+    } catch (supabaseError) {
+      console.warn("Supabase cover read failed; trying Filebase fallback:", supabaseError.message);
+      upstream = await getFilebaseObject(key);
+    }
+    res.set({
+      "Content-Type": upstream.headers.get("content-type") || "application/octet-stream",
+      "Cache-Control": "public, max-age=300",
+      "X-Content-Type-Options": "nosniff"
+    });
+    const length = upstream.headers.get("content-length");
+    if (length) res.set("Content-Length", length);
+    if (!upstream.body) return res.end();
+    return Readable.fromWeb(upstream.body).pipe(res);
   } catch (error) {
     next(error);
   }
