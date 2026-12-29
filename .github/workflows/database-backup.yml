@@ -43,6 +43,9 @@ jobs:
             fi
           done
 
+      - name: Check out backup scripts
+        uses: actions/checkout@v4
+
       - name: Install backup tools
         shell: bash
         run: |
