@@ -81,6 +81,12 @@ for page in paginator.paginate(Bucket=filebase_bucket):
 existing_total = sum(existing.values())
 if existing_total > max_bytes:
     raise SystemExit(f"Filebase already contains {existing_total} bytes, above the safety ceiling; no objects uploaded.")
+additional_bytes = sum(size for key, size, _ in source if existing.get(key) != size)
+if existing_total + additional_bytes > max_bytes:
+    raise SystemExit(
+        f"Mirroring would use {existing_total + additional_bytes} bytes including existing backups, "
+        f"above the {max_bytes}-byte safety ceiling; no objects uploaded."
+    )
 
 copied = 0
 skipped = 0
