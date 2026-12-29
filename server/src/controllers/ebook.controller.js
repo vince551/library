@@ -79,22 +79,39 @@ async function storageRequest(path, options = {}) {
 }
 
 async function uploadObject(key, buffer, contentType) {
-  const config = storageConfig();
-  await storageRequest(`object/${encodeURIComponent(config.bucket)}/${storageObjectPath(key)}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": contentType,
-      "x-upsert": "false"
-    },
-    body: buffer
-  });
-  if (isFilebaseConfigured()) {
-    try {
+  const writes = await Promise.allSettled([
+    (async () => {
+      const config = storageConfig();
+      await storageRequest(`object/${encodeURIComponent(config.bucket)}/${storageObjectPath(key)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": contentType,
+          "x-upsert": "false"
+        },
+        body: buffer
+      });
+    })(),
+    (async () => {
+      if (!isFilebaseConfigured()) throw new Error("Filebase S3 storage is not configured.");
       await putFilebaseObject(key, buffer, contentType);
-    } catch (error) {
-      // Supabase remains the write authority until Filebase mirroring is verified.
-      console.error("Filebase mirror upload failed; Supabase copy remains available:", error.message);
-    }
+    })()
+  ]);
+  const [supabase, filebase] = writes;
+  if (supabase.status === "rejected") {
+    console.warn("Supabase upload failed:", supabase.reason?.message);
+  }
+  if (filebase.status === "rejected") {
+    console.warn("Filebase upload failed:", filebase.reason?.message);
+  }
+  if (supabase.status === "rejected" && filebase.status === "rejected") {
+    const error = new Error("The e-book file could not be saved to either storage provider.");
+    error.status = 502;
+    throw error;
+  }
+  if (supabase.status === "rejected") {
+    console.warn("Saved this object to Filebase only; Supabase is currently unavailable.");
+  } else if (filebase.status === "rejected") {
+    console.warn("Saved this object to Supabase only; Filebase mirror needs attention.");
   }
 }
 
