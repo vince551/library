@@ -23,7 +23,7 @@ jobs:
       FILEBASE_BUCKET: ${{ secrets.FILEBASE_BUCKET }}
       FILEBASE_ENDPOINT: ${{ secrets.FILEBASE_ENDPOINT }}
       FILEBASE_REGION: ${{ secrets.FILEBASE_REGION }}
-      AWS_DEFAULT_REGION: us-east-1 ${{ secrets.R2_BUCKET }}
+      AWS_DEFAULT_REGION: us-east-1
       BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
     steps:
       - name: Validate required secrets
