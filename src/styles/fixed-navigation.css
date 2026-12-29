@@ -1,0 +1,63 @@
+/* Fixed navigation across public and signed-in AMG Library views. */
+html { scroll-padding-top: 104px; }
+
+/* Public navigation: pin it to the viewport, not the scrolling document. */
+.navbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 50% !important;
+  z-index: 1300 !important;
+  width: min(1440px, calc(100% - 48px)) !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+}
+
+/* Keep the first section clear of the fixed public header. */
+.navbar + .container {
+  padding-top: 104px !important;
+}
+
+/* Learner desktop header stays fixed beside the permanent sidebar. */
+@media (min-width: 761px) {
+  .amg-learner-topbar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 226px !important;
+    z-index: 180 !important;
+    margin: 0 !important;
+  }
+
+  .amg-learner-main.learner-experience {
+    padding-top: 105px !important;
+  }
+}
+
+/* Learner mobile bar stays pinned while the learner content scrolls. */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 80px; }
+
+  .navbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 0 16px 16px !important;
+  }
+
+  .navbar + .container {
+    padding-top: 82px !important;
+  }
+
+  .amg-learner-mobilebar {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: 0 !important;
+    z-index: 230 !important;
+    width: 100% !important;
+    padding-top: max(8px, env(safe-area-inset-top)) !important;
+  }
+
+  .amg-learner-main.learner-experience {
+    padding: 80px 13px 14px !important;
+  }
+}
