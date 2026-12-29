@@ -39,7 +39,7 @@ async function filebaseRequest(method, key, options = {}) {
   };
   if (options.contentType) headers["content-type"] = options.contentType;
   const signedHeaders = Object.keys(headers).sort().join(";");
-  const canonicalHeaders = Object.keys(headers).sort().map(name => `${name}:${String(headers[name]).trim()}`).join("\n");
+  const canonicalHeaders = Object.keys(headers).sort().map(name => `${name}:${String(headers[name]).trim()}\n`).join("");
   const canonicalRequest = [
     method, url.pathname, url.searchParams.toString(), canonicalHeaders,
     signedHeaders, payloadHash
