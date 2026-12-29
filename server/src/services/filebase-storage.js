@@ -5,7 +5,7 @@ const bucket = () => process.env.FILEBASE_BUCKET;
 const credentials = () => ({
   accessKey: process.env.FILEBASE_ACCESS_KEY,
   secretKey: process.env.FILEBASE_SECRET_KEY,
-  region: process.env.FILEBASE_REGION || "us-east-1"
+  region: process.env.FILEBASE_REGION || "auto"
 });
 
 export function isFilebaseConfigured() {
