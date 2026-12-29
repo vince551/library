@@ -19,6 +19,7 @@ import "./styles/learner-portal-refresh.css";
 import "./styles/learner-portal-complete.css";
 import "./styles/attendance-operations.css";
 import "./styles/amg-reference-design.css";
+import "./styles/fixed-navigation.css";
 
 // Capture and immediately remove password-reset credentials from the address bar.
 // New reset links use the URL fragment; legacy query-string links are scrubbed too.
