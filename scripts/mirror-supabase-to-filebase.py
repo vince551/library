@@ -17,7 +17,7 @@ service_key = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
 supabase_bucket = os.environ.get("SUPABASE_BUCKET", "amg-library-files").strip()
 filebase_bucket = os.environ["FILEBASE_BUCKET"].strip()
 endpoint = os.environ.get("FILEBASE_ENDPOINT", "https://s3.filebase.io").strip()
-region = os.environ.get("FILEBASE_REGION", "us-east-1").strip()
+region = os.environ.get("FILEBASE_REGION", "auto").strip()
 max_bytes = int(os.environ.get("FILEBASE_MAX_BYTES", str(int(4.5 * 1024**3))))
 if not all([supabase_url.startswith("https://"), service_key, supabase_bucket, filebase_bucket]):
     raise SystemExit("Supabase and Filebase settings are required.")
