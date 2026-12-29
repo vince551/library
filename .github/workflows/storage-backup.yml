@@ -73,6 +73,20 @@ jobs:
           test -s "$BACKUP_ARCHIVE"
           echo "BACKUP_ARCHIVE=$BACKUP_ARCHIVE" >> "$GITHUB_ENV"
 
+      - name: Set up backup retention tools
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Filebase cleanup client
+        run: python -m pip install --disable-pip-version-check boto3
+
+      - name: Prune expired encrypted backups
+        env:
+          FILEBASE_BACKUP_PREFIX: supabase-storage
+          FILEBASE_BACKUP_RETENTION_DAYS: "14"
+        run: python scripts/prune-filebase-backups.py
+
       - name: Encrypt archive and upload to private Filebase
         shell: bash
         run: |
