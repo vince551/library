@@ -22,15 +22,15 @@ jobs:
       FILEBASE_SECRET_KEY: ${{ secrets.FILEBASE_SECRET_KEY }}
       FILEBASE_BUCKET: ${{ secrets.FILEBASE_BUCKET }}
       FILEBASE_ENDPOINT: ${{ secrets.FILEBASE_ENDPOINT }}
-      FILEBASE_REGION: ${{ secrets.FILEBASE_REGION }}
-      AWS_DEFAULT_REGION: us-east-1
+      FILEBASE_REGION: auto
+      AWS_DEFAULT_REGION: auto
       BACKUP_AGE_RECIPIENT: ${{ secrets.BACKUP_AGE_RECIPIENT }}
     steps:
       - name: Validate required secrets
         shell: bash
         run: |
           set -euo pipefail
-          for name in DATABASE_URL FILEBASE_ACCESS_KEY FILEBASE_SECRET_KEY FILEBASE_BUCKET FILEBASE_ENDPOINT FILEBASE_REGION BACKUP_AGE_RECIPIENT; do
+          for name in DATABASE_URL FILEBASE_ACCESS_KEY FILEBASE_SECRET_KEY FILEBASE_BUCKET FILEBASE_ENDPOINT BACKUP_AGE_RECIPIENT; do
             if [ -z "${!name:-}" ]; then
               echo "::error::Missing GitHub Actions secret: $name"
               exit 1
