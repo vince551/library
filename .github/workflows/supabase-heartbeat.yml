@@ -1,0 +1,50 @@
+name: Supabase database heartbeat
+
+on:
+  schedule:
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/supabase-heartbeat.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: amg-library-supabase-heartbeat
+  cancel-in-progress: false
+
+jobs:
+  heartbeat:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate required secrets
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_URL" || { echo "::error::Missing SUPABASE_URL secret"; exit 1; }
+          test -n "$SUPABASE_SERVICE_ROLE_KEY" || { echo "::error::Missing SUPABASE_SERVICE_ROLE_KEY secret"; exit 1; }
+
+      - name: Run a real PostgreSQL heartbeat through Supabase Data API
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          response="$(curl --fail-with-body --silent --show-error \
+            --retry 3 --retry-all-errors --retry-delay 5 \
+            --request POST \
+            --url "${SUPABASE_URL%/}/rest/v1/rpc/amg_keepalive" \
+            --header "apikey: $SUPABASE_SERVICE_ROLE_KEY" \
+            --header "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" \
+            --header "Content-Type: application/json" \
+            --data '{}')"
+          heartbeat_at="$(printf '%s' "$response" | jq -er 'select(type == "string" and length > 0)')"
+          echo "Supabase database heartbeat succeeded at: $heartbeat_at"
