@@ -24,14 +24,14 @@ jobs:
       FILEBASE_SECRET_KEY: ${{ secrets.FILEBASE_SECRET_KEY }}
       FILEBASE_BUCKET: ${{ secrets.FILEBASE_BUCKET }}
       FILEBASE_ENDPOINT: ${{ secrets.FILEBASE_ENDPOINT }}
-      FILEBASE_REGION: ${{ secrets.FILEBASE_REGION }}
+      FILEBASE_REGION: auto
       FILEBASE_MAX_BYTES: "4831838208"
     steps:
       - name: Check required secrets
         shell: bash
         run: |
           set -euo pipefail
-          for name in SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY FILEBASE_ACCESS_KEY FILEBASE_SECRET_KEY FILEBASE_BUCKET FILEBASE_ENDPOINT FILEBASE_REGION; do
+          for name in SUPABASE_URL SUPABASE_SERVICE_ROLE_KEY FILEBASE_ACCESS_KEY FILEBASE_SECRET_KEY FILEBASE_BUCKET FILEBASE_ENDPOINT; do
             if [ -z "${!name:-}" ]; then
               echo "::error::Missing GitHub Actions secret: $name"
               exit 1
