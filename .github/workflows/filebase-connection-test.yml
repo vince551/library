@@ -1,6 +1,11 @@
 name: Verify Filebase S3 credentials
 
 on:
+  push:
+    branches: [feat/filebase-storage-resilience]
+    paths:
+      - ".github/workflows/filebase-connection-test.yml"
+      - "scripts/filebase-connection-test.py"
   pull_request:
     branches: [main]
     paths:
